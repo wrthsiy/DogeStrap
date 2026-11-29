@@ -1405,4 +1405,52 @@ DogeStrap был установлен в "{1}".</value>
   <data name="Menu.FastFlagEditor.AllowlistInformation" xml:space="preserve">
     <value>Из-за [Обновления разрешённого списка Fast Flag'ов]({0}), большинство Fast Flag'ов не повлияют на Roblox.</value>
   </data>
+  <data name="Menu.Behaviour.PlayerVersion.Title" xml:space="preserve">
+    <value>Выбор версии Player</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Hint" xml:space="preserve">
+    <value>Введите ID сборки Player в формате version-0123456789abcdef. Очистите поле для автоматического обновления.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Pin" xml:space="preserve">
+    <value>Закрепить установленную версию</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Check" xml:space="preserve">
+    <value>Проверить версию</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.History" xml:space="preserve">
+    <value>История версий Player</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.HistoryHint" xml:space="preserve">
+    <value>Сборки по дате последнего успешного запуска.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Restore" xml:space="preserve">
+    <value>Вернуться к выбранной</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Invalid" xml:space="preserve">
+    <value>Введите version- и 16 шестнадцатеричных символов.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Checking" xml:space="preserve">
+    <value>Проверяем…</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Missing" xml:space="preserve">
+    <value>Манифест этой сборки отсутствует на сервере Roblox.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.NoPlayer" xml:space="preserve">
+    <value>В сборке {0} отсутствует Roblox Player.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Current" xml:space="preserve">
+    <value>Player доступен. Текущая сборка канала {0}.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Other" xml:space="preserve">
+    <value>Player доступен. Сейчас канал {0} предлагает {1}.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Failed" xml:space="preserve">
+    <value>Проверка не завершена. {0}</value>
+  </data>
+  <data name="Menu.Fullbright.Description" xml:space="preserve">
+    <value>Экспериментальное изменение освещения. Применяется при следующем запуске Player. Эффект зависит от сборки и игры.</value>
+  </data>
+  <data name="Menu.Fullbright.Warning" xml:space="preserve">
+    <value>Fullbright изменяет локальные файлы Roblox Player. Roblox может временно или навсегда заблокировать аккаунт за использование изменённого клиента. DogeStrap не гарантирует защиту от бана и не несёт ответственности за ограничения вашего аккаунта. Включить Fullbright?</value>
+  </data>
 </root>

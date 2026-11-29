@@ -1386,4 +1386,52 @@ Defaulting to {1}.</value>
   <data name="Menu.FastFlagEditor.AllowlistInformation" xml:space="preserve">
     <value>Due to the [Fast Flag allowlist update]({0}), most custom Fast Flags will have no effect on the Roblox player.</value>
   </data>
+  <data name="Menu.Behaviour.PlayerVersion.Title" xml:space="preserve">
+    <value>Override Player version</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Hint" xml:space="preserve">
+    <value>Enter a Player build ID such as version-0123456789abcdef. Clear the field to resume automatic updates.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Pin" xml:space="preserve">
+    <value>Pin installed version</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Check" xml:space="preserve">
+    <value>Check version</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.History" xml:space="preserve">
+    <value>Player version history</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.HistoryHint" xml:space="preserve">
+    <value>Builds are sorted by their last successful launch.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Restore" xml:space="preserve">
+    <value>Use selected version</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Invalid" xml:space="preserve">
+    <value>Enter version- followed by 16 hexadecimal digits.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Checking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Missing" xml:space="preserve">
+    <value>Roblox has no manifest for this build.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.NoPlayer" xml:space="preserve">
+    <value>Build {0} does not contain Roblox Player.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Current" xml:space="preserve">
+    <value>Player is available. This is the current build for channel {0}.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Other" xml:space="preserve">
+    <value>Player is available. Channel {0} currently offers {1}.</value>
+  </data>
+  <data name="Menu.Behaviour.PlayerVersion.Failed" xml:space="preserve">
+    <value>Could not complete the check. {0}</value>
+  </data>
+  <data name="Menu.Fullbright.Description" xml:space="preserve">
+    <value>Experimental lighting change. Takes effect on the next Player launch. Results vary by build and game.</value>
+  </data>
+  <data name="Menu.Fullbright.Warning" xml:space="preserve">
+    <value>Fullbright changes local Roblox Player files. Roblox may suspend or ban your account for using a modified client. DogeStrap cannot guarantee protection from bans and takes no responsibility for restrictions on your account. Enable Fullbright?</value>
+  </data>
 </root>

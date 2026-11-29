@@ -296,6 +296,9 @@ namespace Bloxstrap
 
             if (!App.LaunchSettings.NoLaunchFlag.Active && !_cancelTokenSource.IsCancellationRequested)
             {
+                if (!IsStudioLaunch && !PlayerLighting.UpdateTextures(AppData.Directory, App.Settings.Prop.EnableFullbright))
+                    allModificationsApplied = false;
+
                 if (!App.LaunchSettings.QuietFlag.Active)
                 {
                     // show some balloon tips
@@ -412,7 +415,18 @@ namespace Bloxstrap
             string? newVersionGuid = null;
             Version? newVersion = null;
 
-            if (!App.LaunchSettings.VersionFlag.Active || string.IsNullOrEmpty(App.LaunchSettings.VersionFlag.Data))
+            bool hasVersionArgument = App.LaunchSettings.VersionFlag.Active && !string.IsNullOrEmpty(App.LaunchSettings.VersionFlag.Data);
+            string? playerOverride = _launchMode == LaunchMode.Player && !hasVersionArgument ? App.Settings.Prop.PlayerVersionOverride : null;
+
+            if (!string.IsNullOrEmpty(playerOverride))
+            {
+                if (!Settings.IsPlayerVersionId(playerOverride))
+                    throw new InvalidDataException(Strings.Menu_Behaviour_PlayerVersion_Invalid);
+
+                newVersionGuid = playerOverride;
+                App.Logger.WriteLine(LOG_IDENT, $"Player version pinned to {playerOverride}");
+            }
+            else if (!hasVersionArgument)
             {
                 ClientVersion clientVersion;
 
@@ -442,15 +456,17 @@ namespace Bloxstrap
 
             if (newVersionGuid != _latestVersionGuid)
             {
+                string pkgManifestUrl = Deployment.GetLocation($"/{newVersionGuid}-rbxPkgManifest.txt");
+                var manifest = new PackageManifest(await App.HttpClient.GetStringAsync(pkgManifestUrl));
+                if (!string.IsNullOrEmpty(playerOverride) && !manifest.Exists(x => x.Name == "RobloxApp.zip"))
+                    throw new InvalidDataException(string.Format(Strings.Menu_Behaviour_PlayerVersion_NoPlayer, playerOverride));
+
                 _latestVersionGuid = newVersionGuid!;
                 _latestVersion = newVersion;
 
                 _latestVersionDirectory = Path.Combine(Paths.Versions, _latestVersionGuid);
 
-                string pkgManifestUrl = Deployment.GetLocation($"/{_latestVersionGuid}-rbxPkgManifest.txt");
-                var pkgManifestData = await App.HttpClient.GetStringAsync(pkgManifestUrl);
-
-                _versionPackageManifest = new(pkgManifestData);
+                _versionPackageManifest = manifest;
             }
 
             // this can happen if version is set through arguments
@@ -640,6 +656,12 @@ namespace Bloxstrap
             else
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Got log file as {logFileName}");
+            }
+
+            if (!IsStudioLaunch && Settings.IsPlayerVersionId(AppData.DistributionState.VersionGuid))
+            {
+                AppData.DistributionState.PlayerLaunchHistory[AppData.DistributionState.VersionGuid] = DateTimeOffset.UtcNow;
+                App.PlayerState.Save();
             }
 
             _mutex?.ReleaseAsync();

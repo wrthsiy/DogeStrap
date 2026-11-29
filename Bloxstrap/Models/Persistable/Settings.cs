@@ -20,6 +20,11 @@ namespace Bloxstrap.Models.Persistable
         public bool EnableAnalytics { get; set; } = false;
         public string DogeAccent { get; set; } = "";
         public bool BackgroundUpdatesEnabled { get; set; } = false;
+        public bool EnableFullbright { get; set; }
+        public string PlayerVersionOverride { get; set; } = "";
+
+        public static bool IsPlayerVersionId(string value) =>
+            Regex.IsMatch(value, @"\Aversion-[0-9a-fA-F]{16}\z");
         public bool DebugDisableVersionPackageCleanup { get; set; } = false;
         public string? SelectedCustomTheme { get; set; } = null;
         public WebEnvironment WebEnvironment { get; set; } = WebEnvironment.Production;

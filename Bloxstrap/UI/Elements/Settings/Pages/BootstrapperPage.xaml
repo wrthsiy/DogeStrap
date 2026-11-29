@@ -29,7 +29,31 @@
             <ui:ToggleSwitch IsChecked="{Binding BackgroundUpdates, Mode=TwoWay}" />
         </controls:OptionControl>
 
-        <controls:OptionControl 
+        <controls:OptionControl Header="Fullbright" Description="{x:Static resources:Strings.Menu_Fullbright_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding EnableFullbright, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <ui:Card Margin="0,4">
+            <StackPanel>
+                <TextBlock Text="{x:Static resources:Strings.Menu_Behaviour_PlayerVersion_Title}" FontWeight="SemiBold" />
+                <TextBlock Margin="0,4,0,8" TextWrapping="Wrap" Text="{x:Static resources:Strings.Menu_Behaviour_PlayerVersion_Hint}" />
+                <TextBox x:Name="VersionInput" TextChanged="VersionChanged" Text="{Binding PlayerVersionOverride, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" />
+                <Button x:Name="PinInstalled" Margin="0,4,0,0" Content="{x:Static resources:Strings.Menu_Behaviour_PlayerVersion_Pin}" Click="PinInstalledClick" />
+                <Button x:Name="CheckVersion" Margin="0,4,0,0" Content="{x:Static resources:Strings.Menu_Behaviour_PlayerVersion_Check}" Click="CheckVersionClick" />
+                <TextBlock x:Name="CheckResult" TextWrapping="Wrap" />
+            </StackPanel>
+        </ui:Card>
+
+        <ui:Card Margin="0,4">
+            <StackPanel>
+                <TextBlock Text="{x:Static resources:Strings.Menu_Behaviour_PlayerVersion_History}" FontWeight="SemiBold" />
+                <TextBlock Margin="0,4,0,8" Text="{x:Static resources:Strings.Menu_Behaviour_PlayerVersion_HistoryHint}" />
+                <ComboBox x:Name="History" DisplayMemberPath="Label" SelectedValuePath="Id" />
+                <Button Margin="0,4,0,0" Content="{x:Static resources:Strings.Menu_Behaviour_PlayerVersion_Restore}" Click="RestoreClick" IsEnabled="{Binding ElementName=History, Path=HasItems}" />
+            </StackPanel>
+        </ui:Card>
+
+        <controls:OptionControl
             Header="Auto-Rejoin"
             Description="Автоматически перезаходить на сервер при вылете. Rejoins the same public server 5 seconds after a Roblox crash (at most 3 attempts per 10 minutes). Needs Activity tracking to be turned on (Integrations tab).">
             <ui:ToggleSwitch IsChecked="{Binding AutoRejoinEnabled, Mode=TwoWay}" />

@@ -3610,5 +3610,36 @@ namespace Bloxstrap.Resources {
                 return ResourceManager.GetString("Uninstaller.Uninstall", resourceCulture);
             }
         }
+
+        public static string Menu_Behaviour_PlayerVersion_Title => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Title", resourceCulture);
+
+        public static string Menu_Fullbright_Description => ResourceManager.GetString("Menu.Fullbright.Description", resourceCulture);
+        public static string Menu_Fullbright_Warning => ResourceManager.GetString("Menu.Fullbright.Warning", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Hint => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Hint", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Pin => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Pin", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Check => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Check", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_History => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.History", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_HistoryHint => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.HistoryHint", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Restore => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Restore", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Invalid => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Invalid", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Checking => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Checking", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Missing => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Missing", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_NoPlayer => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.NoPlayer", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Current => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Current", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Other => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Other", resourceCulture);
+
+        public static string Menu_Behaviour_PlayerVersion_Failed => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Failed", resourceCulture);
     }
 }

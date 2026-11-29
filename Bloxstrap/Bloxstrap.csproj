@@ -9,8 +9,8 @@
     <ApplicationIcon>DogeStrap.ico</ApplicationIcon>
     <AssemblyName>DogeStrap</AssemblyName>
     <RootNamespace>Bloxstrap</RootNamespace>
-    <Version>1.1.2</Version>
-    <FileVersion>1.1.2</FileVersion>
+    <Version>1.2.0</Version>
+    <FileVersion>1.2.0</FileVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

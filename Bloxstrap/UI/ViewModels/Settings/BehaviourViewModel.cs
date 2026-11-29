@@ -14,10 +14,38 @@
             set => App.Settings.Prop.BackgroundUpdatesEnabled = value;
         }
 
+        public string PlayerVersionOverride
+        {
+            get => App.Settings.Prop.PlayerVersionOverride;
+            set
+            {
+                string id = value.Trim().ToLowerInvariant();
+                if (id.Length > 0 && !Models.Persistable.Settings.IsPlayerVersionId(id))
+                    throw new ArgumentException(Strings.Menu_Behaviour_PlayerVersion_Invalid);
+
+                App.Settings.Prop.PlayerVersionOverride = id;
+            }
+        }
+
         public bool AutoRejoinEnabled
         {
             get => App.Settings.Prop.EnableAutoRejoin;
             set => App.Settings.Prop.EnableAutoRejoin = value;
+        }
+
+        public bool EnableFullbright
+        {
+            get => App.Settings.Prop.EnableFullbright;
+            set
+            {
+                if (value && !EnableFullbright && Frontend.ShowMessageBox(Strings.Menu_Fullbright_Warning,
+                    System.Windows.MessageBoxImage.Warning, System.Windows.MessageBoxButton.YesNo) != System.Windows.MessageBoxResult.Yes)
+                {
+                    System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() => OnPropertyChanged(nameof(EnableFullbright))));
+                    return;
+                }
+                App.Settings.Prop.EnableFullbright = value;
+            }
         }
 
         public bool IsRobloxInstallationMissing => !App.IsPlayerInstalled && !App.IsStudioInstalled;

@@ -14,6 +14,9 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 using Bloxstrap.UI.ViewModels.Settings;
+using Bloxstrap.AppData;
+using Bloxstrap.RobloxInterfaces;
+using Microsoft.Win32;
 
 namespace Bloxstrap.UI.Elements.Settings.Pages
 {
@@ -26,11 +29,91 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             DataContext = new BehaviourViewModel();
             InitializeComponent();
+            Loaded += (_, _) =>
+            {
+                var player = new RobloxPlayerData();
+                PinInstalled.IsEnabled = Models.Persistable.Settings.IsPlayerVersionId(player.DistributionState.VersionGuid)
+                    && File.Exists(player.ExecutablePath);
+                History.ItemsSource = player.DistributionState.PlayerLaunchHistory
+                    .Where(entry => Models.Persistable.Settings.IsPlayerVersionId(entry.Key))
+                    .OrderByDescending(entry => entry.Value)
+                    .Select(entry => new { Id = entry.Key, Label = $"{entry.Key} · {entry.Value.ToLocalTime():g}" })
+                    .ToList();
+                History.SelectedIndex = History.HasItems ? 0 : -1;
+            };
         }
 
-        private void ToggleSwitch_Checked(object sender, RoutedEventArgs e)
-        {
+        private void PinInstalledClick(object sender, RoutedEventArgs e) =>
+            VersionInput.SetCurrentValue(TextBox.TextProperty, App.PlayerState.Prop.VersionGuid);
 
+        private void RestoreClick(object sender, RoutedEventArgs e)
+        {
+            if (History.SelectedValue is string id)
+                VersionInput.SetCurrentValue(TextBox.TextProperty, id);
+        }
+
+        private int _editNumber;
+
+        private void VersionChanged(object sender, TextChangedEventArgs e)
+        {
+            _editNumber++;
+            if (CheckResult != null)
+                CheckResult.Text = "";
+        }
+
+        private async void CheckVersionClick(object sender, RoutedEventArgs e)
+        {
+            string id = VersionInput.Text.Trim().ToLowerInvariant();
+            if (!Models.Persistable.Settings.IsPlayerVersionId(id))
+            {
+                CheckResult.Text = Strings.Menu_Behaviour_PlayerVersion_Invalid;
+                return;
+            }
+
+            int edit = _editNumber;
+            CheckVersion.IsEnabled = false;
+            CheckResult.Text = Strings.Menu_Behaviour_PlayerVersion_Checking;
+            string result;
+            try
+            {
+                using var key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\ROBLOX Corporation\Environments\RobloxPlayer\Channel");
+                string? channel = App.LaunchSettings.ChannelFlag.Data;
+                if (string.IsNullOrEmpty(channel))
+                    channel = key?.GetValue("www.roblox.com") as string;
+                if (string.IsNullOrEmpty(channel))
+                    channel = Deployment.DefaultChannel;
+
+                if (string.IsNullOrEmpty(Deployment.BaseUrl) && await Deployment.InitializeConnectivity() is Exception error)
+                    throw error;
+                var url = Deployment.GetLocation($"/{id}-rbxPkgManifest.txt");
+                using var response = await App.HttpClient.GetAsync(url);
+                if (response.StatusCode == HttpStatusCode.NotFound)
+                    result = Strings.Menu_Behaviour_PlayerVersion_Missing;
+                else
+                {
+                    response.EnsureSuccessStatusCode();
+                    var manifest = new PackageManifest(await response.Content.ReadAsStringAsync());
+                    if (!manifest.Exists(package => package.Name == "RobloxApp.zip"))
+                        result = string.Format(Strings.Menu_Behaviour_PlayerVersion_NoPlayer, id);
+                    else
+                    {
+                        var current = await Deployment.GetInfo(channel);
+                        result = string.Equals(id, current.VersionGuid, StringComparison.OrdinalIgnoreCase)
+                            ? string.Format(Strings.Menu_Behaviour_PlayerVersion_Current, channel)
+                            : string.Format(Strings.Menu_Behaviour_PlayerVersion_Other, channel, current.VersionGuid);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                result = string.Format(Strings.Menu_Behaviour_PlayerVersion_Failed, ex.Message);
+            }
+            finally
+            {
+                CheckVersion.IsEnabled = true;
+            }
+            if (edit == _editNumber)
+                CheckResult.Text = result;
         }
     }
 }
