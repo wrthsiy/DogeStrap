@@ -22,6 +22,11 @@ namespace Bloxstrap.Extensions
         // i'm using multisize icon packs here with sizes 16, 24, 32, 48, 64 and 128
         // use this for generating multisize packs: https://www.aconvert.com/icon/
 
+        public static System.Windows.Media.ImageSource GetImageSource(this BootstrapperIcon icon) =>
+            icon == BootstrapperIcon.IconDogeStrap
+                ? (System.Windows.Media.ImageSource)App.Current.FindResource("DogeStrapLogo")
+                : icon.GetIcon().GetImageSource();
+
         public static Icon GetIcon(this BootstrapperIcon icon)
         {
             const string LOG_IDENT = "BootstrapperIconEx::GetIcon";

@@ -21,6 +21,8 @@ namespace Bloxstrap.Models.Persistable
         public string DogeAccent { get; set; } = "";
         public bool BackgroundUpdatesEnabled { get; set; } = false;
         public bool EnableFullbright { get; set; }
+        public string PlayerLoadingIcon { get; set; } = "";
+        public string PlayerMenuIcon { get; set; } = "";
         public string PlayerVersionOverride { get; set; } = "";
 
         public static bool IsPlayerVersionId(string value) =>

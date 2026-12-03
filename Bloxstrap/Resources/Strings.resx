@@ -1434,4 +1434,13 @@ Defaulting to {1}.</value>
   <data name="Menu.Fullbright.Warning" xml:space="preserve">
     <value>Fullbright changes local Roblox Player files. Roblox may suspend or ban your account for using a modified client. DogeStrap cannot guarantee protection from bans and takes no responsibility for restrictions on your account. Enable Fullbright?</value>
   </data>
+  <data name="Menu.Mods.IconLoading" xml:space="preserve">
+    <value>Player loading icon</value>
+  </data>
+  <data name="Menu.Mods.IconMenu" xml:space="preserve">
+    <value>In-game menu icon</value>
+  </data>
+  <data name="Menu.Mods.IconHint" xml:space="preserve">
+    <value>Select a PNG and keep it at the selected path. Applies on launch where Player uses the local logo.</value>
+  </data>
 </root>

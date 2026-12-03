@@ -1453,4 +1453,13 @@ DogeStrap был установлен в "{1}".</value>
   <data name="Menu.Fullbright.Warning" xml:space="preserve">
     <value>Fullbright изменяет локальные файлы Roblox Player. Roblox может временно или навсегда заблокировать аккаунт за использование изменённого клиента. DogeStrap не гарантирует защиту от бана и не несёт ответственности за ограничения вашего аккаунта. Включить Fullbright?</value>
   </data>
+  <data name="Menu.Mods.IconLoading" xml:space="preserve">
+    <value>Иконка загрузки Player</value>
+  </data>
+  <data name="Menu.Mods.IconMenu" xml:space="preserve">
+    <value>Иконка внутриигрового меню</value>
+  </data>
+  <data name="Menu.Mods.IconHint" xml:space="preserve">
+    <value>Выберите PNG и оставьте его по выбранному пути. Замена применяется при запуске там, где Player использует локальный логотип.</value>
+  </data>
 </root>

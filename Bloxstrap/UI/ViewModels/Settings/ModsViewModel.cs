@@ -59,6 +59,41 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ICommand OpenModsFolderCommand => new RelayCommand(OpenModsFolder);
 
+        public string PlayerLoadingIcon => App.Settings.Prop.PlayerLoadingIcon;
+        public string PlayerMenuIcon => App.Settings.Prop.PlayerMenuIcon;
+
+        public ICommand ChoosePlayerIconCommand => new RelayCommand<string>(slot =>
+        {
+            var picker = new OpenFileDialog { Filter = "PNG (*.png)|*.png" };
+            if (picker.ShowDialog() != true)
+                return;
+            try
+            {
+                using var input = File.OpenRead(picker.FileName);
+                _ = new System.Windows.Media.Imaging.PngBitmapDecoder(input,
+                    System.Windows.Media.Imaging.BitmapCreateOptions.None, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
+                SetPlayerIcon(slot, picker.FileName);
+            }
+            catch (Exception ex)
+            {
+                Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+            }
+        });
+
+        public ICommand ResetPlayerIconCommand => new RelayCommand<string>(slot => SetPlayerIcon(slot, ""));
+
+        private void SetPlayerIcon(string? slot, string path)
+        {
+            if (slot == nameof(PlayerLoadingIcon))
+                App.Settings.Prop.PlayerLoadingIcon = path;
+            else if (slot == nameof(PlayerMenuIcon))
+                App.Settings.Prop.PlayerMenuIcon = path;
+            else
+                return;
+
+            OnPropertyChanged(slot);
+        }
+
         public Visibility ChooseCustomFontVisibility => !String.IsNullOrEmpty(TextFontTask.NewState) ? Visibility.Collapsed : Visibility.Visible;
 
         public Visibility DeleteCustomFontVisibility => !String.IsNullOrEmpty(TextFontTask.NewState) ? Visibility.Visible : Visibility.Collapsed;

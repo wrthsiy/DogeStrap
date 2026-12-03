@@ -3615,6 +3615,9 @@ namespace Bloxstrap.Resources {
 
         public static string Menu_Fullbright_Description => ResourceManager.GetString("Menu.Fullbright.Description", resourceCulture);
         public static string Menu_Fullbright_Warning => ResourceManager.GetString("Menu.Fullbright.Warning", resourceCulture);
+        public static string Menu_Mods_IconLoading => ResourceManager.GetString("Menu.Mods.IconLoading", resourceCulture);
+        public static string Menu_Mods_IconMenu => ResourceManager.GetString("Menu.Mods.IconMenu", resourceCulture);
+        public static string Menu_Mods_IconHint => ResourceManager.GetString("Menu.Mods.IconHint", resourceCulture);
 
         public static string Menu_Behaviour_PlayerVersion_Hint => ResourceManager.GetString("Menu.Behaviour.PlayerVersion.Hint", resourceCulture);
 

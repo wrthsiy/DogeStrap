@@ -1404,13 +1404,33 @@ namespace Bloxstrap
                 Directory.Delete(modFontFamiliesFolder, true);
             }
 
-            foreach (string file in Directory.GetFiles(Paths.Modifications, "*.*", SearchOption.AllDirectories))
+            var modSources = Directory.GetFiles(Paths.Modifications, "*.*", SearchOption.AllDirectories)
+                .ToDictionary(file => Path.GetRelativePath(Paths.Modifications, file), file => file, StringComparer.OrdinalIgnoreCase);
+
+            if (!IsStudioLaunch)
+            {
+                void AddIcon(string source, params string[] targets)
+                {
+                    if (!File.Exists(source))
+                        return;
+                    foreach (string target in targets)
+                    {
+                        if (File.Exists(Path.Combine(_latestVersionDirectory, target)))
+                            modSources[target] = source;
+                    }
+                }
+
+                AddIcon(App.Settings.Prop.PlayerLoadingIcon, @"content\textures\loading\robloxTilt.png",
+                    @"content\textures\loading\robloxTiltRed.png", @"content\textures\loading\robloxlogo.png");
+                AddIcon(App.Settings.Prop.PlayerMenuIcon, @"content\textures\ui\TopBar\coloredlogo.png",
+                    @"content\textures\ui\TopBar\coloredlogo@2x.png", @"content\textures\ui\TopBar\coloredlogo@3x.png",
+                    @"ExtraContent\textures\ui\InGameMenu\roblox_logo.png");
+            }
+
+            foreach (var (relativeFile, file) in modSources)
             {
                 if (_cancelTokenSource.IsCancellationRequested)
                     return true;
-
-                // get relative directory path
-                string relativeFile = file.Substring(Paths.Modifications.Length + 1);
 
                 // v1.7.0 - README has been moved to the preferences menu now
                 if (relativeFile == "README.txt")
@@ -1427,7 +1447,7 @@ namespace Bloxstrap
 
                 modFolderFiles.Add(relativeFile);
 
-                string fileModFolder = Path.Combine(Paths.Modifications, relativeFile);
+                string fileModFolder = file;
                 string fileVersionFolder = Path.Combine(_latestVersionDirectory, relativeFile);
 
                 if (File.Exists(fileVersionFolder) && MD5Hash.FromFile(fileModFolder) == MD5Hash.FromFile(fileVersionFolder))

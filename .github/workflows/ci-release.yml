@@ -62,3 +62,35 @@ jobs:
         body_path: ${{ hashFiles(format('.github/release-notes/{0}.md', github.ref_name)) != '' && format('.github/release-notes/{0}.md', github.ref_name) || '' }}
         name: DogeStrap BETA ${{ github.ref_name }}
         prerelease: true
+
+  update-download-button:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    concurrency: dogestrap-download-button
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        ref: ${{ github.event.repository.default_branch }}
+    - name: Point the README to the newest published Windows executable
+      env:
+        GH_TOKEN: ${{ github.token }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '
+          .[] | select(.draft == false) | .tag_name as $tag |
+          select($tag | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")) |
+          .assets[] | select(.name == ("DogeStrap-" + $tag + ".exe")) |
+          [$tag, .browser_download_url] | @tsv' > "$RUNNER_TEMP/releases.tsv"
+        url=$(sort -V -k1,1 "$RUNNER_TEMP/releases.tsv" | tail -1 | cut -f2)
+        test -n "$url"
+        test "$(grep -c '^\[download-windows\]: ' README.md)" = 1
+        sed -i "s|^\[download-windows\]: .*|[download-windows]: $url|" README.md
+        if git diff --quiet -- README.md; then exit 0; fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add README.md
+        git commit -m "Update Windows download button"
+        git pull --rebase
+        git push

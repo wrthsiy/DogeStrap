@@ -43,6 +43,26 @@
 
         <TextBlock Text="{x:Static resources:Strings.Common_Presets}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
 
+        <controls:OptionControl Header="{x:Static resources:Strings.Menu_Mods_IconLoading}" Description="{x:Static resources:Strings.Menu_Mods_IconHint}">
+            <StackPanel Width="200">
+                <TextBlock Text="{Binding PlayerLoadingIcon}" ToolTip="{Binding PlayerLoadingIcon}" TextTrimming="CharacterEllipsis" />
+                <WrapPanel>
+                    <Button Content="{x:Static resources:Strings.Common_Browse}" Command="{Binding ChoosePlayerIconCommand}" CommandParameter="PlayerLoadingIcon" />
+                    <Button Margin="4,0,0,0" Content="{x:Static resources:Strings.Common_Reset}" Command="{Binding ResetPlayerIconCommand}" CommandParameter="PlayerLoadingIcon" />
+                </WrapPanel>
+            </StackPanel>
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="{x:Static resources:Strings.Menu_Mods_IconMenu}" Description="{x:Static resources:Strings.Menu_Mods_IconHint}">
+            <StackPanel Width="200">
+                <TextBlock Text="{Binding PlayerMenuIcon}" ToolTip="{Binding PlayerMenuIcon}" TextTrimming="CharacterEllipsis" />
+                <WrapPanel>
+                    <Button Content="{x:Static resources:Strings.Common_Browse}" Command="{Binding ChoosePlayerIconCommand}" CommandParameter="PlayerMenuIcon" />
+                    <Button Margin="4,0,0,0" Content="{x:Static resources:Strings.Common_Reset}" Command="{Binding ResetPlayerIconCommand}" CommandParameter="PlayerMenuIcon" />
+                </WrapPanel>
+            </StackPanel>
+        </controls:OptionControl>
+
         <controls:OptionControl 
             Header="{x:Static resources:Strings.Menu_Mods_Presets_MouseCursor_Title}" 
             Description="{x:Static resources:Strings.Menu_Mods_Presets_MouseCursor_Description}">

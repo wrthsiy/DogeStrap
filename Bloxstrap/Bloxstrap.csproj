@@ -8,6 +8,7 @@
     <UseWindowsForms>True</UseWindowsForms>
     <ApplicationIcon>DogeStrap.ico</ApplicationIcon>
     <AssemblyName>DogeStrap</AssemblyName>
+    <Authors>wrthsiy</Authors>
     <RootNamespace>Bloxstrap</RootNamespace>
     <Version>1.2.0</Version>
     <FileVersion>1.2.0</FileVersion>
