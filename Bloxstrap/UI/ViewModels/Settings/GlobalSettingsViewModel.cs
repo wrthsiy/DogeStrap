@@ -22,6 +22,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
         private bool _lockFile = false;
 
         public ICommand SaveCommand => new RelayCommand(Save);
+        public int[] FrameratePresets { get; } = { 60, 120, 144, 240 };
 
         public ICommand ReloadCommand => new RelayCommand(() => Load(true));
 

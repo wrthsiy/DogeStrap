@@ -54,6 +54,58 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
         private int _editNumber;
 
+        private async void ClearCacheClick(object sender, RoutedEventArgs e)
+        {
+            CacheButton.IsEnabled = false;
+            try
+            {
+                if (GlobalSettingsManager.IsRobloxRunning() || GlobalSettingsManager.IsRobloxRunning("RobloxStudioBeta"))
+                {
+                    CacheStatus.Text = Strings.Player_CloseFirst;
+                    return;
+                }
+                var result = await Task.Run(RobloxCache.Clear);
+                CacheStatus.Text = string.Format(Strings.Player_CacheResult, result.Bytes / 1048576d, result.Skipped);
+            }
+            catch (Exception ex) { CacheStatus.Text = ex.Message; }
+            finally { CacheButton.IsEnabled = true; }
+        }
+
+        private List<PlaySession> _sessions = new();
+
+        private async void LoadPlaytime(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _sessions = await Task.Run(PlaytimeRecorder.Read);
+                var games = _sessions.GroupBy(s => s.Universe > 0 ? $"Universe {s.Universe}" : $"Place {s.Place}")
+                    .Select(g => new { Name = g.Select(s => s.Name).FirstOrDefault(n => !string.IsNullOrEmpty(n)) ?? g.Key,
+                        Hours = g.Sum(s => (s.End - s.Start).TotalHours) }).OrderByDescending(g => g.Hours);
+                GameTotals.Text = _sessions.Count == 0 ? Strings.Player_NoSessions :
+                    string.Join(Environment.NewLine, games.Select(g => $"{g.Name}   {g.Hours:0.00} {Strings.Player_Hours}"));
+                DrawPeriods();
+            }
+            catch (Exception ex) { GameTotals.Text = ex.Message; }
+        }
+
+        private void ChangePeriod(object sender, SelectionChangedEventArgs e) => DrawPeriods();
+
+        private void DrawPeriods()
+        {
+            if (ActivityBars == null) return;
+            bool weeks = Periods.SelectedIndex == 1;
+            DateTime last = DateTime.Today;
+            if (weeks) last = last.AddDays(-(((int)last.DayOfWeek + 6) % 7));
+            int span = weeks ? 7 : 1;
+            var periods = Enumerable.Range(0, weeks ? 8 : 7).Reverse().Select(offset =>
+            {
+                var start = last.AddDays(-offset * span);
+                return new { Label = start.ToString("d MMM"), Hours = PlaytimeRecorder.HoursIn(_sessions, start, start.AddDays(span)) };
+            }).ToList();
+            double max = Math.Max(0.01, periods.Max(p => p.Hours));
+            ActivityBars.ItemsSource = periods.Select(p => new { p.Label, p.Hours, Maximum = max, Duration = $"{p.Hours:0.00} {Strings.Player_Hours}" });
+        }
+
         private void VersionChanged(object sender, TextChangedEventArgs e)
         {
             _editNumber++;
@@ -78,6 +130,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 using var key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\ROBLOX Corporation\Environments\RobloxPlayer\Channel");
                 string? channel = App.LaunchSettings.ChannelFlag.Data;
+                if (string.IsNullOrEmpty(channel) && Deployment.IsChannelName(App.Settings.Prop.PlayerChannel))
+                    channel = Deployment.NormalizeChannel(App.Settings.Prop.PlayerChannel);
                 if (string.IsNullOrEmpty(channel))
                     channel = key?.GetValue("www.roblox.com") as string;
                 if (string.IsNullOrEmpty(channel))

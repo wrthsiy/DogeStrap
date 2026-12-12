@@ -83,9 +83,9 @@ namespace Bloxstrap
 
         #region Static helpers
 
-        public static bool IsRobloxRunning()
+        public static bool IsRobloxRunning(string processName = RobloxProcessName)
         {
-            var processes = Process.GetProcessesByName(RobloxProcessName);
+            var processes = Process.GetProcessesByName(processName);
 
             try
             {

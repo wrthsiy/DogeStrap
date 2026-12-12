@@ -13,6 +13,7 @@ namespace Bloxstrap
         private readonly NotifyIconWrapper? _notifyIcon;
 
         public readonly ActivityWatcher? ActivityWatcher;
+        private readonly PlaytimeRecorder? _playtime;
 
         public readonly DiscordRichPresence? RichPresence;
 
@@ -56,6 +57,9 @@ namespace Bloxstrap
             if (App.Settings.Prop.EnableActivityTracking)
             {
                 ActivityWatcher = new(_watcherData.LogFile);
+                _playtime = new();
+                ActivityWatcher.OnGameJoin += (_, _) => _playtime.Join(ActivityWatcher.Data);
+                ActivityWatcher.OnGameLeave += (_, _) => _playtime.Leave();
 
                 if (App.Settings.Prop.UseDisableAppPatch)
                 {
@@ -139,6 +143,7 @@ namespace Bloxstrap
                     await Task.Delay(1000);
             }
 
+            _playtime?.Dispose();
             if (_watcherData.AutoclosePids is not null)
             {
                 foreach (int pid in _watcherData.AutoclosePids)
@@ -298,6 +303,7 @@ namespace Bloxstrap
             App.Logger.WriteLine("Watcher::Dispose", "Disposing Watcher");
 
             _notifyIcon?.Dispose();
+            _playtime?.Dispose();
             RichPresence?.Dispose();
 
             GC.SuppressFinalize(this);

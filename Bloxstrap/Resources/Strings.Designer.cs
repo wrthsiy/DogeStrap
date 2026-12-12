@@ -3615,6 +3615,21 @@ namespace Bloxstrap.Resources {
 
         public static string Menu_Fullbright_Description => ResourceManager.GetString("Menu.Fullbright.Description", resourceCulture);
         public static string Menu_Fullbright_Warning => ResourceManager.GetString("Menu.Fullbright.Warning", resourceCulture);
+        public static string Player_FpsHint => ResourceManager.GetString("Player.FpsHint", resourceCulture);
+        public static string Player_Playtime => ResourceManager.GetString("Player.Playtime", resourceCulture);
+        public static string Player_TrackingHint => ResourceManager.GetString("Player.TrackingHint", resourceCulture);
+        public static string Player_Days => ResourceManager.GetString("Player.Days", resourceCulture);
+        public static string Player_Weeks => ResourceManager.GetString("Player.Weeks", resourceCulture);
+        public static string Player_Hours => ResourceManager.GetString("Player.Hours", resourceCulture);
+        public static string Player_NoSessions => ResourceManager.GetString("Player.NoSessions", resourceCulture);
+        public static string DeploymentTitle => ResourceManager.GetString("DeploymentTitle", resourceCulture);
+        public static string DeploymentChannel => ResourceManager.GetString("DeploymentChannel", resourceCulture);
+        public static string DeploymentHint => ResourceManager.GetString("DeploymentHint", resourceCulture);
+        public static string DeploymentInvalid => ResourceManager.GetString("DeploymentInvalid", resourceCulture);
+        public static string CorestrapCredit => ResourceManager.GetString("CorestrapCredit", resourceCulture);
+        public static string Player_ClearCache => ResourceManager.GetString("Player.ClearCache", resourceCulture);
+        public static string Player_CloseFirst => ResourceManager.GetString("Player.CloseFirst", resourceCulture);
+        public static string Player_CacheResult => ResourceManager.GetString("Player.CacheResult", resourceCulture);
         public static string Menu_Mods_IconLoading => ResourceManager.GetString("Menu.Mods.IconLoading", resourceCulture);
         public static string Menu_Mods_IconMenu => ResourceManager.GetString("Menu.Mods.IconMenu", resourceCulture);
         public static string Menu_Mods_IconHint => ResourceManager.GetString("Menu.Mods.IconHint", resourceCulture);

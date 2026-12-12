@@ -1,0 +1,12 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.DeploymentPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:resources="clr-namespace:Bloxstrap.Resources" Scrollable="True">
+    <StackPanel Margin="0,0,14,14">
+        <Label Target="{Binding ElementName=Channel}" Content="{x:Static resources:Strings.DeploymentChannel}" />
+        <TextBlock Margin="0,4,0,8" TextWrapping="Wrap" Text="{x:Static resources:Strings.DeploymentHint}" />
+        <TextBox x:Name="Channel" MaxLength="100" TextChanged="ChannelChanged" />
+        <TextBlock x:Name="Error" TextWrapping="Wrap" />
+    </StackPanel>
+</ui:UiPage>

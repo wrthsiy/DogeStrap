@@ -6,6 +6,12 @@
         
         private const string VersionStudioHash = "version-012732894899482c";
 
+        public static bool IsChannelName(string? value) => value is { Length: > 0 and <= 100 }
+            && value.All(c => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9' or '_' or '-');
+
+        public static string NormalizeChannel(string value) =>
+            value.Equals("live", StringComparison.OrdinalIgnoreCase) ? DefaultChannel : value.ToLowerInvariant();
+
         public static string Channel = DefaultChannel;
 
         public static string BinaryType = "WindowsPlayer";

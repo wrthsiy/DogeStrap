@@ -1443,4 +1443,19 @@ Defaulting to {1}.</value>
   <data name="Menu.Mods.IconHint" xml:space="preserve">
     <value>Select a PNG and keep it at the selected path. Applies on launch where Player uses the local logo.</value>
   </data>
+  <data name="Player.FpsHint" xml:space="preserve"><value>Choose a target or enter a custom FPS cap. Close Player and save below. Use -1 for the Roblox default.</value></data>
+  <data name="Player.Playtime" xml:space="preserve"><value>Playtime and activity</value></data>
+  <data name="Player.TrackingHint" xml:space="preserve"><value>Sessions are recorded locally when Activity tracking is enabled in Integrations. Reopen this panel to refresh.</value></data>
+  <data name="Player.Days" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="Player.Weeks" xml:space="preserve"><value>Last 8 weeks (starting Monday)</value></data>
+  <data name="Player.Hours" xml:space="preserve"><value>h</value></data>
+  <data name="Player.NoSessions" xml:space="preserve"><value>No recorded sessions yet.</value></data>
+  <data name="Player.ClearCache" xml:space="preserve"><value>Clear Roblox temporary content cache</value></data>
+  <data name="Player.CloseFirst" xml:space="preserve"><value>Close Player and Studio before clearing the cache.</value></data>
+  <data name="Player.CacheResult" xml:space="preserve"><value>Freed {0:0.##} MiB. Skipped: {1}.</value></data>
+  <data name="DeploymentTitle" xml:space="preserve"><value>Deployment</value></data>
+  <data name="DeploymentChannel" xml:space="preserve"><value>Player deployment channel</value></data>
+  <data name="DeploymentHint" xml:space="preserve"><value>Leave blank for automatic selection. Enter production or another channel name. A pinned Player version takes precedence.</value></data>
+  <data name="DeploymentInvalid" xml:space="preserve"><value>Use Latin letters, digits, hyphens or underscores.</value></data>
+  <data name="CorestrapCredit" xml:space="preserve"><value>Independent fork of Corestrap</value></data>
 </root>

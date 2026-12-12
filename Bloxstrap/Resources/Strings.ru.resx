@@ -1462,4 +1462,19 @@ DogeStrap был установлен в "{1}".</value>
   <data name="Menu.Mods.IconHint" xml:space="preserve">
     <value>Выберите PNG и оставьте его по выбранному пути. Замена применяется при запуске там, где Player использует локальный логотип.</value>
   </data>
+  <data name="Player.FpsHint" xml:space="preserve"><value>Выбери лимит FPS или введи свой. Закрой Player и нажми кнопку сохранения внизу. Значение −1 возвращает настройку Roblox.</value></data>
+  <data name="Player.Playtime" xml:space="preserve"><value>Время в играх и активность</value></data>
+  <data name="Player.TrackingHint" xml:space="preserve"><value>Сессии сохраняются на компьютере, когда во вкладке «Интеграции» включено отслеживание активности. Открой панель повторно, чтобы обновить данные.</value></data>
+  <data name="Player.Days" xml:space="preserve"><value>Последние 7 дней</value></data>
+  <data name="Player.Weeks" xml:space="preserve"><value>Последние 8 недель (с понедельника)</value></data>
+  <data name="Player.Hours" xml:space="preserve"><value>ч</value></data>
+  <data name="Player.NoSessions" xml:space="preserve"><value>Пока нет записанных сессий.</value></data>
+  <data name="Player.ClearCache" xml:space="preserve"><value>Очистить временный кэш контента Roblox</value></data>
+  <data name="Player.CloseFirst" xml:space="preserve"><value>Перед очисткой закрой Player и Studio.</value></data>
+  <data name="Player.CacheResult" xml:space="preserve"><value>Освобождено {0:0.##} МиБ. Пропущено: {1}.</value></data>
+  <data name="DeploymentTitle" xml:space="preserve"><value>Развёртывание</value></data>
+  <data name="DeploymentChannel" xml:space="preserve"><value>Канал обновлений Player</value></data>
+  <data name="DeploymentHint" xml:space="preserve"><value>Оставь поле пустым для автоматического выбора. Введи production или имя другого канала. Закреплённая версия Player имеет приоритет.</value></data>
+  <data name="DeploymentInvalid" xml:space="preserve"><value>Допустимы латинские буквы, цифры, дефис и подчёркивание.</value></data>
+  <data name="CorestrapCredit" xml:space="preserve"><value>Независимый форк Corestrap</value></data>
 </root>

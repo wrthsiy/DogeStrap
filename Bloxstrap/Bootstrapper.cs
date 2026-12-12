@@ -332,6 +332,9 @@ namespace Bloxstrap
                 return App.LaunchSettings.ChannelFlag.Data.ToLowerInvariant();
             }
 
+            if (_launchMode == LaunchMode.Player && Deployment.IsChannelName(App.Settings.Prop.PlayerChannel))
+                return Deployment.NormalizeChannel(App.Settings.Prop.PlayerChannel);
+
             Match match = Regex.Match(
                 App.LaunchSettings.RobloxLaunchArgs,
                 "channel:([a-zA-Z0-9-_]+)",
@@ -378,7 +381,7 @@ namespace Bloxstrap
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Got channel as {channel}");
 
-                Deployment.Channel = channel;
+                Deployment.Channel = Deployment.NormalizeChannel(channel);
 
                 if (!Deployment.IsDefaultChannel)
                     App.SendStat("robloxChannel", channel);
@@ -395,6 +398,9 @@ namespace Bloxstrap
 
         private void UpdateChannelRegistry()
         {
+            if (_launchMode == LaunchMode.Player && Deployment.IsChannelName(App.Settings.Prop.PlayerChannel) && !App.LaunchSettings.ChannelFlag.Active)
+                return;
+
             using RegistryKey key = Registry.CurrentUser.CreateSubKey($"SOFTWARE\\ROBLOX Corporation\\Environments\\{AppData.RegistryName}\\Channel");
             key.SetValueSafe("www.roblox.com", Deployment.IsDefaultChannel ? "" : Deployment.Channel);
         }
