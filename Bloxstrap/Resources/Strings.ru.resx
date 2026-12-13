@@ -470,7 +470,7 @@
     <value>Глобальная тема</value>
   </data>
   <data name="Menu.Appearance.Icon.Description" xml:space="preserve">
-    <value>Выберите, какая иконка будет использоваться.</value>
+    <value>Выберите готовую иконку или свой файл ICO, PNG или SVG.</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Иконка</value>
@@ -1519,4 +1519,11 @@ DogeStrap был установлен в "{1}".</value>
   <data name="UpdateBusy" xml:space="preserve"><value>Доступна версия DogeStrap {0}. Закройте другие окна и фоновые процессы DogeStrap и повторите попытку.</value></data>
   <data name="UpdateConfirm" xml:space="preserve"><value>Установить DogeStrap {0} и перезапустить приложение? Несохранённые настройки будут потеряны.</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>Загрузка и проверка…</value></data>
+  <data name="MintGlass" xml:space="preserve"><value>Мятное стекло</value></data>
+  <data name="VioletGlass" xml:space="preserve"><value>Фиолетовое стекло</value></data>
+  <data name="Enums.CustomThemeTemplate.Wallpaper" xml:space="preserve"><value>Свой фон</value></data>
+  <data name="LoaderBackground" xml:space="preserve"><value>Фон экрана загрузки</value></data>
+  <data name="LoaderHint" xml:space="preserve"><value>PNG, JPEG или BMP. Локальная копия сразу заменит прежний фон.</value></data>
+  <data name="LoaderSync" xml:space="preserve"><value>Экран загрузки автоматически повторяет выбранный выше фон приложения.</value></data>
+  <data name="LoaderImageError" xml:space="preserve"><value>Не удалось сохранить изображение. Проверьте файл и попробуйте снова.</value></data>
 </root>

@@ -79,6 +79,14 @@ namespace Bloxstrap.UI.Elements.Dialogs
 
             string templateContent = template.GetFileContents();
 
+            if (template == CustomThemeTemplate.Wallpaper)
+            {
+                var uri = new Uri("pack://application:,,,/DogeStrap;component/Resources/Landscapes/Aurora.png");
+                using var source = System.Windows.Application.GetResourceStream(uri).Stream;
+                using var destination = File.Create(Path.Combine(dir, "Background.png"));
+                source.CopyTo(destination);
+            }
+
             File.WriteAllText(themeFilePath, templateContent);
         }
 

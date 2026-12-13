@@ -45,7 +45,7 @@ namespace Bloxstrap.Extensions
                 {
                     try
                     {
-                        customIcon = new Icon(location);
+                        customIcon = CustomLauncherIcon.Open(location);
                     }
                     catch (Exception ex)
                     {

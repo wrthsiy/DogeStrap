@@ -28,6 +28,9 @@
 
     <!--  Background is for Aero theme only  -->
     <Grid Background="{Binding Path=BackgroundColourBrush, Mode=OneTime}">
+        <Border x:Name="Scenery" Visibility="Collapsed"
+               RenderOptions.BitmapScalingMode="NearestNeighbor" IsHitTestVisible="False" />
+        <Border x:Name="Shade" IsHitTestVisible="False" />
         <!--  Allow for drag  -->
         <ui:TitleBar
             VerticalAlignment="Top"
@@ -54,7 +57,7 @@
                 RenderOptions.BitmapScalingMode="HighQuality"
                 Source="{Binding Icon, Mode=OneWay}" />
 
-            <TextBlock
+            <TextBlock x:Name="StatusLabel"
                 Grid.Row="1"
                 Margin="0,0,0,8"
                 HorizontalAlignment="Center"
@@ -63,14 +66,14 @@
                 Text="{Binding Message, Mode=OneWay}"
                 TextWrapping="Wrap" />
 
-            <ProgressBar
+            <ProgressBar x:Name="LoadingBar"
                 Grid.Row="2"
                 Margin="0,0,0,16"
                 IsIndeterminate="{Binding ProgressIndeterminate, Mode=OneWay}"
                 Maximum="{Binding ProgressMaximum, Mode=OneWay}"
                 Value="{Binding ProgressValue, Mode=OneWay}" />
 
-            <Button
+            <Button x:Name="CancelAction"
                 Grid.Row="3"
                 Width="120"
                 Padding="4"

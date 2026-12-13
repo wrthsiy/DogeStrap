@@ -19,7 +19,8 @@ namespace Bloxstrap.Extensions
             {
                 try
                 {
-                    return BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+                    return new IconBitmapDecoder(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad)
+                        .Frames.MaxBy(frame => frame.PixelWidth)!;
                 }
                 catch (Exception ex)
                 {
@@ -30,7 +31,8 @@ namespace Bloxstrap.Extensions
             }
             else
             {
-                return BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+                return new IconBitmapDecoder(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad)
+                        .Frames.MaxBy(frame => frame.PixelWidth)!;
             }
         }
     }

@@ -22,6 +22,8 @@ namespace Bloxstrap.Extensions
                         string moreText = string.Format(Strings.CustomTheme_Templates_Blank_MoreExamples, EXAMPLES_URL);
                         return contents.Replace("{0}", Strings.CustomTheme_Templates_Blank_UIElements).Replace("{1}", moreText);
                     }
+                case CustomThemeTemplate.Wallpaper:
+                    return contents;
                 case CustomThemeTemplate.Simple:
                     {
                         string moreText = string.Format(Strings.CustomTheme_Templates_Simple_MoreExamples, EXAMPLES_URL);

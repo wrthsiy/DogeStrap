@@ -147,7 +147,9 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
                 BitmapImage bitmapImage;
                 try
                 {
-                    bitmapImage = new BitmapImage(sourceData.Uri!);
+                    bitmapImage = sourceData.Uri!.LocalPath.EndsWith("Background.png", StringComparison.OrdinalIgnoreCase)
+                            ? LoadingBackground.Load(sourceData.Uri.LocalPath)
+                            : new BitmapImage(sourceData.Uri);
                 }
                 catch (Exception ex)
                 {
@@ -617,7 +619,9 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
                     BitmapImage bitmapImage;
                     try
                     {
-                        bitmapImage = new BitmapImage(sourceData.Uri!);
+                        bitmapImage = sourceData.Uri!.LocalPath.EndsWith("Background.png", StringComparison.OrdinalIgnoreCase)
+                            ? LoadingBackground.Load(sourceData.Uri.LocalPath)
+                            : new BitmapImage(sourceData.Uri);
                     }
                     catch (Exception ex)
                     {

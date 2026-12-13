@@ -24,6 +24,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 App.Settings.Prop.Landscape = option.Id;
                 LandscapeTheme.Apply();
+                ((AppearanceViewModel)DataContext).OnPropertyChanged(nameof(AppearanceViewModel.BackgroundPreview));
                 if (App.Settings.Prop.DogeAccent == DogeAccents.Landscape)
                     DogeAccents.Apply(DogeAccents.Landscape);
             }

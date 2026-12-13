@@ -1,0 +1,10 @@
+<BloxstrapCustomBootstrapper Version="1" Height="280" Width="500" IgnoreTitleBarInset="True" Theme="Dark" Margin="0">
+    <!-- Replace Background.png in this folder with your own PNG (recommended size: 1500 x 840). -->
+    <Image Source="theme://Background.png" Width="500" Height="280" Stretch="UniformToFill" />
+    <Border Background="#80090B1C" Width="500" Height="280" />
+    <TitleBar Title="" ShowMinimize="False" ShowClose="False" />
+    <Image Source="{Icon}" Height="80" Width="80" HorizontalAlignment="Center" Margin="0,44,0,0" />
+    <TextBlock Name="StatusText" HorizontalAlignment="Center" FontSize="18" Foreground="#FFFFFF" Margin="0,157,0,0" />
+    <ProgressBar Name="PrimaryProgressBar" Width="430" Height="10" HorizontalAlignment="Center" Margin="0,197,0,0" />
+    <Button Content="{Common.Cancel}" Name="CancelButton" HorizontalAlignment="Center" Margin="0,227,0,0" Height="32" Width="120" />
+</BloxstrapCustomBootstrapper>

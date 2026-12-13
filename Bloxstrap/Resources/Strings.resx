@@ -455,7 +455,7 @@ Would you like to upgrade your currently installed version?</value>
     <value>Global Theme</value>
   </data>
   <data name="Menu.Appearance.Icon.Description" xml:space="preserve">
-    <value>Choose what icon it should use.</value>
+    <value>Choose a built-in icon or your own ICO, PNG or SVG file.</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Icon</value>
@@ -1507,4 +1507,11 @@ Defaulting to {1}.</value>
   <data name="UpdateBusy" xml:space="preserve"><value>DogeStrap {0} is available. Close other DogeStrap windows and background instances, then try again.</value></data>
   <data name="UpdateConfirm" xml:space="preserve"><value>Install DogeStrap {0} and restart? Unsaved settings will be lost.</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>Downloading and verifying…</value></data>
+  <data name="MintGlass" xml:space="preserve"><value>Mint glass</value></data>
+  <data name="VioletGlass" xml:space="preserve"><value>Violet glass</value></data>
+  <data name="Enums.CustomThemeTemplate.Wallpaper" xml:space="preserve"><value>Custom background</value></data>
+  <data name="LoaderBackground" xml:space="preserve"><value>Loading screen background</value></data>
+  <data name="LoaderHint" xml:space="preserve"><value>PNG, JPEG or BMP. A local copy replaces the previous image immediately.</value></data>
+  <data name="LoaderSync" xml:space="preserve"><value>The loading screen follows the app background selected above.</value></data>
+  <data name="LoaderImageError" xml:space="preserve"><value>Could not save the image. Check the file and try again.</value></data>
 </root>

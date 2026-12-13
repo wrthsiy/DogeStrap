@@ -3658,6 +3658,10 @@ namespace Bloxstrap.Resources {
         public static string UpdateBusy => ResourceManager.GetString("UpdateBusy", resourceCulture);
         public static string UpdateConfirm => ResourceManager.GetString("UpdateConfirm", resourceCulture);
         public static string UpdateDownloading => ResourceManager.GetString("UpdateDownloading", resourceCulture);
+        public static string LoaderBackground => ResourceManager.GetString("LoaderBackground", resourceCulture);
+        public static string LoaderHint => ResourceManager.GetString("LoaderHint", resourceCulture);
+        public static string LoaderSync => ResourceManager.GetString("LoaderSync", resourceCulture);
+        public static string LoaderImageError => ResourceManager.GetString("LoaderImageError", resourceCulture);
         public static string DeploymentIntro => ResourceManager.GetString("DeploymentIntro", resourceCulture);
         public static string DeploymentUpdates => ResourceManager.GetString("DeploymentUpdates", resourceCulture);
         public static string DeploymentUpdatesHint => ResourceManager.GetString("DeploymentUpdatesHint", resourceCulture);

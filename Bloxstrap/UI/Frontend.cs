@@ -90,6 +90,10 @@ namespace Bloxstrap.UI
                 BootstrapperStyle.ByfronDialog => new ByfronDialog(),
                 BootstrapperStyle.FluentDialog => new FluentDialog(false),
                 BootstrapperStyle.FluentAeroDialog => new FluentDialog(true),
+                BootstrapperStyle.MintGlass or BootstrapperStyle.VioletGlass => new FluentDialog(true, style),
+                BootstrapperStyle.Landscape or BootstrapperStyle.Wallpaper or
+                BootstrapperStyle.Aurora or BootstrapperStyle.Sunset or BootstrapperStyle.Sakura or BootstrapperStyle.Peaks
+                    => new FluentDialog(false, style),
                 BootstrapperStyle.CustomDialog => GetCustomBootstrapper(),
                 _ => new FluentDialog(false)
             };

@@ -376,6 +376,7 @@ namespace Bloxstrap
                 }
 
                 Settings.Load();
+                CustomLauncherIcon.MigrateExisting();
                 State.Load();
                 FastFlags.Load();
 

@@ -3,6 +3,7 @@
     public enum CustomThemeTemplate
     {
         Blank,
-        Simple
+        Simple,
+        Wallpaper
     }
 }

@@ -106,11 +106,14 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
         }
         #endregion
 
-        public FluentDialog(bool aero)
+        public FluentDialog(bool aero, BootstrapperStyle? preset = null)
         {
             InitializeComponent();
 
             _viewModel = new FluentDialogViewModel(this, aero);
+            if (preset is BootstrapperStyle style)
+                ApplyPreset(style, aero);
+
             DataContext = _viewModel;
             Title = App.Settings.Prop.BootstrapperTitle;
             Icon = App.Settings.Prop.BootstrapperIcon.GetImageSource();
@@ -118,6 +121,59 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
             // setting this to true for mica results in the window being undraggable
             if (aero)
                 AllowsTransparency = true;
+        }
+
+        private void ApplyPreset(BootstrapperStyle style, bool glass)
+        {
+            var photo = style == BootstrapperStyle.Wallpaper ? LoadingBackground.TryLoad(LoadingBackground.DefaultPath) : null;
+            var scene = style is BootstrapperStyle.Landscape or BootstrapperStyle.Wallpaper
+                ? LandscapeTheme.Current.Id : style.ToString();
+            var accent = style switch
+            {
+                BootstrapperStyle.Landscape or BootstrapperStyle.Wallpaper => LandscapeTheme.Current.Highlight,
+                BootstrapperStyle.Sunset => "#FFB66B",
+                BootstrapperStyle.Sakura => "#FFAFCF",
+                BootstrapperStyle.Peaks => "#9DDCFF",
+                BootstrapperStyle.VioletGlass => "#C1A1FF",
+                _ => "#76F5D6"
+            };
+            var color = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(accent);
+            if (glass)
+            {
+                _viewModel.BackgroundColourBrush = new SolidColorBrush(System.Windows.Media.Color.FromArgb(155, 10, 13, 26));
+                Shade.Background = new RadialGradientBrush(
+                    System.Windows.Media.Color.FromArgb(95, color.R, color.G, color.B),
+                    System.Windows.Media.Color.FromArgb(24, 8, 10, 20))
+                {
+                    Center = new System.Windows.Point(0.5, 0),
+                    GradientOrigin = new System.Windows.Point(0.5, 0),
+                    RadiusX = 0.7, RadiusY = 0.85
+                };
+            }
+            else
+            {
+                _viewModel.WindowBackdropType = Wpf.Ui.Appearance.BackgroundType.None;
+                var source = photo ?? new BitmapImage(new Uri($"pack://application:,,,/DogeStrap;component/Resources/Landscapes/{scene}.png"));
+                if (photo != null)
+                    RenderOptions.SetBitmapScalingMode(Scenery, BitmapScalingMode.HighQuality);
+                Scenery.Background = new ImageBrush(source)
+                {
+                    Stretch = Stretch.UniformToFill,
+                    // Frame the sun beside the logo in the wide landscape artwork.
+                    Viewbox = photo != null ? new Rect(0, 0, 1, 1) : new Rect(scene == "Sakura" ? 0 : 0.28, 0, 0.50, 1)
+                };
+                Scenery.Visibility = Visibility.Visible;
+                Shade.Background = new LinearGradientBrush(
+                    System.Windows.Media.Color.FromArgb(12, 9, 10, 26),
+                    System.Windows.Media.Color.FromArgb(238, 9, 10, 26), 90);
+            }
+
+            StatusLabel.Foreground = System.Windows.Media.Brushes.White;
+            StatusLabel.TextAlignment = TextAlignment.Center;
+            LoadingBar.Foreground = new SolidColorBrush(color);
+            LoadingBar.Background = new SolidColorBrush(System.Windows.Media.Color.FromArgb(48, 255, 255, 255));
+            CancelAction.Foreground = System.Windows.Media.Brushes.White;
+            CancelAction.Background = new SolidColorBrush(System.Windows.Media.Color.FromArgb(180, 25, 26, 41));
         }
 
         private void UiWindow_Closing(object sender, CancelEventArgs e)

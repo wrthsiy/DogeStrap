@@ -44,14 +44,24 @@ namespace Bloxstrap.UI.ViewModels.Settings
         {
             var dialog = new OpenFileDialog
             {
-                Filter = $"{Strings.Menu_IconFiles}|*.ico"
+                Filter = $"{Strings.Menu_IconFiles} (ICO, PNG, SVG)|*.ico;*.png;*.svg|ICO|*.ico|PNG|*.png|SVG|*.svg"
             };
 
             if (dialog.ShowDialog() != true)
                 return;
 
-            CustomIconLocation = dialog.FileName;
-            OnPropertyChanged(nameof(CustomIconLocation));
+            try
+            {
+                App.Settings.Prop.BootstrapperIconCustomLocation = CustomLauncherIcon.Import(dialog.FileName);
+                Icon = BootstrapperIcon.IconCustom;
+                OnPropertyChanged(nameof(Icon));
+                Icons.First(x => x.IconType == BootstrapperIcon.IconCustom).RefreshImage();
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("Appearance::BrowseCustomIcon", ex);
+                Frontend.ShowMessageBox(string.Format(Strings.Dialog_IconLoadFailed, ex.Message), MessageBoxImage.Error);
+            }
         }
 
         public AppearanceViewModel(Page page)
@@ -92,9 +102,53 @@ namespace Bloxstrap.UI.ViewModels.Settings
             set
             {
                 App.Settings.Prop.BootstrapperStyle = value;
-                OnPropertyChanged(nameof(CustomThemesExpanded)); // TODO: only fire when needed
+                OnPropertyChanged(nameof(CustomThemesExpanded));
+                OnPropertyChanged(nameof(ShowBackgroundPicker));
+                OnPropertyChanged(nameof(BackgroundPreview));
+                OnPropertyChanged(nameof(IsLandscape));
             }
         }
+
+        public bool IsLandscape => Dialog == BootstrapperStyle.Landscape;
+
+        private string? BackgroundPath
+        {
+            get
+            {
+                if (Dialog == BootstrapperStyle.Wallpaper)
+                    return LoadingBackground.DefaultPath;
+                if (!CustomThemesExpanded || SelectedCustomTheme is null || !CustomThemes.Contains(SelectedCustomTheme))
+                    return null;
+
+                string path = Path.Combine(Paths.CustomThemes, SelectedCustomTheme, "Background.png");
+                return File.Exists(path) ? path : null;
+            }
+        }
+
+        public bool ShowBackgroundPicker => BackgroundPath != null;
+        public System.Windows.Media.ImageSource? BackgroundPreview =>
+            BackgroundPath is string path ? LoadingBackground.TryLoad(path) ?? LandscapeTheme.Current.Image : null;
+
+        public ICommand BrowseBackgroundCommand => new RelayCommand(() =>
+        {
+            if (BackgroundPath is not string destination)
+                return;
+
+            var picker = new OpenFileDialog { Filter = "PNG, JPEG, BMP|*.png;*.jpg;*.jpeg;*.bmp" };
+            if (picker.ShowDialog(Window.GetWindow(_page)) != true)
+                return;
+
+            try
+            {
+                LoadingBackground.Import(picker.FileName, destination);
+                OnPropertyChanged(nameof(BackgroundPreview));
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("Appearance::BrowseBackground", ex);
+                Frontend.ShowMessageBox(Strings.LoaderImageError, MessageBoxImage.Error);
+            }
+        });
 
         public bool CustomThemesExpanded => App.Settings.Prop.BootstrapperStyle == BootstrapperStyle.CustomDialog;
 
@@ -103,35 +157,19 @@ namespace Bloxstrap.UI.ViewModels.Settings
         public BootstrapperIcon Icon
         {
             get => App.Settings.Prop.BootstrapperIcon;
-            set => App.Settings.Prop.BootstrapperIcon = value; 
+            set
+            {
+                App.Settings.Prop.BootstrapperIcon = value;
+                OnPropertyChanged(nameof(IsCustomIcon));
+            }
         }
+
+        public bool IsCustomIcon => Icon == BootstrapperIcon.IconCustom;
 
         public string Title
         {
             get => App.Settings.Prop.BootstrapperTitle;
             set => App.Settings.Prop.BootstrapperTitle = value;
-        }
-
-        public string CustomIconLocation
-        {
-            get => App.Settings.Prop.BootstrapperIconCustomLocation;
-            set
-            {
-                if (String.IsNullOrEmpty(value))
-                {
-                    if (App.Settings.Prop.BootstrapperIcon == BootstrapperIcon.IconCustom)
-                        App.Settings.Prop.BootstrapperIcon = BootstrapperIcon.IconDogeStrap;
-                }
-                else
-                {
-                    App.Settings.Prop.BootstrapperIcon = BootstrapperIcon.IconCustom;
-                }
-
-                App.Settings.Prop.BootstrapperIconCustomLocation = value;
-
-                OnPropertyChanged(nameof(Icon));
-                OnPropertyChanged(nameof(Icons));
-            }
         }
 
         private void DeleteCustomThemeStructure(string name)
@@ -338,7 +376,13 @@ namespace Bloxstrap.UI.ViewModels.Settings
         public string? SelectedCustomTheme
         {
             get => App.Settings.Prop.SelectedCustomTheme;
-            set => App.Settings.Prop.SelectedCustomTheme = value;
+            set
+            {
+                App.Settings.Prop.SelectedCustomTheme = value;
+                OnPropertyChanged(nameof(IsCustomThemeSelected));
+                OnPropertyChanged(nameof(ShowBackgroundPicker));
+                OnPropertyChanged(nameof(BackgroundPreview));
+            }
         }
 
         public string SelectedCustomThemeName { get; set; } = "";
