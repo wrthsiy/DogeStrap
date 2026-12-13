@@ -35,4 +35,4 @@ For help, join the [DogeStrap Discord](https://discord.gg/ZFTx2Ch8UK). Bugs and 
 
 DogeStrap is an independent fork of [Corestrap](https://github.com/selvoxel/corestrap) (formerly Bloxstrap) by pizzaboxer and contributors. The interface uses [WPF UI](https://github.com/lepoco/wpfui). See the [MIT license](LICENSE).
 
-[download-windows]: https://github.com/wrthsiy/DogeStrap/releases/download/v1.5.0/DogeStrap-v1.5.0.exe
+[download-windows]: https://github.com/wrthsiy/DogeStrap/releases/download/v1.5.1/DogeStrap-v1.5.1.exe
