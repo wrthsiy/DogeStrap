@@ -61,7 +61,7 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.ActivityTitle}" PageType="{x:Type pages:ActivityPage}" Icon="DataBarVertical24" Tag="activity" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="Add28" Tag="integrations" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.GameSettings}" PageType="{x:Type pages:BehaviourPage}" Icon="PlaySettings20" Tag="bootstrapper" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.DeploymentTitle}" PageType="{x:Type pages:DeploymentPage}" Icon="Flag24" Tag="deployment" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.DeploymentTitle}" PageType="{x:Type pages:DeploymentPage}" Icon="CloudArrowDown20" Tag="deployment" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="WrenchScrewdriver20" Tag="mods" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlags_Title}" PageType="{x:Type pages:FastFlagsPage}" Icon="Flag24" Tag="fastflags" />
                     <ui:NavigationItem Content="Doge Profiles" PageType="{x:Type pages:DogeProfilesPage}" Icon="AnimalDog24" Tag="dogeprofiles" />

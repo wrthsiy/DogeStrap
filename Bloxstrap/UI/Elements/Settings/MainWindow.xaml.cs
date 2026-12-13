@@ -1,6 +1,10 @@
 ﻿using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Shell;
+using WindowMode = System.Windows.WindowState;
 using System.Windows.Threading;
 
 using Wpf.Ui.Controls.Interfaces;
@@ -18,6 +22,71 @@ namespace Bloxstrap.UI.Elements.Settings
     public partial class MainWindow : INavigationWindow
     {
         private Models.Persistable.WindowState _state => App.State.Prop.SettingsWindow;
+        private WindowMode? _previousMode;
+        private WindowChrome? _previousChrome;
+        private WindowStyle _previousStyle;
+        private Thickness? _previousBorder;
+
+        protected override void OnStateChanged(EventArgs e)
+        {
+            base.OnStateChanged(e);
+
+            // WPF UI reserves space for resize handles even when F11 removes WindowChrome.
+            for (DependencyObject? parent = Content as Visual; parent is Visual; parent = VisualTreeHelper.GetParent(parent))
+            {
+                if (parent is not Wpf.Ui.Controls.ClientAreaBorder border)
+                    continue;
+
+                if (_previousMode.HasValue && WindowState == WindowMode.Maximized)
+                {
+                    _previousBorder ??= border.BorderThickness;
+                    border.Padding = default;
+                    border.BorderThickness = default;
+                }
+                else if (_previousBorder is Thickness thickness)
+                {
+                    border.BorderThickness = thickness;
+                    _previousBorder = null;
+                }
+                break;
+            }
+        }
+
+        protected override void OnPreviewKeyDown(KeyEventArgs e)
+        {
+            base.OnPreviewKeyDown(e);
+            if (e.Handled || Keyboard.Modifiers != ModifierKeys.None ||
+                (e.Key != Key.F11 && !(e.Key == Key.Escape && _previousMode.HasValue)))
+                return;
+
+            e.Handled = true;
+            if (e.IsRepeat)
+                return;
+
+            if (_previousMode is WindowMode previous)
+            {
+                WindowState = WindowMode.Normal;
+                WindowStyle = _previousStyle;
+                ClearValue(ResizeModeProperty);
+                WindowChrome.SetWindowChrome(this, _previousChrome);
+                RootTitleBar.Visibility = Visibility.Visible;
+                _previousMode = null;
+                WindowState = previous;
+                UpdateCorners();
+            }
+            else
+            {
+                _previousMode = WindowState;
+                _previousStyle = WindowStyle;
+                _previousChrome = WindowChrome.GetWindowChrome(this);
+                WindowState = WindowMode.Normal;
+                RootTitleBar.Visibility = Visibility.Collapsed;
+                WindowChrome.SetWindowChrome(this, null);
+                WindowStyle = WindowStyle.None;
+                ResizeMode = ResizeMode.NoResize;
+                WindowState = WindowMode.Maximized;
+            }
+        }
 
         public MainWindow(bool showAlreadyRunningWarning)
         {
@@ -29,6 +98,7 @@ namespace Bloxstrap.UI.Elements.Settings
             DataContext = viewModel;
             
             InitializeComponent();
+            SmoothPageScroll.Attach(RootFrame);
 
             App.Logger.WriteLine("MainWindow", "Initializing settings window");
 
@@ -150,11 +220,14 @@ namespace Bloxstrap.UI.Elements.Settings
                     e.Cancel = true;
             }
             
-            _state.Width = this.Width;
-            _state.Height = this.Height;
-
-            _state.Top = this.Top;
-            _state.Left = this.Left;
+            var bounds = RestoreBounds;
+            if (!bounds.IsEmpty)
+            {
+                _state.Width = bounds.Width;
+                _state.Height = bounds.Height;
+                _state.Top = bounds.Top;
+                _state.Left = bounds.Left;
+            }
 
             _state.LastSettingsTab = GetCurrentTabTag() ?? _state.LastSettingsTab;
 

@@ -5,9 +5,9 @@
     xmlns:r="clr-namespace:Bloxstrap.Resources"
     xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls" Scrollable="True">
     <StackPanel Margin="0,0,16,16">
-        <Border CornerRadius="14" Height="204">
+        <Border CornerRadius="14" Height="204" SizeChanged="ResizeBanner" RenderOptions.BitmapScalingMode="NearestNeighbor">
             <Border.Background>
-                <ImageBrush ImageSource="{DynamicResource LandscapeImage}" Stretch="Fill"/>
+                <ImageBrush ImageSource="{DynamicResource LandscapeImage}" Stretch="UniformToFill"/>
             </Border.Background>
             <Border CornerRadius="14">
                 <Border.Background>

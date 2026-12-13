@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Shell;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 using Wpf.Ui.Mvvm.Contracts;
@@ -46,6 +47,25 @@ namespace Bloxstrap.UI.Elements.Base
             }
 
             base.OnSourceInitialized(e);
+            UpdateCorners();
+        }
+
+        protected override void OnStateChanged(EventArgs e)
+        {
+            base.OnStateChanged(e);
+            UpdateCorners();
+        }
+
+        protected void UpdateCorners()
+        {
+            bool rounded = WindowState == System.Windows.WindowState.Normal;
+            WindowCornerPreference = rounded ? WindowCornerPreference.Round : WindowCornerPreference.DoNotRound;
+            if (WindowChrome.GetWindowChrome(this) is { } chrome && !chrome.IsFrozen)
+            {
+                // WPF ignores CornerRadius when the glass frame covers the client area.
+                chrome.GlassFrameThickness = new Thickness(0);
+                chrome.CornerRadius = new CornerRadius(rounded ? 24 : 0);
+            }
         }
     }
 }

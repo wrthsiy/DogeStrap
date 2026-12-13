@@ -25,6 +25,12 @@ public partial class HomePage
         };
     }
 
+    private void ResizeBanner(object sender, SizeChangedEventArgs e)
+    {
+        if (e.WidthChanged)
+            ((FrameworkElement)sender).Height = Math.Clamp(e.NewSize.Width / 4.5, 204, 310);
+    }
+
     private void Play(object sender, RoutedEventArgs e) => MainWindow.StartPlayer("-player");
 
     private void ShowFps(object sender, RoutedEventArgs e) =>

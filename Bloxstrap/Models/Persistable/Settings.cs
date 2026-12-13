@@ -25,6 +25,8 @@ namespace Bloxstrap.Models.Persistable
         public bool EnableFullbright { get; set; }
         public string PlayerLoadingIcon { get; set; } = "";
         public string PlayerMenuIcon { get; set; } = "";
+        public bool PlayerUpdatesEnabled { get; set; } = true;
+
         public string PlayerChannel { get; set; } = "";
 
         public string PlayerVersionOverride { get; set; } = "";

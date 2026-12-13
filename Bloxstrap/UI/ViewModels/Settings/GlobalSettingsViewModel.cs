@@ -9,10 +9,6 @@ namespace Bloxstrap.UI.ViewModels.Settings
 {
     public class GlobalSettingsViewModel : NotifyPropertyChangedViewModel
     {
-        private const string RobloxRunningMessage =
-            "Roblox is running. Close Roblox (RobloxPlayerBeta) and save again - otherwise it would overwrite your changes when it exits. Nothing was saved.\n\n" +
-            "Закройте Roblox и повторите сохранение. Изменения не сохранены.";
-
         private readonly GlobalSettingsManager _manager = new();
 
         // shown when the file doesn't contain the tag yet. A tag is only written to the file if you press Save.
@@ -143,7 +139,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             // 1. never touch the file while Roblox is running
             if (GlobalSettingsManager.IsRobloxRunning())
             {
-                Frontend.ShowMessageBox(RobloxRunningMessage, MessageBoxImage.Warning);
+                Frontend.ShowMessageBox(Strings.Menu_GlobalSettings_RobloxRunning, MessageBoxImage.Warning);
                 return;
             }
 
@@ -182,7 +178,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
                     break;
 
                 case GlobalSettingsSaveResult.RobloxRunning:
-                    Frontend.ShowMessageBox(RobloxRunningMessage, MessageBoxImage.Warning);
+                    Frontend.ShowMessageBox(Strings.Menu_GlobalSettings_RobloxRunning, MessageBoxImage.Warning);
                     break;
 
                 case GlobalSettingsSaveResult.NotLoaded:

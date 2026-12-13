@@ -424,6 +424,13 @@ namespace Bloxstrap
             bool hasVersionArgument = App.LaunchSettings.VersionFlag.Active && !string.IsNullOrEmpty(App.LaunchSettings.VersionFlag.Data);
             string? playerOverride = _launchMode == LaunchMode.Player && !hasVersionArgument ? App.Settings.Prop.PlayerVersionOverride : null;
 
+            if (_launchMode == LaunchMode.Player && !hasVersionArgument && string.IsNullOrEmpty(playerOverride)
+                && !App.Settings.Prop.PlayerUpdatesEnabled && !_mustUpgrade
+                && Settings.IsPlayerVersionId(AppData.DistributionState.VersionGuid))
+            {
+                playerOverride = AppData.DistributionState.VersionGuid;
+            }
+
             if (!string.IsNullOrEmpty(playerOverride))
             {
                 if (!Settings.IsPlayerVersionId(playerOverride))

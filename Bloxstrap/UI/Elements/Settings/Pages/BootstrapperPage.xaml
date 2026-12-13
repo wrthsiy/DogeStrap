@@ -63,24 +63,10 @@
         </ui:Card>
 
         <controls:OptionControl
-            Header="Auto-Rejoin"
-            Description="Автоматически перезаходить на сервер при вылете. Rejoins the same public server 5 seconds after a Roblox crash (at most 3 attempts per 10 minutes). Needs Activity tracking to be turned on (Integrations tab).">
+            Header="{x:Static resources:Strings.Menu_AutoRejoin_Title}"
+            Description="{x:Static resources:Strings.Menu_AutoRejoin_Description}">
             <ui:ToggleSwitch IsChecked="{Binding AutoRejoinEnabled, Mode=TwoWay}" />
         </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Behaviour_ForceRobloxReinstall_Title}"
-            Description="{x:Static resources:Strings.Menu_Behaviour_ForceRobloxReinstall_Description}">
-            <controls:OptionControl.Style>
-                <Style TargetType="controls:OptionControl">
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsRobloxInstallationMissing, Mode=OneTime}" Value="True">
-                            <Setter Property="IsEnabled" Value="False" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </controls:OptionControl.Style>
-            <ui:ToggleSwitch IsChecked="{Binding ForceRobloxReinstallation, Mode=TwoWay}" />
-        </controls:OptionControl>
     </StackPanel>
 </ui:UiPage>

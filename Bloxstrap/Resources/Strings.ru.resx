@@ -1494,4 +1494,20 @@ DogeStrap был установлен в "{1}".</value>
   <data name="GameSettings" xml:space="preserve"><value>Настройки игры</value></data>
   <data name="GlobalPageTitle" xml:space="preserve"><value>Глобальные настройки</value></data>
   <data name="AccentTitle" xml:space="preserve"><value>Акцентный цвет</value></data>
+  <data name="DeploymentIntro" xml:space="preserve"><value>Настройте установку и обновления DogeStrap и Roblox.</value></data>
+  <data name="DeploymentUpdates" xml:space="preserve"><value>Обновлять Roblox Player</value></data>
+  <data name="DeploymentUpdatesHint" xml:space="preserve"><value>Отключите, чтобы сохранить установленную сборку. Закреплённая версия имеет приоритет.</value></data>
+  <data name="DeploymentChannelName" xml:space="preserve"><value>Канал</value></data>
+  <data name="DeploymentChannelHelp" xml:space="preserve"><value>Введите канал Player или очистите поле для автоматического выбора.</value></data>
+  <data name="DeploymentPolicy" xml:space="preserve"><value>Смена канала</value></data>
+  <data name="DeploymentPolicyHint" xml:space="preserve"><value>Разрешить Roblox менять канал обновлений или сохранить выбранный.</value></data>
+  <data name="DeploymentAuto" xml:space="preserve"><value>Менять автоматически</value></data>
+  <data name="DeploymentKeep" xml:space="preserve"><value>Сохранить выбранный</value></data>
+  <data name="DeploymentVersion" xml:space="preserve"><value>Версия</value></data>
+  <data name="DeploymentChecking" xml:space="preserve"><value>Проверка…</value></data>
+  <data name="DeploymentUnavailable" xml:space="preserve"><value>Канал недоступен</value></data>
+  <data name="DeploymentOffline" xml:space="preserve"><value>Не удалось проверить версию</value></data>
+  <data name="Menu.AutoRejoin.Title" xml:space="preserve"><value>Автопереподключение</value></data>
+  <data name="Menu.AutoRejoin.Description" xml:space="preserve"><value>Через 5 секунд после сбоя Roblox приложение попробует вернуться на тот же публичный сервер. До 3 попыток за 10 минут. Включите отслеживание активности в разделе «Интеграции».</value></data>
+  <data name="Menu.GlobalSettings.RobloxRunning" xml:space="preserve"><value>Изменения не сохранены. Закройте Roblox (RobloxPlayerBeta) и повторите сохранение. Иначе при выходе Roblox может перезаписать ваши изменения.</value></data>
 </root>

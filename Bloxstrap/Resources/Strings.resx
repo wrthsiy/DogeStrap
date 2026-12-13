@@ -1475,4 +1475,27 @@ Defaulting to {1}.</value>
   <data name="GameSettings" xml:space="preserve"><value>Game settings</value></data>
   <data name="GlobalPageTitle" xml:space="preserve"><value>Global settings</value></data>
   <data name="AccentTitle" xml:space="preserve"><value>Accent color</value></data>
+  <data name="DeploymentIntro" xml:space="preserve"><value>Manage installation and updates for DogeStrap and Roblox.</value></data>
+  <data name="DeploymentUpdates" xml:space="preserve"><value>Update Roblox Player</value></data>
+  <data name="DeploymentUpdatesHint" xml:space="preserve"><value>Turn off to keep the installed build. A pinned version takes priority.</value></data>
+  <data name="DeploymentChannelName" xml:space="preserve"><value>Channel</value></data>
+  <data name="DeploymentChannelHelp" xml:space="preserve"><value>Enter a Player channel or clear the field for automatic selection.</value></data>
+  <data name="DeploymentPolicy" xml:space="preserve"><value>Channel changes</value></data>
+  <data name="DeploymentPolicyHint" xml:space="preserve"><value>Choose whether Roblox can change the update channel.</value></data>
+  <data name="DeploymentAuto" xml:space="preserve"><value>Change automatically</value></data>
+  <data name="DeploymentKeep" xml:space="preserve"><value>Keep selected channel</value></data>
+  <data name="DeploymentVersion" xml:space="preserve"><value>Version</value></data>
+  <data name="DeploymentChecking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="DeploymentUnavailable" xml:space="preserve"><value>Channel unavailable</value></data>
+  <data name="DeploymentOffline" xml:space="preserve"><value>Could not check version</value></data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve"><value>2015 (V1)</value></data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V2" xml:space="preserve"><value>2020 (V2)</value></data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4" xml:space="preserve"><value>2023 (V4)</value></data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve"><value>2023 (V4 + New UI)</value></data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve"><value>Direct3D 10</value></data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve"><value>Direct3D 11</value></data>
+  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve"><value>Rendering mode</value></data>
+  <data name="Menu.AutoRejoin.Title" xml:space="preserve"><value>Auto-Rejoin</value></data>
+  <data name="Menu.AutoRejoin.Description" xml:space="preserve"><value>Rejoin the same public server 5 seconds after Roblox crashes, with up to 3 attempts in 10 minutes. Enable activity tracking under Integrations.</value></data>
+  <data name="Menu.GlobalSettings.RobloxRunning" xml:space="preserve"><value>Changes were not saved. Close Roblox (RobloxPlayerBeta) and save again. Otherwise, Roblox may overwrite your changes when it exits.</value></data>
 </root>

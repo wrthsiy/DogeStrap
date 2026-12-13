@@ -48,12 +48,5 @@
             }
         }
 
-        public bool IsRobloxInstallationMissing => !App.IsPlayerInstalled && !App.IsStudioInstalled;
-
-        public bool ForceRobloxReinstallation
-        {
-            get => App.State.Prop.ForceReinstall || IsRobloxInstallationMissing;
-            set => App.State.Prop.ForceReinstall = value;
-        }
     }
 }
