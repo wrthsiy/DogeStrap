@@ -13,6 +13,10 @@
       Scrollable="True">
     <StackPanel Margin="0,0,14,14">
         <TextBlock Text="{x:Static resources:Strings.Menu_About_Licenses}" FontWeight="Medium" FontSize="24" Margin="0,0,0,16" />
+        <TextBlock Margin="0,0,0,16" TextWrapping="Wrap">
+            Play Fill / Rotate CW Glass · <Hyperlink Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" CommandParameter="https://thesvg.org/ui">theSVG</Hyperlink> ·
+            <Hyperlink Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" CommandParameter="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Hyperlink> · WPF adaptation
+        </TextBlock>
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" />

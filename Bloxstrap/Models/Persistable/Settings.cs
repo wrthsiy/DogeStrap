@@ -9,6 +9,8 @@ namespace Bloxstrap.Models.Persistable
         public BootstrapperIcon BootstrapperIcon { get; set; } = BootstrapperIcon.IconDogeStrap;
         public string BootstrapperTitle { get; set; } = App.ProjectName;
         public string BootstrapperIconCustomLocation { get; set; } = "";
+        public string Landscape { get; set; } = "Sunset";
+
         public Theme Theme { get; set; } = Theme.Default;
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool DeveloperMode { get; set; } = false;
@@ -18,7 +20,7 @@ namespace Bloxstrap.Models.Persistable
         public bool UseFastFlagManager { get; set; } = true;
         public bool WPFSoftwareRender { get; set; } = false;
         public bool EnableAnalytics { get; set; } = false;
-        public string DogeAccent { get; set; } = "";
+        public string DogeAccent { get; set; } = DogeAccents.Landscape;
         public bool BackgroundUpdatesEnabled { get; set; } = false;
         public bool EnableFullbright { get; set; }
         public string PlayerLoadingIcon { get; set; } = "";

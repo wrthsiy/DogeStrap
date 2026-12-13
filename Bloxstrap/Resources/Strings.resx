@@ -1458,4 +1458,21 @@ Defaulting to {1}.</value>
   <data name="DeploymentHint" xml:space="preserve"><value>Leave blank for automatic selection. Enter production or another channel name. A pinned Player version takes precedence.</value></data>
   <data name="DeploymentInvalid" xml:space="preserve"><value>Use Latin letters, digits, hyphens or underscores.</value></data>
   <data name="CorestrapCredit" xml:space="preserve"><value>Independent fork of Corestrap</value></data>
+  <data name="LandscapeTitle" xml:space="preserve"><value>Application background</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Amber sunset</value></data>
+  <data name="Aurora" xml:space="preserve"><value>Polar night</value></data>
+  <data name="Sakura" xml:space="preserve"><value>Cherry blossom</value></data>
+  <data name="Peaks" xml:space="preserve"><value>Blue peaks</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Home</value></data>
+  <data name="ActivityTitle" xml:space="preserve"><value>Activity</value></data>
+  <data name="QuickSettings" xml:space="preserve"><value>Quick settings</value></data>
+  <data name="QuickRejoin" xml:space="preserve"><value>Auto-Rejoin</value></data>
+  <data name="QuickTracking" xml:space="preserve"><value>Activity tracking</value></data>
+  <data name="QuickPlay" xml:space="preserve"><value>Play</value></data>
+  <data name="QuickFps" xml:space="preserve"><value>FPS limit</value></data>
+  <data name="QuickAuto" xml:space="preserve"><value>Automatic channel</value></data>
+  <data name="QuickMenu" xml:space="preserve"><value>Launch menu</value></data>
+  <data name="GameSettings" xml:space="preserve"><value>Game settings</value></data>
+  <data name="GlobalPageTitle" xml:space="preserve"><value>Global settings</value></data>
+  <data name="AccentTitle" xml:space="preserve"><value>Accent color</value></data>
 </root>

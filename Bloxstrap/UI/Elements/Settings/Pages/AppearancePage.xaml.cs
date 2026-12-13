@@ -14,6 +14,19 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             DataContext = new AppearanceViewModel(this);
             InitializeComponent();
+            Landscapes.ItemsSource = LandscapeTheme.Options;
+            Landscapes.SelectedItem = LandscapeTheme.Current;
+        }
+
+        private void SelectLandscape(object sender, SelectionChangedEventArgs e)
+        {
+            if (Landscapes.SelectedItem is LandscapeTheme.Option option)
+            {
+                App.Settings.Prop.Landscape = option.Id;
+                LandscapeTheme.Apply();
+                if (App.Settings.Prop.DogeAccent == DogeAccents.Landscape)
+                    DogeAccents.Apply(DogeAccents.Landscape);
+            }
         }
 
         private bool _loadingAccent = false;

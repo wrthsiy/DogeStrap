@@ -16,18 +16,66 @@
 
         <controls:OptionControl
             Header="{x:Static resources:Strings.Menu_Appearance_Global_Theme_Title}">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding Themes, Mode=OneTime}" Text="{Binding Theme, Mode=TwoWay}">
-                <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-            </ComboBox>
+            <ListBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme, Mode=TwoWay}"
+                     BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border Background="{TemplateBinding Background}" Padding="12,8" CornerRadius="7">
+                                        <TextBlock Foreground="{TemplateBinding Foreground}" Text="{Binding Converter={StaticResource EnumNameConverter}}"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#20888888"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource LandscapeButton}"/>
+                                            <Setter Property="Foreground" Value="White"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
         </controls:OptionControl>
 
+        <TextBlock Text="{x:Static resources:Strings.LandscapeTitle}" FontWeight="SemiBold" FontSize="18" Margin="0,18,0,10"/>
+        <ListBox x:Name="Landscapes" BorderThickness="0" Background="Transparent" Padding="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="SelectLandscape">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <Border x:Name="Tile" CornerRadius="10" BorderThickness="2" BorderBrush="Transparent" Margin="4" Padding="4" Background="{DynamicResource LandscapePanel}">
+                                    <StackPanel>
+                                        <Image Height="104" RenderOptions.BitmapScalingMode="NearestNeighbor" Source="{Binding Image}" Stretch="UniformToFill"/>
+                                        <TextBlock Margin="8,7" Text="{Binding Name}" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="Gray"/></Trigger>
+                                    <Trigger Property="IsSelected" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource LandscapeAccent}"/></Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+
         <controls:OptionControl
-            Header="Accent color"
-            Description="Doge themes for buttons, toggles and highlights. Press Save to keep your choice.">
+            Header="{x:Static resources:Strings.AccentTitle}">
             <ComboBox Width="200" Padding="10,5,10,5" Loaded="DogeAccentComboBox_Loaded" SelectionChanged="DogeAccentComboBox_SelectionChanged" />
         </controls:OptionControl>
 

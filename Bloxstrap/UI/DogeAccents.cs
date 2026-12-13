@@ -10,6 +10,7 @@ namespace Bloxstrap.UI
     /// </summary>
     static class DogeAccents
     {
+        public const string Landscape = "Landscape";
         public const string SystemDefault = "System default";
 
         private static readonly Dictionary<string, Color> _accents = new()
@@ -19,14 +20,21 @@ namespace Bloxstrap.UI
             { "Dark Moon", Color.FromRgb(0x62, 0x72, 0xA4) }
         };
 
-        public static IReadOnlyList<string> Names { get; } = new[] { SystemDefault }.Concat(_accents.Keys).ToArray();
+        public static IReadOnlyList<string> Names { get; } = new[] { Landscape, SystemDefault }.Concat(_accents.Keys).ToArray();
 
         /// <summary>
         /// Applies the named accent. Returns false (and changes nothing) for an empty/unknown name or the system default.
         /// </summary>
         public static bool TryApply(string? name)
         {
-            if (string.IsNullOrEmpty(name) || !_accents.TryGetValue(name, out Color color))
+            Color color;
+            if (name == Landscape)
+            {
+                var background = LandscapeTheme.Current;
+                color = (Color)ColorConverter.ConvertFromString(App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark
+                    ? background.Highlight : background.Button);
+            }
+            else if (string.IsNullOrEmpty(name) || !_accents.TryGetValue(name, out color))
                 return false;
 
             Accent.Apply(color, App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark ? ThemeType.Dark : ThemeType.Light);

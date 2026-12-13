@@ -12,8 +12,12 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
     {
         public GlobalSettingsPage()
         {
-            DataContext = new GlobalSettingsViewModel();
             InitializeComponent();
+            Loaded += (_, _) =>
+            {
+                if (System.Windows.Window.GetWindow(this) is MainWindow window)
+                    DataContext = window.GlobalSettings;
+            };
         }
 
         private void ValidateFramerate(object sender, TextCompositionEventArgs e)

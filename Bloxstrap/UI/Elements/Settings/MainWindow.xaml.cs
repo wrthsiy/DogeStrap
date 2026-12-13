@@ -41,6 +41,31 @@ namespace Bloxstrap.UI.Elements.Settings
             Loaded += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(RestoreLastSettingsTab));
         }
 
+        private readonly Lazy<GlobalSettingsViewModel> _globalSettings = new();
+        internal GlobalSettingsViewModel GlobalSettings => _globalSettings.Value;
+
+        private void OpenLaunchMenu(object sender, RoutedEventArgs e)
+        {
+            var menu = new Dialogs.LaunchMenuDialog { Owner = this };
+            menu.ShowDialog();
+            if (menu.CloseAction == NextAction.LaunchRoblox)
+                StartPlayer("-player");
+            else if (menu.CloseAction == NextAction.LaunchRobloxStudio)
+                StartPlayer("-studio");
+        }
+
+        internal static void StartPlayer(string argument)
+        {
+            try
+            {
+                Process.Start(Environment.ProcessPath!, argument);
+            }
+            catch (Exception ex)
+            {
+                Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+            }
+        }
+
         private const string FastFlagEditorTag = "fastflageditor";
 
         private IEnumerable<WpfNavigationItem> GetNavigationItems() => RootNavigation.Items.Concat(RootNavigation.Footer).OfType<WpfNavigationItem>();

@@ -35,27 +35,8 @@
                 <TextBlock x:Name="CacheStatus" TextWrapping="Wrap" />
             </StackPanel>
         </ui:Card>
-        <Expander Header="{x:Static resources:Strings.Player_Playtime}" Expanded="LoadPlaytime" Margin="0,8">
-            <StackPanel Margin="8">
-                <TextBlock Text="{x:Static resources:Strings.Player_TrackingHint}" TextWrapping="Wrap" />
-                <TextBlock x:Name="GameTotals" Margin="0,8" TextWrapping="Wrap" />
-                <ComboBox x:Name="Periods" SelectedIndex="0" SelectionChanged="ChangePeriod">
-                    <ComboBoxItem Content="{x:Static resources:Strings.Player_Days}" />
-                    <ComboBoxItem Content="{x:Static resources:Strings.Player_Weeks}" />
-                </ComboBox>
-                <ItemsControl x:Name="ActivityBars">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Grid Margin="0,3">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="88"/><ColumnDefinition/><ColumnDefinition Width="80"/></Grid.ColumnDefinitions>
-                                <TextBlock Text="{Binding Label}" />
-                                <ProgressBar Grid.Column="1" Height="8" Maximum="{Binding Maximum, Mode=OneWay}" Value="{Binding Hours, Mode=OneWay}" />
-                                <TextBlock Grid.Column="2" HorizontalAlignment="Right" Text="{Binding Duration}" />
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </StackPanel>
+        <Expander Header="{x:Static resources:Strings.Player_Playtime}" Margin="0,8">
+            <controls:ActivityChart Margin="12"/>
         </Expander>
         <controls:OptionControl Header="Fullbright" Description="{x:Static resources:Strings.Menu_Fullbright_Description}">
             <ui:ToggleSwitch IsChecked="{Binding EnableFullbright, Mode=TwoWay}" />

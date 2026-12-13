@@ -72,7 +72,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             set
             {
                 App.Settings.Prop.Theme = value;
-                ((MainWindow)Window.GetWindow(_page)!).ApplyTheme();
+                (Window.GetWindow(_page) as MainWindow)?.ApplyTheme();
             }
         }
 

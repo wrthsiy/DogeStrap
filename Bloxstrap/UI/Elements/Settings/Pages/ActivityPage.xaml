@@ -1,0 +1,7 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.ActivityPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls" Scrollable="True">
+    <controls:ActivityChart Margin="10,8,24,18"/>
+</ui:UiPage>

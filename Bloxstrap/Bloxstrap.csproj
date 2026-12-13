@@ -18,6 +18,7 @@
   </PropertyGroup>
     
   <ItemGroup>
+    <Resource Include="Resources\Landscapes\*.png" />
     <Resource Include="DogeStrap.ico" />
     <Resource Include="Resources\Fonts\NotoSansThai-VariableFont_wdth,wght.ttf" />
     <Resource Include="Resources\Fonts\Rubik-VariableFont_wght.ttf" />

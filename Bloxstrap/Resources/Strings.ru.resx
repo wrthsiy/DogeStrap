@@ -1477,4 +1477,21 @@ DogeStrap был установлен в "{1}".</value>
   <data name="DeploymentHint" xml:space="preserve"><value>Оставь поле пустым для автоматического выбора. Введи production или имя другого канала. Закреплённая версия Player имеет приоритет.</value></data>
   <data name="DeploymentInvalid" xml:space="preserve"><value>Допустимы латинские буквы, цифры, дефис и подчёркивание.</value></data>
   <data name="CorestrapCredit" xml:space="preserve"><value>Независимый форк Corestrap</value></data>
+  <data name="LandscapeTitle" xml:space="preserve"><value>Фон приложения</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Янтарный закат</value></data>
+  <data name="Aurora" xml:space="preserve"><value>Полярная ночь</value></data>
+  <data name="Sakura" xml:space="preserve"><value>Сакура</value></data>
+  <data name="Peaks" xml:space="preserve"><value>Голубые вершины</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Главная</value></data>
+  <data name="ActivityTitle" xml:space="preserve"><value>Активность</value></data>
+  <data name="QuickSettings" xml:space="preserve"><value>Быстрые настройки</value></data>
+  <data name="QuickRejoin" xml:space="preserve"><value>Автопереподключение</value></data>
+  <data name="QuickTracking" xml:space="preserve"><value>Отслеживание активности</value></data>
+  <data name="QuickPlay" xml:space="preserve"><value>Играть</value></data>
+  <data name="QuickFps" xml:space="preserve"><value>Лимит FPS</value></data>
+  <data name="QuickAuto" xml:space="preserve"><value>Автовыбор канала</value></data>
+  <data name="QuickMenu" xml:space="preserve"><value>Меню запуска</value></data>
+  <data name="GameSettings" xml:space="preserve"><value>Настройки игры</value></data>
+  <data name="GlobalPageTitle" xml:space="preserve"><value>Глобальные настройки</value></data>
+  <data name="AccentTitle" xml:space="preserve"><value>Акцентный цвет</value></data>
 </root>
