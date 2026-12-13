@@ -473,7 +473,7 @@ Would you like to upgrade your currently installed version?</value>
     <value>Appearance</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
-    <value>DogeStrap will automatically check and update itself when launching Roblox.</value>
+    <value>Check for updates when opening the launch menu and install them automatically when starting Roblox.</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Automatically update DogeStrap</value>
@@ -1498,4 +1498,13 @@ Defaulting to {1}.</value>
   <data name="Menu.AutoRejoin.Title" xml:space="preserve"><value>Auto-Rejoin</value></data>
   <data name="Menu.AutoRejoin.Description" xml:space="preserve"><value>Rejoin the same public server 5 seconds after Roblox crashes, with up to 3 attempts in 10 minutes. Enable activity tracking under Integrations.</value></data>
   <data name="Menu.GlobalSettings.RobloxRunning" xml:space="preserve"><value>Changes were not saved. Close Roblox (RobloxPlayerBeta) and save again. Otherwise, Roblox may overwrite your changes when it exits.</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpdateInstall" xml:space="preserve"><value>Install update</value></data>
+  <data name="UpdateCurrent" xml:space="preserve"><value>Installed version: v{0}</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>Latest release: {0}. No update needed.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Update available: {0}</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Could not check GitHub. Try again later.</value></data>
+  <data name="UpdateBusy" xml:space="preserve"><value>DogeStrap {0} is available. Close other DogeStrap windows and background instances, then try again.</value></data>
+  <data name="UpdateConfirm" xml:space="preserve"><value>Install DogeStrap {0} and restart? Unsaved settings will be lost.</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Downloading and verifying…</value></data>
 </root>

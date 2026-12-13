@@ -488,7 +488,7 @@
     <value>Внешний вид</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
-    <value>DogeStrap будет автоматически проверять и обновлять себя при запуске Roblox.</value>
+    <value>Проверять обновления при открытии меню запуска и устанавливать их автоматически при запуске Roblox.</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Автоматически обновлять DogeStrap</value>
@@ -1510,4 +1510,13 @@ DogeStrap был установлен в "{1}".</value>
   <data name="Menu.AutoRejoin.Title" xml:space="preserve"><value>Автопереподключение</value></data>
   <data name="Menu.AutoRejoin.Description" xml:space="preserve"><value>Через 5 секунд после сбоя Roblox приложение попробует вернуться на тот же публичный сервер. До 3 попыток за 10 минут. Включите отслеживание активности в разделе «Интеграции».</value></data>
   <data name="Menu.GlobalSettings.RobloxRunning" xml:space="preserve"><value>Изменения не сохранены. Закройте Roblox (RobloxPlayerBeta) и повторите сохранение. Иначе при выходе Roblox может перезаписать ваши изменения.</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="UpdateInstall" xml:space="preserve"><value>Установить обновление</value></data>
+  <data name="UpdateCurrent" xml:space="preserve"><value>Установленная версия: v{0}</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>Последний релиз: {0}. Обновление не требуется.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Доступно обновление: {0}</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Не удалось проверить обновления на GitHub. Попробуйте позже.</value></data>
+  <data name="UpdateBusy" xml:space="preserve"><value>Доступна версия DogeStrap {0}. Закройте другие окна и фоновые процессы DogeStrap и повторите попытку.</value></data>
+  <data name="UpdateConfirm" xml:space="preserve"><value>Установить DogeStrap {0} и перезапустить приложение? Несохранённые настройки будут потеряны.</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Загрузка и проверка…</value></data>
 </root>

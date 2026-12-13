@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
         xmlns:local="clr-namespace:Bloxstrap.UI.Elements.Dialogs"
         xmlns:base="clr-namespace:Bloxstrap.UI.Elements.Base"
         xmlns:models="clr-namespace:Bloxstrap.UI.ViewModels"
@@ -28,7 +29,9 @@
         <Border Grid.RowSpan="2" Background="#620E071A" IsHitTestVisible="False"/>
         <ui:TitleBar Background="Transparent" Foreground="White" Grid.Row="0" Grid.ColumnSpan="2" Padding="8" ShowMinimize="False" ShowMaximize="False" Title="DogeStrap" Icon="{StaticResource DogeStrapLogo}" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
 
-        <Grid Grid.Row="1">
+        <DockPanel Grid.Row="1">
+        <controls:UpdatePanel DockPanel.Dock="Bottom" NotificationOnly="True" />
+        <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="280" />
                 <ColumnDefinition Width="*" />
@@ -102,5 +105,6 @@
                 </Button>
             </StackPanel>
         </Grid>
+        </DockPanel>
     </Grid>
 </base:WpfUiWindow>

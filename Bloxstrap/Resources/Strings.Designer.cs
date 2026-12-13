@@ -3649,6 +3649,15 @@ namespace Bloxstrap.Resources {
         public static string Menu_AutoRejoin_Title => ResourceManager.GetString("Menu.AutoRejoin.Title", resourceCulture);
         public static string Menu_AutoRejoin_Description => ResourceManager.GetString("Menu.AutoRejoin.Description", resourceCulture);
         public static string Menu_GlobalSettings_RobloxRunning => ResourceManager.GetString("Menu.GlobalSettings.RobloxRunning", resourceCulture);
+        public static string UpdateCheck => ResourceManager.GetString("UpdateCheck", resourceCulture);
+        public static string UpdateInstall => ResourceManager.GetString("UpdateInstall", resourceCulture);
+        public static string UpdateCurrent => ResourceManager.GetString("UpdateCurrent", resourceCulture);
+        public static string UpdateLatest => ResourceManager.GetString("UpdateLatest", resourceCulture);
+        public static string UpdateAvailable => ResourceManager.GetString("UpdateAvailable", resourceCulture);
+        public static string UpdateFailed => ResourceManager.GetString("UpdateFailed", resourceCulture);
+        public static string UpdateBusy => ResourceManager.GetString("UpdateBusy", resourceCulture);
+        public static string UpdateConfirm => ResourceManager.GetString("UpdateConfirm", resourceCulture);
+        public static string UpdateDownloading => ResourceManager.GetString("UpdateDownloading", resourceCulture);
         public static string DeploymentIntro => ResourceManager.GetString("DeploymentIntro", resourceCulture);
         public static string DeploymentUpdates => ResourceManager.GetString("DeploymentUpdates", resourceCulture);
         public static string DeploymentUpdatesHint => ResourceManager.GetString("DeploymentUpdatesHint", resourceCulture);

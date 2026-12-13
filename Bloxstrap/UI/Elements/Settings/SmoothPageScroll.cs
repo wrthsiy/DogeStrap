@@ -12,7 +12,7 @@ internal sealed class SmoothPageScroll
     private double _start;
     private double _target;
     private long _started;
-    private const double DurationMs = 325;
+    private const double DurationMs = 235;
     private double _initialSlope;
     private double _slope;
 

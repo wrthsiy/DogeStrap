@@ -167,7 +167,11 @@ namespace Bloxstrap
             try
             {
                 var releases = await Http.GetJson<List<GithubRelease>>($"https://api.github.com/repos/{ProjectRepository}/releases?per_page=100");
-                var releaseInfo = releases?.FirstOrDefault(x => !x.Draft);
+                var releaseInfo = releases?
+                    .Where(r => !r.Draft && r.TagName is { Length: > 1 } tag && tag.StartsWith('v')
+                        && System.Version.TryParse(tag[1..], out var version) && version.Build >= 0
+                        && version.Revision == -1 && DogeUpdate.AssetFor(r) != null)
+                    .MaxBy(r => System.Version.Parse(r.TagName[1..]));
 
                 if (releaseInfo is null || releaseInfo.Assets is null)
                 {

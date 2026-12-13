@@ -371,7 +371,9 @@ namespace Bloxstrap
                 || Paths.Process.StartsWith(Path.Combine(Paths.LocalAppData, "Temp"))
                 || Paths.Process.StartsWith(Paths.TempUpdates);
 
-            var existingVer = FileVersionInfo.GetVersionInfo(Paths.Application).ProductVersion;
+            var installedInfo = FileVersionInfo.GetVersionInfo(Paths.Application);
+            var existingVer = installedInfo.ProductVersion;
+            var existingProduct = installedInfo.ProductName;
             var currentVer = FileVersionInfo.GetVersionInfo(Paths.Process).ProductVersion;
 
             if (MD5Hash.FromFile(Paths.Process) == MD5Hash.FromFile(Paths.Application))
@@ -449,9 +451,9 @@ namespace Bloxstrap
                 uninstallKey.SetValueSafe("URLUpdateInfo", App.ProjectDownloadLink);
             }
 
-            // update migrations
-
-            if (existingVer is not null)
+            // Legacy Bloxstrap 2.x migrations must never run on DogeStrap 1.x upgrades.
+            if (existingVer is not null && existingVer.StartsWith("2.", StringComparison.Ordinal)
+                && existingProduct == "Bloxstrap")
             {
                 if (Utilities.CompareVersions(existingVer, "2.2.0") == VersionComparison.LessThan)
                 {

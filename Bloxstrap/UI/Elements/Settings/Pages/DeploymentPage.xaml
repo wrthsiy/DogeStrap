@@ -13,6 +13,7 @@
             <ui:ToggleSwitch IsChecked="{Binding UpdateCheckingEnabled, Mode=TwoWay}" />
         </controls:OptionControl>
 
+        <controls:UpdatePanel />
         <TextBlock Margin="0,16,0,4" FontSize="18" FontWeight="SemiBold" Text="Roblox" />
         <controls:OptionControl
             Header="{x:Static resources:Strings.Menu_Behaviour_ForceRobloxReinstall_Title}"

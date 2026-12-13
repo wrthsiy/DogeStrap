@@ -51,17 +51,17 @@ jobs:
         $publishPath = "Bloxstrap/bin/Release/net10.0-windows/win-x64/publish"
         New-Item -ItemType Directory -Path release-assets -Force | Out-Null
         Move-Item "$publishPath/DogeStrap.exe" "release-assets/DogeStrap-$env:GITHUB_REF_NAME.exe"
-        Copy-Item LICENSE "release-assets/DogeStrap-LICENSE.txt"
-        Get-ChildItem $publishPath -Filter '*.txt' | Copy-Item -Destination release-assets
 
     - name: Create BETA release
       if: startsWith(github.ref, 'refs/tags/v')
       uses: softprops/action-gh-release@v2
       with:
-        files: release-assets/*
+        files: release-assets/DogeStrap-${{ github.ref_name }}.exe
+        fail_on_unmatched_files: true
         body_path: ${{ hashFiles(format('.github/release-notes/{0}.md', github.ref_name)) != '' && format('.github/release-notes/{0}.md', github.ref_name) || '' }}
         name: DogeStrap BETA ${{ github.ref_name }}
-        prerelease: true
+        prerelease: false
+        make_latest: true
 
   update-download-button:
     needs: build

@@ -86,5 +86,6 @@
                 </StackPanel>
             </ui:CardAction>
         </Grid>
+        <StackPanel x:Name="LicenseTexts" Margin="0,16,0,0" />
     </StackPanel>
 </ui:UiPage>

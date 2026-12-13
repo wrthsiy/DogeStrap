@@ -12,7 +12,6 @@
 #endif
 
 using System.ComponentModel;
-using System.Security.Cryptography;
 using System.Data;
 using System.Windows;
 using System.Windows.Forms;
@@ -806,14 +805,6 @@ namespace Bloxstrap
         {
             const string LOG_IDENT = "Bootstrapper::CheckForUpdates";
             
-            // don't update if there's another instance running (likely running in the background)
-            // i don't like this, but there isn't much better way of doing it /shrug
-            if (Process.GetProcessesByName(App.ProjectName).Length > 1)
-            {
-                App.Logger.WriteLine(LOG_IDENT, $"More than one DogeStrap instance running, aborting update check");
-                return false;
-            }
-
             App.Logger.WriteLine(LOG_IDENT, "Checking for updates...");
 
 #if !DEBUG_UPDATER
@@ -822,28 +813,17 @@ namespace Bloxstrap
             if (releaseInfo is null)
                 return false;
 
-            string expectedAssetName = $"DogeStrap-{releaseInfo.TagName}.exe";
-            var asset = releaseInfo.Assets!
-                .FirstOrDefault(x => String.Equals(x.Name, expectedAssetName, StringComparison.OrdinalIgnoreCase));
-
-            if (asset is null)
-            {
-                App.Logger.WriteLine(LOG_IDENT, $"Latest release is missing expected updater asset '{expectedAssetName}'");
-                return false;
-            }
-
-            if (!String.IsNullOrEmpty(asset.Digest) && !asset.Digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
-            {
-                App.Logger.WriteLine(LOG_IDENT, $"Latest release asset '{asset.Name}' has an unsupported digest format; refusing automatic update");
-                return false;
-            }
-
-            var versionComparison = Utilities.CompareVersions(App.Version, releaseInfo.TagName);
-
-            // check if we aren't using a deployed build, so we can update to one if a new version comes out
-            if (App.IsProductionBuild && versionComparison == VersionComparison.Equal || versionComparison == VersionComparison.GreaterThan)
+            if (!DogeUpdate.IsNewer(releaseInfo))
             {
                 App.Logger.WriteLine(LOG_IDENT, "No updates found");
+                return false;
+            }
+
+            if (DogeUpdate.AnotherInstanceRunning())
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Found {releaseInfo.TagName}, deferring installation while another instance is running");
+                if (!App.LaunchSettings.QuietFlag.Active)
+                    Frontend.ShowMessageBox(string.Format(Strings.UpdateBusy, releaseInfo.TagName), MessageBoxImage.Information);
                 return false;
             }
 
@@ -866,50 +846,7 @@ namespace Bloxstrap
 
                 File.Copy(Paths.Process, downloadLocation, true);
 #else
-                string downloadLocation = Path.Combine(Paths.TempUpdates, asset.Name);
-
-                Directory.CreateDirectory(Paths.TempUpdates);
-
-                if (File.Exists(downloadLocation))
-                    File.Delete(downloadLocation);
-
-                App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
-                
-                string temporaryDownloadLocation = $"{downloadLocation}.download";
-
-                try
-                {
-                    using var response = await App.HttpClient.GetAsync(asset.BrowserDownloadUrl);
-                    response.EnsureSuccessStatusCode();
-
-                    await using (var fileStream = new FileStream(temporaryDownloadLocation, FileMode.Create, FileAccess.Write))
-                        await response.Content.CopyToAsync(fileStream);
-
-                    if (!String.IsNullOrEmpty(asset.Digest))
-                    {
-                        string expectedDigest = asset.Digest[7..];
-
-                        await using var verifyStream = File.OpenRead(temporaryDownloadLocation);
-                        byte[] actualHash = await SHA256.HashDataAsync(verifyStream);
-                        string actualDigest = Convert.ToHexString(actualHash);
-
-                        if (!String.Equals(actualDigest, expectedDigest, StringComparison.OrdinalIgnoreCase))
-                            throw new ChecksumFailedException($"Updater asset checksum mismatch for {asset.Name}");
-                    }
-                    else
-                    {
-                        App.Logger.WriteLine(LOG_IDENT, $"No SHA-256 digest is available for '{asset.Name}'; using the HTTPS download");
-                    }
-
-                    File.Move(temporaryDownloadLocation, downloadLocation, true);
-                }
-                catch
-                {
-                    if (File.Exists(temporaryDownloadLocation))
-                        File.Delete(temporaryDownloadLocation);
-
-                    throw;
-                }
+                string downloadLocation = await DogeUpdate.Download(releaseInfo);
 #endif
 
                 App.Logger.WriteLine(LOG_IDENT, $"Starting {version}...");
