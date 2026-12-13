@@ -28,7 +28,7 @@
         </Grid.RowDefinitions>
 
         <Image Grid.RowSpan="3" Source="{DynamicResource LandscapeImage}" Stretch="UniformToFill"
-               RenderOptions.BitmapScalingMode="NearestNeighbor" IsHitTestVisible="False"/>
+               RenderOptions.BitmapScalingMode="{DynamicResource LandscapeScaling}" IsHitTestVisible="False"/>
         <Border Grid.RowSpan="3" Background="#440E091E" IsHitTestVisible="False"/>
         <ui:Snackbar
             x:Name="AlreadyRunningSnackbar"

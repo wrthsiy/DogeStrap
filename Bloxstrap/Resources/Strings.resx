@@ -1514,4 +1514,6 @@ Defaulting to {1}.</value>
   <data name="LoaderHint" xml:space="preserve"><value>PNG, JPEG or BMP. A local copy replaces the previous image immediately.</value></data>
   <data name="LoaderSync" xml:space="preserve"><value>The loading screen follows the app background selected above.</value></data>
   <data name="LoaderImageError" xml:space="preserve"><value>Could not save the image. Check the file and try again.</value></data>
+  <data name="AppPhotoTitle" xml:space="preserve"><value>Custom app background</value></data>
+  <data name="AppPhotoHint" xml:space="preserve"><value>Choose a PNG, JPEG or BMP for the launch menu and settings. Landscape uses it on the loading screen too.</value></data>
 </root>

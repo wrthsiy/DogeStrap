@@ -1526,4 +1526,6 @@ DogeStrap был установлен в "{1}".</value>
   <data name="LoaderHint" xml:space="preserve"><value>PNG, JPEG или BMP. Локальная копия сразу заменит прежний фон.</value></data>
   <data name="LoaderSync" xml:space="preserve"><value>Экран загрузки автоматически повторяет выбранный выше фон приложения.</value></data>
   <data name="LoaderImageError" xml:space="preserve"><value>Не удалось сохранить изображение. Проверьте файл и попробуйте снова.</value></data>
+  <data name="AppPhotoTitle" xml:space="preserve"><value>Свой фон приложения</value></data>
+  <data name="AppPhotoHint" xml:space="preserve"><value>Выберите PNG, JPEG или BMP для меню запуска и настроек. В стиле Landscape этот фон появится и при загрузке.</value></data>
 </root>

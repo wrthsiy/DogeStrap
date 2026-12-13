@@ -125,7 +125,12 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
 
         private void ApplyPreset(BootstrapperStyle style, bool glass)
         {
-            var photo = style == BootstrapperStyle.Wallpaper ? LoadingBackground.TryLoad(LoadingBackground.DefaultPath) : null;
+            var photo = style switch
+            {
+                BootstrapperStyle.Landscape => LandscapeTheme.ActivePhoto,
+                BootstrapperStyle.Wallpaper => LoadingBackground.TryLoad(LoadingBackground.DefaultPath),
+                _ => null
+            };
             var scene = style is BootstrapperStyle.Landscape or BootstrapperStyle.Wallpaper
                 ? LandscapeTheme.Current.Id : style.ToString();
             var accent = style switch
