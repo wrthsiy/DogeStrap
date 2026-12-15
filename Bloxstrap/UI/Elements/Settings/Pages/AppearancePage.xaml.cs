@@ -14,12 +14,99 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             DataContext = new AppearanceViewModel(this);
             InitializeComponent();
+            Effects.IsChecked = App.Settings.Prop.SeasonalEffects;
             Landscapes.ItemsSource = LandscapeTheme.Options;
+            Packs.ItemsSource = ThemePack.Installed();
+            Packs.IsEnabled = Packs.HasItems;
             UpdatePhotoControls();
+        }
+
+        private bool _syncing;
+
+        private void ToggleEffects(object sender, RoutedEventArgs e)
+        {
+            App.Settings.Prop.SeasonalEffects = Effects.IsChecked == true;
+            LandscapeTheme.Apply();
+        }
+
+        private void ToggleSeasons(object sender, RoutedEventArgs e)
+        {
+            App.Settings.Prop.SeasonalThemes = Seasonal.IsChecked == true;
+            RefreshBackground();
+        }
+
+        private void SaveStudio(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                FileName = "DogeStrap-Studio.html", Filter = "HTML|*.html", DefaultExt = ".html"
+            };
+            if (dialog.ShowDialog(Window.GetWindow(this)) != true)
+                return;
+            try
+            {
+                using var source = Resource.GetStream("DogeStrap.Community.Studio.html");
+                using var output = File.Create(dialog.FileName);
+                source.CopyTo(output);
+            }
+            catch (IOException ex) { Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error); }
+            catch (UnauthorizedAccessException ex) { Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error); }
+        }
+
+        private void ImportPack(object sender, RoutedEventArgs e)
+        {
+            var picker = new Microsoft.Win32.OpenFileDialog { Filter = "DogeStrap (*.dogetheme)|*.dogetheme" };
+            if (picker.ShowDialog(Window.GetWindow(this)) != true)
+                return;
+            try
+            {
+                string id = ThemePack.Import(picker.FileName);
+                Packs.ItemsSource = ThemePack.Installed();
+                Packs.IsEnabled = true;
+                Choose(id);
+            }
+            catch (Exception ex) { PackFailure(ex); }
+        }
+
+        private void ExportPack(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show(Window.GetWindow(this), Strings.PackShare, App.ProjectName,
+                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+            var picker = new Microsoft.Win32.SaveFileDialog
+            {
+                Filter = "DogeStrap (*.dogetheme)|*.dogetheme", DefaultExt = ".dogetheme", FileName = "MyTheme"
+            };
+            if (picker.ShowDialog(Window.GetWindow(this)) != true)
+                return;
+            try { ThemePack.Export(picker.FileName); }
+            catch (Exception ex) { PackFailure(ex); }
+        }
+
+        private static void PackFailure(Exception ex)
+        {
+            App.Logger.WriteException("Appearance::ThemePack", ex);
+            Frontend.ShowMessageBox(Strings.PackError, MessageBoxImage.Warning);
+        }
+
+        private void SelectPack(object sender, SelectionChangedEventArgs e)
+        {
+            if (_syncing || Packs.SelectedItem is not ThemePack.Entry entry)
+                return;
+            var id = entry.Id;
+            if (ThemePack.Find(id) != null)
+                Choose(id);
+            else
+            {
+                UpdatePhotoControls();
+                Frontend.ShowMessageBox(Strings.PackError, MessageBoxImage.Warning);
+            }
         }
 
         private void UpdatePhotoControls()
         {
+            _syncing = true;
+            Seasonal.IsChecked = App.Settings.Prop.SeasonalThemes;
             var image = LandscapeTheme.CustomImage;
             UsePhoto.IsEnabled = image != null;
             UsePhoto.IsChecked = LandscapeTheme.ActivePhoto != null;
@@ -28,7 +115,11 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 Stretch = System.Windows.Media.Stretch.UniformToFill
             };
-            Landscapes.SelectedItem = UsePhoto.IsChecked == true ? null : LandscapeTheme.Current;
+            var selected = UsePhoto.IsChecked == true ? null : LandscapeTheme.Current;
+            Landscapes.SelectedItem = selected?.Custom == null ? selected : null;
+            Packs.SelectedItem = selected?.Custom == null ? null
+                : Packs.Items.OfType<ThemePack.Entry>().FirstOrDefault(x => x.Id == selected.Id);
+            _syncing = false;
         }
 
         private void BrowseAppBackground(object sender, RoutedEventArgs e)
@@ -53,23 +144,30 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
         private void SetPhoto(bool enabled)
         {
+            App.Settings.Prop.SeasonalThemes = false;
             App.Settings.Prop.UseCustomAppBackground = enabled;
+            RefreshBackground();
+        }
+
+        private void RefreshBackground()
+        {
             UpdatePhotoControls();
             LandscapeTheme.Apply();
+            ((AppearanceViewModel)DataContext).OnPropertyChanged(nameof(AppearanceViewModel.BackgroundPreview));
+            if (App.Settings.Prop.DogeAccent == DogeAccents.Landscape)
+                DogeAccents.Apply(DogeAccents.Landscape);
+        }
+
+        private void Choose(string id)
+        {
+            App.Settings.Prop.Landscape = id;
+            SetPhoto(false);
         }
 
         private void SelectLandscape(object sender, SelectionChangedEventArgs e)
         {
-            if (Landscapes.SelectedItem is LandscapeTheme.Option option)
-            {
-                App.Settings.Prop.UseCustomAppBackground = false;
-                UsePhoto.IsChecked = false;
-                App.Settings.Prop.Landscape = option.Id;
-                LandscapeTheme.Apply();
-                ((AppearanceViewModel)DataContext).OnPropertyChanged(nameof(AppearanceViewModel.BackgroundPreview));
-                if (App.Settings.Prop.DogeAccent == DogeAccents.Landscape)
-                    DogeAccents.Apply(DogeAccents.Landscape);
-            }
+            if (!_syncing && Landscapes.SelectedItem is LandscapeTheme.Option option)
+                Choose(option.Id);
         }
 
         private bool _loadingAccent = false;

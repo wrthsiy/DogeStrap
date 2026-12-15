@@ -127,12 +127,15 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
         {
             var photo = style switch
             {
-                BootstrapperStyle.Landscape => LandscapeTheme.ActivePhoto,
-                BootstrapperStyle.Wallpaper => LoadingBackground.TryLoad(LoadingBackground.DefaultPath),
+                BootstrapperStyle.Landscape => LandscapeTheme.ActivePhoto ?? LandscapeTheme.Current.Custom,
+                BootstrapperStyle.Wallpaper => LoadingBackground.TryLoad(LoadingBackground.DefaultPath) ?? LandscapeTheme.Current.Custom,
                 _ => null
             };
             var scene = style is BootstrapperStyle.Landscape or BootstrapperStyle.Wallpaper
                 ? LandscapeTheme.Current.Id : style.ToString();
+            if (style == BootstrapperStyle.Landscape)
+                SeasonLayer.SetResourceReference(Controls.SeasonOverlay.SeasonProperty, "SeasonEffect");
+
             var accent = style switch
             {
                 BootstrapperStyle.Landscape or BootstrapperStyle.Wallpaper => LandscapeTheme.Current.Highlight,
@@ -165,7 +168,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
                 {
                     Stretch = Stretch.UniformToFill,
                     // Frame the sun beside the logo in the wide landscape artwork.
-                    Viewbox = photo != null ? new Rect(0, 0, 1, 1) : new Rect(scene == "Sakura" ? 0 : 0.28, 0, 0.50, 1)
+                    Viewbox = photo != null || scene is "NewYear" or "Spring" or "Summer" or "Halloween" ? new Rect(0, 0, 1, 1) : new Rect(scene == "Sakura" ? 0 : 0.28, 0, 0.50, 1)
                 };
                 Scenery.Visibility = Visibility.Visible;
                 Shade.Background = new LinearGradientBrush(

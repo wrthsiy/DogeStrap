@@ -23,6 +23,14 @@ DogeStrap is a Roblox launcher for Windows by [wrthsiy](https://github.com/wrths
 - Customize the launcher icon, cursor, font, and character sounds.
 - Choose which game details appear in Discord Rich Presence.
 
+## 1.6
+
+Updates will come less often, but development will continue.
+
+- Choose one of eight landscapes or opt in to seasonal themes in **Appearance**.
+- [Create themes and game collections offline](Community/README.md). Try [Midnight](Community/Midnight.dogetheme) or [Quick Play](Community/Starter.dogegames).
+- See the [maintenance and settings recovery guide](Community/Maintenance.md).
+
 ## Installing
 
 1. Install the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) on Windows 10 or newer.

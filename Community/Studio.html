@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>DogeStrap · Community Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:760px;padding:5vh 20px;background:radial-gradient(ellipse at top left,#222d48,#10121b 60%) fixed;color:#eef4ff;font:16px/1.5 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{color:#98e2ca;font-weight:bold;letter-spacing:1px}
+main{padding:24px;border-radius:22px;background:#191d2a;border:1px solid #383e53}button,input,select{background:#101520;color:inherit;font:inherit;border-radius:9px;padding:10px;border:1px solid #414960}input{width:100%;display:block;margin-top:6px}input[type=color]{height:48px;padding:4px}label{display:block;flex:1;min-width:110px;margin-bottom:14px}button{cursor:pointer}button:hover{border-color:#7fd4be}p,small{color:#b6bfd7}h1{letter-spacing:-1px;margin-bottom:0}#preview{background:linear-gradient(130deg,#342969,#164b66);background-size:cover;background-position:center;border-radius:14px;margin:15px 0;padding:26px;min-height:160px;text-shadow:0 1px 4px black}#bar{height:7px;border-radius:9px;width:67%;margin:20px 0}#download{background:#98e2ca;color:#10271e;border:0;font-weight:650;width:100%;margin-top:14px}#error{color:#ffb8a9}#games input{min-width:0;flex:1;margin:6px 0}#games .row{flex-wrap:nowrap}#example{color:white;padding:5px 22px;display:inline-block;border-radius:8px}
+</style>
+<header>DOGESTRAP / STUDIO <button id="lang">RU</button></header>
+<h1 id="heading"></h1><p id="intro"></p>
+<main>
+<div class="row"><label><span id="typeLabel"></span><select id="type" style="display:block;margin-top:6px;width:100%"><option value="theme"></option><option value="games"></option></select></label>
+<label><span id="nameLabel"></span><input id="name" maxlength="48" value="Midnight"></label></div>
+<section id="theme">
+<label><span id="authorLabel"></span><input id="author" maxlength="60" placeholder="@username"></label>
+<label>PNG · 4096 × 4096 max<input type="file" id="file" accept="image/png"></label>
+<div class="row"><label><span id="buttonLabel"></span><input id="button" type="color" value="#483982"></label>
+<label><span id="accentLabel"></span><input id="accent" type="color" value="#cebaff"></label></div>
+<div id="preview"><strong>DogeStrap</strong><div id="bar"></div><span id="example">▶ Play</span></div>
+</section>
+<section id="collection" hidden><small id="tip"></small><div id="games"></div><button id="add">+</button></section>
+<div id="error" role="alert"></div><button id="download"></button></main><p id="help"></p>
+<script>
+const $=id=>document.getElementById(id);
+let ru=navigator.language.startsWith('ru'), png='';
+const t=(en,r)=>ru?r:en;
+function labels(){
+ document.documentElement.lang=ru?'ru':'en';
+ const games=$('type').value==='games';
+ $('collection').hidden=!games;$('theme').hidden=games;
+ $('lang').textContent=ru?'EN':'RU';
+ $('heading').textContent=t('Create an add-on','Создать дополнение');
+ $('intro').textContent=t('Works offline. Your images stay on this device.','Работает офлайн. Картинки остаются на устройстве.');
+ $('typeLabel').textContent=t('Format','Формат');
+ $('type').options[0].textContent=t('Theme','Тема');
+ $('type').options[1].textContent=t('Game collection','Подборка игр');
+ $('nameLabel').textContent=t('Name','Название');
+ $('authorLabel').textContent=t('Author','Автор');
+ $('buttonLabel').textContent=t('Button','Кнопка');
+ $('accentLabel').textContent=t('Highlight','Акцент');
+ $('example').textContent=t('▶ Play','▶ Играть');
+ $('tip').textContent=t('Enter a name and the number after /games/ in the Roblox URL. Up to 30 games.','Введите название и число после /games/ в ссылке Roblox. До 30 игр.');
+ $('download').textContent=t('Save','Сохранить')+(games?' .dogegames':' .dogetheme');
+ $('help').textContent=games?t('Install in Settings → Shortcuts → Import.','Установка в Настройки → Ярлыки → Импорт.'):t('Install in Settings → Appearance → Community themes → Import.','Установка в Настройки → Внешний вид → Темы сообщества → Импорт.');
+ $('error').textContent='';
+}
+function colors(){$('example').style.background=$('button').value;$('bar').style.background=$('accent').value}
+function add(){
+ if($('games').children.length>=30)return;
+ const row=document.createElement('div');row.className='row';
+ const name=document.createElement('input'),id=document.createElement('input'),remove=document.createElement('button');
+ name.placeholder='Roblox';name.maxLength=48;id.placeholder='Place ID';id.inputMode='numeric';id.maxLength=19;
+ remove.textContent='×';remove.onclick=()=>row.remove();row.append(name,id,remove);$('games').append(row);
+}
+$('file').onchange=async()=>{
+ const f=$('file').files[0];png='';$('preview').style.backgroundImage='';$('error').textContent='';
+ if(!f)return;
+ try{
+  if(f.size>9*1024*1024)throw Error();
+  const head=new DataView(await f.slice(0,24).arrayBuffer());
+  if(head.getUint32(0)!==0x89504e47||head.getUint32(16)>4096||head.getUint32(20)>4096)throw Error();
+  const image=await createImageBitmap(f);image.close();
+  const url=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});
+  if(f!==$('file').files[0])return;
+  png=url.split(',')[1];$('preview').style.backgroundImage='linear-gradient(#0003,#0006),url(data:image/png;base64,'+png+')';
+ }catch{$('error').textContent=t('Choose a valid PNG up to 4096 × 4096 and under 9 MiB.','Выберите PNG до 4096 × 4096 и меньше 9 МиБ.')}
+};
+function create(){
+ const Name=$('name').value.trim();if(!Name)throw Error(t('Enter a name.','Укажите название.'));
+ if($('type').value==='theme'){
+  if(!png)throw Error(t('Select a PNG first.','Сначала выберите PNG.'));
+  return JSON.stringify({Version:1,Name,Author:$('author').value.trim(),Button:$('button').value,Highlight:$('accent').value,Png:png});
+ }
+ const ids=new Set(),rows=[];
+ for(const row of $('games').children){
+  const [n,i]=row.children,a=n.value.trim(),b=i.value.trim();
+  if(!a||!/^[1-9][0-9]{0,18}$/.test(b)||BigInt(b)>9223372036854775807n||ids.has(b))throw Error(t('Check names and unique Place IDs.','Проверьте названия и уникальность Place ID.'));
+  ids.add(b);rows.push('{"Name":'+JSON.stringify(a)+',"PlaceId":'+b+'}');
+ }
+ if(!rows.length)throw Error(t('Add a game.','Добавьте игру.'));
+ return '{"Version":1,"Name":'+JSON.stringify(Name)+',"Games":['+rows.join(',')+']}';
+}
+$('download').onclick=()=>{
+ try{
+  const blob=new Blob([create()],{type:'application/json'});
+  if(blob.size>12*1024*1024)throw Error(t('Theme exceeds 12 MiB.','Тема больше 12 МиБ.'));
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=$('name').value.trim()+($('type').value==='theme'?'.dogetheme':'.dogegames');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);$('error').textContent='';
+ }catch(e){$('error').textContent=e.message}
+};
+$('lang').onclick=()=>{ru=!ru;labels()};$('type').onchange=labels;$('button').oninput=colors;$('accent').oninput=colors;$('add').onclick=add;
+add();labels();colors();
+</script>
+</html>

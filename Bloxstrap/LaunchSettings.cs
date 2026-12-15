@@ -152,6 +152,13 @@ namespace Bloxstrap
                 ParseStudio(StudioFlag.Data);
         }
 
+        internal void SelectGame(GameShortcut game)
+        {
+            // Keep the place when an automatic update restarts the launcher.
+            Args = ["-player", game.Link];
+            ParsePlayer(game.Link);
+        }
+
         private void ParsePlayer(string? data)
         {
             const string LOG_IDENT = "LaunchSettings::ParsePlayer";

@@ -27,10 +27,22 @@
 
         <Grid.Background><ImageBrush ImageSource="{DynamicResource LandscapeImage}" Stretch="UniformToFill"/></Grid.Background>
         <Border Grid.RowSpan="2" Background="#620E071A" IsHitTestVisible="False"/>
+        <controls:SeasonOverlay Grid.RowSpan="2" Season="{DynamicResource SeasonEffect}" />
         <ui:TitleBar Background="Transparent" Foreground="White" Grid.Row="0" Grid.ColumnSpan="2" Padding="8" ShowMinimize="False" ShowMaximize="False" Title="DogeStrap" Icon="{StaticResource DogeStrapLogo}" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
 
         <DockPanel Grid.Row="1">
         <controls:UpdatePanel DockPanel.Dock="Bottom" NotificationOnly="True" />
+        <Border DockPanel.Dock="Bottom" x:Name="QuickPanel" Visibility="Collapsed" Margin="16,0,16,12"
+                Background="#BE101320" CornerRadius="9" Padding="12,8">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="LaunchGame" Padding="14,5"
+                        Foreground="White" Background="{DynamicResource LandscapeButton}"
+                        Content="{x:Static resources:Strings.QuickGamePlay}" />
+                <TextBlock x:Name="CollectionName" DockPanel.Dock="Left" MaxWidth="140" Foreground="White"
+                           TextTrimming="CharacterEllipsis" Margin="0,0,10,0" VerticalAlignment="Center" />
+                <ComboBox x:Name="GamePicker" DisplayMemberPath="Label" />
+            </DockPanel>
+        </Border>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="280" />

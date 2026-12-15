@@ -24,6 +24,19 @@
             <ui:ToggleSwitch IsChecked="{Binding ExtractIconsTask.NewState, Mode=TwoWay}" />
         </controls:OptionControl>
 
+        <ui:Card Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="{x:Static resources:Strings.GamesTitle}" FontSize="16" FontWeight="SemiBold" />
+                <TextBlock Text="{x:Static resources:Strings.GamesHint}" TextWrapping="Wrap" Margin="0,4,0,10"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{x:Static resources:Strings.Common_Import}" Click="ImportGames" />
+                    <Button x:Name="ResetGames" DockPanel.Dock="Right" Margin="8,0,0,0" Content="{x:Static resources:Strings.Common_Reset}" Click="ClearGames" />
+                    <TextBlock x:Name="GamesSummary" VerticalAlignment="Center" TextWrapping="Wrap" />
+                </DockPanel>
+            </StackPanel>
+        </ui:Card>
+
         <TextBlock Text="{x:Static resources:Strings.Menu_Shortcuts_General_Title}" FontSize="20" FontWeight="Medium" />
         <TextBlock Text="{x:Static resources:Strings.Menu_Shortcuts_General_Description}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 

@@ -1528,4 +1528,23 @@ DogeStrap был установлен в "{1}".</value>
   <data name="LoaderImageError" xml:space="preserve"><value>Не удалось сохранить изображение. Проверьте файл и попробуйте снова.</value></data>
   <data name="AppPhotoTitle" xml:space="preserve"><value>Свой фон приложения</value></data>
   <data name="AppPhotoHint" xml:space="preserve"><value>Выберите PNG, JPEG или BMP для меню запуска и настроек. В стиле Landscape этот фон появится и при загрузке.</value></data>
+  <data name="FestiveWinter" xml:space="preserve"><value>Новогодние огни</value></data>
+  <data name="FestiveSpring" xml:space="preserve"><value>Весенний сад</value></data>
+  <data name="FestiveSummer" xml:space="preserve"><value>Летнее побережье</value></data>
+  <data name="FestiveHalloween" xml:space="preserve"><value>Хеллоуин</value></data>
+  <data name="SeasonSwitch" xml:space="preserve"><value>Сезонные темы</value></data>
+  <data name="SeasonInfo" xml:space="preserve"><value>Март–апрель · июнь–август · 15 октября – 1 ноября · 15 декабря – 10 января. Между сезонами вернётся ваш фон. Ручной выбор отключит расписание.</value></data>
+  <data name="PacksTitle" xml:space="preserve"><value>Темы сообщества</value></data>
+  <data name="PacksHint" xml:space="preserve"><value>Импортируйте .dogetheme или поделитесь текущим фоном и цветами. Для синхронизации экрана загрузки выберите стиль Landscape.</value></data>
+  <data name="PackError" xml:space="preserve"><value>Не удалось открыть или сохранить тему. Нужен пакет версии 1 с PNG до 4096 × 4096 и размером файла до 12 МиБ.</value></data>
+  <data name="PackPick" xml:space="preserve"><value>Установленные темы</value></data>
+  <data name="PackShare" xml:space="preserve"><value>В файл войдёт текущее изображение фона. Продолжить?</value></data>
+  <data name="RecoveredSettings" xml:space="preserve"><value>DogeStrap восстановил предыдущие настройки. Повреждённый файл сохранён в Settings.json.bak.</value></data>
+  <data name="GamesTitle" xml:space="preserve"><value>Подборка игр сообщества</value></data>
+  <data name="GamesHint" xml:space="preserve"><value>Импортируйте файл .dogegames с подборкой до 30 игр. В меню запуска выберите игру и нажмите «Играть». Новая подборка заменит текущую.</value></data>
+  <data name="GamesError" xml:space="preserve"><value>Не удалось открыть подборку. Проверьте версию файла, названия и уникальные числовые Place ID.</value></data>
+  <data name="QuickGamePlay" xml:space="preserve"><value>Играть</value></data>
+  <data name="StudioSave" xml:space="preserve"><value>Сохранить конструктор</value></data>
+  <data name="SeasonEffects" xml:space="preserve"><value>Сезонные эффекты</value></data>
+  <data name="SeasonEffectsHint" xml:space="preserve"><value>Снег, лепестки, светлячки или летучие мыши на сезонных фонах. Эффекты работают и при ручном выборе темы.</value></data>
 </root>

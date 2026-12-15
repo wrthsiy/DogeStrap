@@ -1,0 +1,8 @@
+{
+  "Version": 1,
+  "Name": "Quick Play",
+  "Games": [
+    { "Name": "Natural Disaster Survival", "PlaceId": 189707 },
+    { "Name": "Work at a Pizza Place", "PlaceId": 192800 }
+  ]
+}

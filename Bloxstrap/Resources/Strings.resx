@@ -1516,4 +1516,23 @@ Defaulting to {1}.</value>
   <data name="LoaderImageError" xml:space="preserve"><value>Could not save the image. Check the file and try again.</value></data>
   <data name="AppPhotoTitle" xml:space="preserve"><value>Custom app background</value></data>
   <data name="AppPhotoHint" xml:space="preserve"><value>Choose a PNG, JPEG or BMP for the launch menu and settings. Landscape uses it on the loading screen too.</value></data>
+  <data name="FestiveWinter" xml:space="preserve"><value>New Year lights</value></data>
+  <data name="FestiveSpring" xml:space="preserve"><value>Spring garden</value></data>
+  <data name="FestiveSummer" xml:space="preserve"><value>Summer coast</value></data>
+  <data name="FestiveHalloween" xml:space="preserve"><value>Halloween</value></data>
+  <data name="SeasonSwitch" xml:space="preserve"><value>Seasonal themes</value></data>
+  <data name="SeasonInfo" xml:space="preserve"><value>Mar–Apr · Jun–Aug · Oct 15–Nov 1 · Dec 15–Jan 10. Your previous background returns between seasons. Picking a background turns off the schedule.</value></data>
+  <data name="PacksTitle" xml:space="preserve"><value>Community themes</value></data>
+  <data name="PacksHint" xml:space="preserve"><value>Import a .dogetheme file or share the current background and colors. Choose Landscape for matching loading screens.</value></data>
+  <data name="PackError" xml:space="preserve"><value>Unable to read or save this theme. Use a version 1 pack with a PNG up to 4096 × 4096 and a file under 12 MiB.</value></data>
+  <data name="PackPick" xml:space="preserve"><value>Installed themes</value></data>
+  <data name="PackShare" xml:space="preserve"><value>The exported file includes your current background image. Continue?</value></data>
+  <data name="RecoveredSettings" xml:space="preserve"><value>DogeStrap restored the previous settings after the settings file became unreadable. The damaged file was kept as Settings.json.bak.</value></data>
+  <data name="GamesTitle" xml:space="preserve"><value>Community game collection</value></data>
+  <data name="GamesHint" xml:space="preserve"><value>Import a .dogegames file with up to 30 games. Pick a game from the launch menu and press Play. Importing another collection replaces this one.</value></data>
+  <data name="GamesError" xml:space="preserve"><value>Invalid collection. Check the file version, names and unique numeric Place IDs.</value></data>
+  <data name="QuickGamePlay" xml:space="preserve"><value>Play</value></data>
+  <data name="StudioSave" xml:space="preserve"><value>Save offline creator</value></data>
+  <data name="SeasonEffects" xml:space="preserve"><value>Seasonal effects</value></data>
+  <data name="SeasonEffectsHint" xml:space="preserve"><value>Snow, petals, fireflies or bats on seasonal backgrounds. Also works with manually selected themes.</value></data>
 </root>

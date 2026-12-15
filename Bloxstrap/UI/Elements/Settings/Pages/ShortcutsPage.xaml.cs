@@ -26,6 +26,37 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             DataContext = new ShortcutsViewModel();
             InitializeComponent();
+            RefreshGames();
+        }
+
+        private void RefreshGames()
+        {
+            var pack = App.Settings.Prop.QuickGames;
+            ResetGames.IsEnabled = pack != null;
+            GamesSummary.Text = pack is { IsValid: true } ? $"{pack.Name} ({pack.Games.Length})" : "—";
+        }
+
+        private void ClearGames(object sender, RoutedEventArgs e)
+        {
+            App.Settings.Prop.QuickGames = null;
+            RefreshGames();
+        }
+
+        private void ImportGames(object sender, RoutedEventArgs e)
+        {
+            var picker = new Microsoft.Win32.OpenFileDialog { Filter = "DogeStrap (*.dogegames)|*.dogegames" };
+            if (picker.ShowDialog(Window.GetWindow(this)) != true)
+                return;
+            try
+            {
+                App.Settings.Prop.QuickGames = GameCollection.Read(picker.FileName);
+                RefreshGames();
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("Shortcuts::ImportGames", ex);
+                Frontend.ShowMessageBox(Strings.GamesError, MessageBoxImage.Warning);
+            }
         }
     }
 }

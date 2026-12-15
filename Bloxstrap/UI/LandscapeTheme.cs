@@ -6,9 +6,9 @@ namespace Bloxstrap.UI;
 
 internal static class LandscapeTheme
 {
-    internal record Option(string Id, string Name, string Button, string Highlight)
+    internal record Option(string Id, string Name, string Button, string Highlight, BitmapImage? Custom = null)
     {
-        public BitmapImage Image { get; } = new(new Uri($"pack://application:,,,/Resources/Landscapes/{Id}.png"));
+        public BitmapImage Image { get; } = Custom ?? new BitmapImage(new Uri($"pack://application:,,,/DogeStrap;component/Resources/Landscapes/{Id}.png"));
     }
 
     public static readonly Option[] Options =
@@ -16,15 +16,36 @@ internal static class LandscapeTheme
         new("Sunset", Strings.Sunset, "#A53E21", "#FFC786"),
         new("Aurora", Strings.Aurora, "#176363", "#72E5CC"),
         new("Sakura", Strings.Sakura, "#933555", "#FFADCA"),
-        new("Peaks", Strings.Peaks, "#285894", "#93CAFF")
+        new("Peaks", Strings.Peaks, "#285894", "#93CAFF"),
+        new("NewYear", Strings.FestiveWinter, "#214B89", "#FFD78D"),
+        new("Spring", Strings.FestiveSpring, "#823D65", "#FFB9D4"),
+        new("Summer", Strings.FestiveSummer, "#993C46", "#FFC27D"),
+        new("Halloween", Strings.FestiveHalloween, "#903709", "#FFAB54")
     };
 
-    public static Option Current => Options.FirstOrDefault(x => x.Id == App.Settings.Prop.Landscape) ?? Options[0];
+    internal static string? Season(DateTime date) => (date.Month, date.Day) switch
+    {
+        (12, >= 15) or (1, <= 10) => "NewYear",
+        (3, _) or (4, _) => "Spring",
+        (6 or 7 or 8, _) => "Summer",
+        (10, >= 15) or (11, 1) => "Halloween",
+        _ => null
+    };
+
+    private static string? Scheduled => App.Settings.Prop.SeasonalThemes ? Season(DateTime.Today) : null;
+    public static Option Current
+    {
+        get
+        {
+            string id = Scheduled ?? App.Settings.Prop.Landscape;
+            return Options.FirstOrDefault(x => x.Id == id) ?? ThemePack.Find(id) ?? Options[0];
+        }
+    }
 
     private static string CustomPath => Path.Combine(Paths.Base, "AppBackground.png");
     private static BitmapImage? _customImage;
     public static BitmapImage? CustomImage => _customImage ??= LoadingBackground.TryLoad(CustomPath);
-    public static BitmapImage? ActivePhoto => App.Settings.Prop.UseCustomAppBackground ? CustomImage : null;
+    public static BitmapImage? ActivePhoto => Scheduled == null && App.Settings.Prop.UseCustomAppBackground ? CustomImage : null;
 
     public static void ImportPhoto(string source)
     {
@@ -38,8 +59,10 @@ internal static class LandscapeTheme
         var option = Current;
         bool dark = App.Settings.Prop.Theme.GetFinal() == Theme.Dark;
         var photo = ActivePhoto;
+        resources["SeasonEffect"] = App.Settings.Prop.SeasonalEffects && photo == null
+            && option.Id is "NewYear" or "Halloween" or "Spring" or "Summer" ? option.Id : "";
         resources["LandscapeImage"] = photo ?? option.Image;
-        resources["LandscapeScaling"] = photo == null ? BitmapScalingMode.NearestNeighbor : BitmapScalingMode.HighQuality;
+        resources["LandscapeScaling"] = photo == null && option.Custom == null ? BitmapScalingMode.NearestNeighbor : BitmapScalingMode.HighQuality;
         resources["LandscapePanel"] = Brush(dark ? "#E61B1722" : "#EFFFFAF5");
         resources["LandscapeRail"] = Brush(dark ? "#F015121C" : "#F5FFFAF6");
         resources["LandscapeAction"] = Brush(dark ? "#E51B1722" : "#F5FFF9F0");

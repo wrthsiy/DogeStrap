@@ -36,6 +36,29 @@ namespace Bloxstrap.UI.Elements.Dialogs
             DataContext = viewModel;
 
             InitializeComponent();
+            if (App.Settings.Prop.QuickGames is { IsValid: true } pack)
+            {
+                CollectionName.Text = pack.Name;
+                GamePicker.ItemsSource = pack.Games;
+                GamePicker.SelectedIndex = 0;
+                QuickPanel.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void LaunchGame(object sender, RoutedEventArgs e)
+        {
+            if (GamePicker.SelectedItem is not GameShortcut game || game.PlaceId <= 0)
+                return;
+            if (Owner == null)
+            {
+                App.LaunchSettings.SelectGame(game);
+                CloseAction = NextAction.LaunchRoblox;
+            }
+            else
+            {
+                Settings.MainWindow.StartPlayer(game.Link);
+            }
+            Close();
         }
     }
 }

@@ -9,6 +9,9 @@ namespace Bloxstrap.Models.Persistable
         public BootstrapperIcon BootstrapperIcon { get; set; } = BootstrapperIcon.IconDogeStrap;
         public string BootstrapperTitle { get; set; } = App.ProjectName;
         public string BootstrapperIconCustomLocation { get; set; } = "";
+        public GameCollection? QuickGames { get; set; }
+        public bool SeasonalThemes { get; set; }
+        public bool SeasonalEffects { get; set; } = true;
         public bool UseCustomAppBackground { get; set; }
         public string Landscape { get; set; } = "Sunset";
 

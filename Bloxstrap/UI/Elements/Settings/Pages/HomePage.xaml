@@ -17,6 +17,7 @@
                     </LinearGradientBrush>
                 </Border.Background>
                 <Grid>
+                    <controls:SeasonOverlay Season="{DynamicResource SeasonEffect}" />
                     <Image Source="{StaticResource DogeStrapLogo}" Width="136" HorizontalAlignment="Right" Margin="0,14,54,0"/>
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="28,0">
                         <TextBlock Text="Roblox Player" FontWeight="Bold" FontSize="30" Foreground="White"/>

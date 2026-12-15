@@ -35,6 +35,9 @@ jobs:
     - name: Build
       run: dotnet build -c Release --no-restore -p:Version=${{ env.APP_VERSION }} -p:FileVersion=${{ env.APP_VERSION }}
 
+    - name: Verify settings, calendar and community packs
+      run: dotnet run --project Community/Checks/Checks.csproj -c Release
+
     - name: Publish
       run: dotnet publish -p:PublishSingleFile=true -p:Version=${{ env.APP_VERSION }} -p:FileVersion=${{ env.APP_VERSION }} -p:CommitHash=${{ github.sha }} -p:CommitRef=${{ github.ref_type }}/${{ github.ref_name }} -r win-x64 -c Release --self-contained false .\Bloxstrap\Bloxstrap.csproj
 

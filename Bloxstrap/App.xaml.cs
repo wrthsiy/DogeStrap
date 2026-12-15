@@ -160,6 +160,14 @@ namespace Bloxstrap
             return true;
         }
 
+        internal static GithubRelease? SelectRelease(IEnumerable<GithubRelease> releases)
+        {
+            return releases.Where(r => !r.Draft && r.TagName is { Length: > 1 } tag
+                    && tag.StartsWith('v') && System.Version.TryParse(tag[1..], out var version)
+                    && version.Build >= 0 && version.Revision == -1 && DogeUpdate.AssetFor(r) != null)
+                .MaxBy(r => System.Version.Parse(r.TagName[1..]));
+        }
+
         public static async Task<GithubRelease?> GetLatestRelease()
         {
             const string LOG_IDENT = "App::GetLatestRelease";
@@ -167,11 +175,7 @@ namespace Bloxstrap
             try
             {
                 var releases = await Http.GetJson<List<GithubRelease>>($"https://api.github.com/repos/{ProjectRepository}/releases?per_page=100");
-                var releaseInfo = releases?
-                    .Where(r => !r.Draft && r.TagName is { Length: > 1 } tag && tag.StartsWith('v')
-                        && System.Version.TryParse(tag[1..], out var version) && version.Build >= 0
-                        && version.Revision == -1 && DogeUpdate.AssetFor(r) != null)
-                    .MaxBy(r => System.Version.Parse(r.TagName[1..]));
+                var releaseInfo = SelectRelease(releases ?? []);
 
                 if (releaseInfo is null || releaseInfo.Assets is null)
                 {

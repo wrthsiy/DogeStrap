@@ -50,10 +50,34 @@
         </controls:OptionControl>
 
         <TextBlock Text="{x:Static resources:Strings.LandscapeTitle}" FontWeight="SemiBold" FontSize="18" Margin="0,18,0,10"/>
+        <ui:Card Margin="4,0,4,8">
+            <DockPanel>
+                <ui:ToggleSwitch x:Name="Seasonal" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                 Click="ToggleSeasons" Margin="16,0,0,0" />
+                <StackPanel>
+                    <TextBlock Text="{x:Static resources:Strings.SeasonSwitch}" />
+                    <TextBlock Text="{x:Static resources:Strings.SeasonInfo}" FontSize="12" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </DockPanel>
+        </ui:Card>
+        <ui:Card Margin="4,0,4,8">
+            <DockPanel>
+                <ui:ToggleSwitch x:Name="Effects" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                 Click="ToggleEffects" Margin="16,0,0,0" />
+                <StackPanel>
+                    <TextBlock Text="{x:Static resources:Strings.SeasonEffects}" />
+                    <TextBlock Text="{x:Static resources:Strings.SeasonEffectsHint}" FontSize="12" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </DockPanel>
+        </ui:Card>
         <ListBox x:Name="Landscapes" BorderThickness="0" Background="Transparent" Padding="0"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="SelectLandscape">
             <ListBox.ItemsPanel>
-                <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="4" />
+                </ItemsPanelTemplate>
             </ListBox.ItemsPanel>
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
@@ -62,8 +86,8 @@
                             <ControlTemplate TargetType="ListBoxItem">
                                 <Border x:Name="Tile" CornerRadius="10" BorderThickness="2" BorderBrush="Transparent" Margin="4" Padding="4" Background="{DynamicResource LandscapePanel}">
                                     <StackPanel>
-                                        <Image Height="104" RenderOptions.BitmapScalingMode="NearestNeighbor" Source="{Binding Image}" Stretch="UniformToFill"/>
-                                        <TextBlock Margin="8,7" Text="{Binding Name}" FontWeight="SemiBold"/>
+                                        <Image Height="94" RenderOptions.BitmapScalingMode="NearestNeighbor" Source="{Binding Image}" Stretch="UniformToFill"/>
+                                        <TextBlock Margin="4,7" Text="{Binding Name}" ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
                                     </StackPanel>
                                 </Border>
                                 <ControlTemplate.Triggers>
@@ -93,6 +117,39 @@
                                Text="{x:Static resources:Strings.AppPhotoHint}" />
                 </StackPanel>
             </DockPanel>
+        </ui:Card>
+
+        <ui:Card Margin="4,8,4,0">
+            <StackPanel>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{x:Static resources:Strings.StudioSave}" Click="SaveStudio" />
+                    <TextBlock Text="{x:Static resources:Strings.PacksTitle}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                </DockPanel>
+                <TextBlock Text="{x:Static resources:Strings.PacksHint}" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,3,0,10" />
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{x:Static resources:Strings.Common_Export}" Click="ExportPack" />
+                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{x:Static resources:Strings.Common_Import}" Click="ImportPack" />
+                    <Grid>
+                        <ComboBox x:Name="Packs" DisplayMemberPath="Label" SelectionChanged="SelectPack"
+                                  ToolTip="{x:Static resources:Strings.PackPick}" />
+                        <TextBlock Text="{x:Static resources:Strings.PackPick}" IsHitTestVisible="False"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="12,0,32,0"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=Packs}" Value="-1">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </DockPanel>
+            </StackPanel>
         </ui:Card>
 
         <controls:OptionControl
