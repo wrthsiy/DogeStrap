@@ -10,6 +10,8 @@ namespace Bloxstrap
 
         private readonly WatcherData? _watcherData;
         
+        internal int PlayerProcessId => _watcherData!.ProcessId;
+
         private readonly NotifyIconWrapper? _notifyIcon;
 
         public readonly ActivityWatcher? ActivityWatcher;

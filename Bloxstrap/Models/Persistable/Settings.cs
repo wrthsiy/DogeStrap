@@ -42,6 +42,8 @@ namespace Bloxstrap.Models.Persistable
         public WebEnvironment WebEnvironment { get; set; } = WebEnvironment.Production;
 
         // integration configuration
+        public bool ShowSessionOverlay { get; set; }
+        public int SessionOverlayCorner { get; set; } = 1;
         public bool EnableActivityTracking { get; set; } = true;
         public bool UseDiscordRichPresence { get; set; } = true;
         public bool HideRPCButtons { get; set; } = true;

@@ -21,6 +21,9 @@ namespace Bloxstrap.UI.Elements.ContextMenu
 
         private ActivityWatcher? _activityWatcher => _watcher.ActivityWatcher;
 
+        private readonly Stopwatch _sessionTime = new();
+        private SessionOverlay? _overlay;
+
         private ServerInformation? _serverInformationWindow;
 
         private ServerHistory? _gameHistoryWindow;
@@ -33,6 +36,8 @@ namespace Bloxstrap.UI.Elements.ContextMenu
 
             if (_activityWatcher is not null)
             {
+                OverlayItem.Visibility = Visibility.Visible;
+                OverlayItem.IsChecked = App.Settings.Prop.ShowSessionOverlay;
                 _activityWatcher.OnLogOpen += ActivityWatcher_OnLogOpen;
                 _activityWatcher.OnGameJoin += ActivityWatcher_OnGameJoin;
                 _activityWatcher.OnGameLeave += ActivityWatcher_OnGameLeave;
@@ -74,6 +79,8 @@ namespace Bloxstrap.UI.Elements.ContextMenu
                     InviteDeeplinkMenuItem.Visibility = Visibility.Visible;
 
                 ServerDetailsMenuItem.Visibility = Visibility.Visible;
+                _sessionTime.Restart();
+                UpdateOverlay();
             });
         }
 
@@ -83,6 +90,8 @@ namespace Bloxstrap.UI.Elements.ContextMenu
                 InviteDeeplinkMenuItem.Visibility = Visibility.Collapsed;
                 ServerDetailsMenuItem.Visibility = Visibility.Collapsed;
 
+                _sessionTime.Reset();
+                UpdateOverlay();
                 _serverInformationWindow?.Close();
             });
         }
@@ -100,7 +109,31 @@ namespace Bloxstrap.UI.Elements.ContextMenu
             PInvoke.SetWindowLong(hWnd, WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE, exStyle);
         }
 
-        private void Window_Closed(object sender, EventArgs e) => App.Logger.WriteLine("MenuContainer::Window_Closed", "Context menu container closed");
+        private void Overlay_Click(object sender, RoutedEventArgs e) => UpdateOverlay();
+
+        private void MoveOverlay_Click(object sender, RoutedEventArgs e) => _overlay?.BeginMove();
+
+        private void UpdateOverlay()
+        {
+            if (OverlayItem.IsChecked && _sessionTime.IsRunning)
+            {
+                _overlay ??= new SessionOverlay(_watcher.PlayerProcessId, _sessionTime);
+                _overlay.PlaceId = _activityWatcher?.Data.PlaceId ?? 0;
+                MoveOverlayItem.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                _overlay?.Close();
+                _overlay = null;
+                MoveOverlayItem.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            _overlay?.Close();
+            App.Logger.WriteLine("MenuContainer::Window_Closed", "Context menu container closed");
+        }
 
         private void RichPresenceMenuItem_Click(object sender, RoutedEventArgs e) => _watcher.RichPresence?.SetVisibility(((MenuItem)sender).IsChecked);
 

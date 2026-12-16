@@ -632,6 +632,8 @@ namespace Bloxstrap
 
             logWatcher.Created += (_, e) =>
             {
+                if (!IsStudioLaunch && !Integrations.ActivityWatcher.IsPlayerLog(e.Name))
+                    return;
                 logWatcher.EnableRaisingEvents = false;
                 logFileName = e.FullPath;
                 logCreatedEvent.Set();

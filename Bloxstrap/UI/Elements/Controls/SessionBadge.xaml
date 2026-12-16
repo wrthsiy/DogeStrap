@@ -1,0 +1,8 @@
+<UserControl x:Class="Bloxstrap.UI.Elements.Controls.SessionBadge"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False" IsHitTestVisible="False">
+    <Border x:Name="Frame" CornerRadius="13" BorderBrush="#556D8CA8" BorderThickness="1" Padding="4,3">
+        <StackPanel x:Name="Rows" />
+    </Border>
+</UserControl>

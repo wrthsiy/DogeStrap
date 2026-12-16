@@ -10,14 +10,15 @@
     <AssemblyName>DogeStrap</AssemblyName>
     <Authors>wrthsiy</Authors>
     <RootNamespace>Bloxstrap</RootNamespace>
-    <Version>1.6.0</Version>
-    <FileVersion>1.6.0</FileVersion>
+    <Version>1.6.1</Version>
+    <FileVersion>1.6.1</FileVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
     
   <ItemGroup>
+    <Resource Include="Resources\TheSVG\*.png" />
     <Resource Include="Resources\Landscapes\*.png" />
     <Resource Include="DogeStrap.ico" />
     <Resource Include="Resources\Fonts\NotoSansThai-VariableFont_wdth,wght.ttf" />

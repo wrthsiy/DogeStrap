@@ -1547,4 +1547,16 @@ DogeStrap был установлен в "{1}".</value>
   <data name="StudioSave" xml:space="preserve"><value>Сохранить конструктор</value></data>
   <data name="SeasonEffects" xml:space="preserve"><value>Сезонные эффекты</value></data>
   <data name="SeasonEffectsHint" xml:space="preserve"><value>Снег, лепестки, светлячки или летучие мыши на сезонных фонах. Эффекты работают и при ручном выборе темы.</value></data>
+  <data name="SessionOverlay" xml:space="preserve"><value>Игровой оверлей</value></data>
+  <data name="SessionOverlayHint" xml:space="preserve"><value>Время в игре, RAM, часы и нагрузка на CPU. Включите отслеживание активности. Во время игры панель можно перемещать через меню в трее.</value></data>
+  <data name="OverlayCorner" xml:space="preserve"><value>Положение оверлея</value></data>
+  <data name="UpperLeft" xml:space="preserve"><value>Сверху слева</value></data>
+  <data name="UpperRight" xml:space="preserve"><value>Сверху справа</value></data>
+  <data name="LowerLeft" xml:space="preserve"><value>Снизу слева</value></data>
+  <data name="LowerRight" xml:space="preserve"><value>Снизу справа</value></data>
+  <data name="OverlayPreview" xml:space="preserve"><value>Пример</value></data>
+  <data name="OverlayMove" xml:space="preserve"><value>Переместить оверлей до выхода</value></data>
+  <data name="OverlayTop" xml:space="preserve"><value>По центру сверху</value></data>
+  <data name="OverlayBottom" xml:space="preserve"><value>По центру снизу</value></data>
+  <data name="OverlayEditHint" xml:space="preserve"><value>Вернитесь в игру и за 20 секунд перетащите панель мышью.</value></data>
 </root>

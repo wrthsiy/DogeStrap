@@ -2,8 +2,11 @@ using System.IO;
 using System.Windows;
 using Bloxstrap;
 using Bloxstrap.Models;
+using Bloxstrap.Integrations;
 using Bloxstrap.Models.APIs.GitHub;
 using Bloxstrap.UI;
+using Bloxstrap.UI.Elements.ContextMenu;
+using Bloxstrap.UI.Elements.Controls;
 
 internal static class Program
 {
@@ -44,6 +47,32 @@ internal static class Program
         })
             Check(LandscapeTheme.Season(new DateTime(2027, month, day)) == expected, $"Calendar {month}/{day}");
 
+        Check(SessionOverlay.Position(0, 800, 600, 236, 42, 16) == (16, 16), "Overlay top left");
+        Check(SessionOverlay.Position(1, 800, 600, 236, 42, 16) == (548, 16), "Overlay top right");
+        Check(SessionOverlay.Position(2, 800, 600, 236, 42, 16) == (16, 542), "Overlay bottom left");
+        Check(SessionOverlay.Position(3, 800, 600, 236, 42, 16) == (548, 542), "Overlay bottom right");
+        Check(SessionOverlay.Position(0, 220, 100, 236, 42, 16) == null, "Hide in small windows");
+        Check(SessionBadge.FormatTime(new TimeSpan(1, 2, 3, 4)) == "26:03:04", "Timer beyond 24 hours");
+        Check(!App.Settings.Prop.ShowSessionOverlay, "Overlay defaults off");
+
+        Check(SessionOverlay.Position(4, 800, 600, 236, 42, 16) == (282, 16), "Top center");
+        Check(SessionOverlay.Position(5, 800, 600, 236, 42, 16) == (282, 542), "Bottom center");
+        var overlay = new OverlayLayout();
+        overlay.Move(.75, .25);
+        Check(SessionOverlay.Position(overlay, 1000, 640, 200, 40, 16) == (600, 150), "Free position scales");
+        overlay.Move(1.1, -.2);
+        Check(overlay.Location == (1, 0), "Keep overlay in window");
+        App.Settings.Prop.SessionOverlayCorner = 5;
+        Check(OverlayLayout.Current().Anchor == 5, "Keep bottom center across upgrades");
+        App.Settings.Prop.SessionOverlayCorner = 1;
+        var sample = OverlaySample.Example;
+        Check(sample.Format("{if:cpu>80|High|OK}") == "OK", "Conditional text");
+        Check(sample.Format("{fps} {if:fps<45|Low|OK}") == "— —", "Retired tokens show unavailable");
+        Check(!OverlayWidget.Kinds.Contains("FPS") && new OverlayLayout().Widgets.Select(w => w.Kind)
+            .SequenceEqual(["Session", "RAM", "Clock", "CPU"]), "Default overlay omits FPS");
+        Check(ActivityWatcher.IsPlayerLog("version_Player_123_last.log"), "Select Player session log");
+        Check(!ActivityWatcher.IsPlayerLog("version_Player_123_CrashHandler_last.log"), "Ignore crash handler");
+        Check(!ActivityWatcher.IsPlayerLog("Studio.log"), "Ignore Studio log");
         Check(LandscapeTheme.Options.All(x => x.Image.PixelWidth > 0), "Embedded landscapes");
         using var studio = Resource.GetStream("DogeStrap.Community.Studio.html");
         using var copy = new MemoryStream();

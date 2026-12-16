@@ -36,6 +36,10 @@
                 </MenuItem.Header>
             </MenuItem>
             <Separator />
+            <MenuItem x:Name="OverlayItem" Header="{x:Static resources:Strings.SessionOverlay}"
+                      IsCheckable="True" Visibility="Collapsed" Click="Overlay_Click" />
+            <MenuItem x:Name="MoveOverlayItem" Header="{x:Static resources:Strings.OverlayMove}"
+                      ToolTip="{x:Static resources:Strings.OverlayEditHint}" Visibility="Collapsed" Click="MoveOverlay_Click" />
             <MenuItem x:Name="RichPresenceMenuItem" Header="{x:Static resources:Strings.Common_DiscordRichPresence}" IsCheckable="True" IsChecked="True" Visibility="Collapsed" Click="RichPresenceMenuItem_Click" />
             <MenuItem x:Name="InviteDeeplinkMenuItem" Visibility="Collapsed" Click="InviteDeeplinkMenuItem_Click">
                 <MenuItem.Header>

@@ -50,6 +50,11 @@ namespace Bloxstrap.Integrations
 
         public bool IsDisposed = false;
 
+        internal static bool IsPlayerLog(string? name) =>
+            name != null && name.EndsWith(".log", StringComparison.OrdinalIgnoreCase)
+            && name.Contains("Player", StringComparison.OrdinalIgnoreCase)
+            && !name.Contains("CrashHandler", StringComparison.OrdinalIgnoreCase);
+
         public ActivityWatcher(string? logFile = null)
         {
             if (!String.IsNullOrEmpty(logFile))
@@ -88,16 +93,17 @@ namespace Bloxstrap.Integrations
 
                 while (true)
                 {
-                    logFileInfo = new DirectoryInfo(logDirectory)
-                        .GetFiles()
-                        .Where(x => x.Name.Contains("Player", StringComparison.OrdinalIgnoreCase) && x.CreationTime <= DateTime.Now)
-                        .OrderByDescending(x => x.CreationTime)
-                        .First();
-
-                    if (logFileInfo.CreationTime.AddSeconds(15) > DateTime.Now)
+                    var latest = new DirectoryInfo(logDirectory).GetFiles("*.log")
+                        .Where(x => IsPlayerLog(x.Name) && x.CreationTime <= DateTime.Now)
+                        .MaxBy(x => x.CreationTime);
+                    if (latest != null && latest.CreationTime.AddSeconds(15) > DateTime.Now)
+                    {
+                        logFileInfo = latest;
                         break;
+                    }
+                    if (IsDisposed)
+                        return;
 
-                    App.Logger.WriteLine(LOG_IDENT, $"Could not find recent enough log file, waiting... (newest is {logFileInfo.Name})");
                     await Task.Delay(1000);
                 }
 

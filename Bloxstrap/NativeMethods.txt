@@ -3,3 +3,9 @@ FlashWindow
 GetWindowLong
 SetWindowLong
 SHObjectProperties
+GetForegroundWindow
+GetClientRect
+ClientToScreen
+SetWindowPos
+IsIconic
+GetWindowThreadProcessId

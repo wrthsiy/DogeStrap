@@ -1535,4 +1535,16 @@ Defaulting to {1}.</value>
   <data name="StudioSave" xml:space="preserve"><value>Save offline creator</value></data>
   <data name="SeasonEffects" xml:space="preserve"><value>Seasonal effects</value></data>
   <data name="SeasonEffectsHint" xml:space="preserve"><value>Snow, petals, fireflies or bats on seasonal backgrounds. Also works with manually selected themes.</value></data>
+  <data name="SessionOverlay" xml:space="preserve"><value>Game overlay</value></data>
+  <data name="SessionOverlayHint" xml:space="preserve"><value>See session time, RAM, local time and CPU usage. Enable activity tracking. Use the tray menu to move the panel during play.</value></data>
+  <data name="OverlayCorner" xml:space="preserve"><value>Overlay position</value></data>
+  <data name="UpperLeft" xml:space="preserve"><value>Top left</value></data>
+  <data name="UpperRight" xml:space="preserve"><value>Top right</value></data>
+  <data name="LowerLeft" xml:space="preserve"><value>Bottom left</value></data>
+  <data name="LowerRight" xml:space="preserve"><value>Bottom right</value></data>
+  <data name="OverlayPreview" xml:space="preserve"><value>Example</value></data>
+  <data name="OverlayMove" xml:space="preserve"><value>Move overlay this session</value></data>
+  <data name="OverlayTop" xml:space="preserve"><value>Top center</value></data>
+  <data name="OverlayBottom" xml:space="preserve"><value>Bottom center</value></data>
+  <data name="OverlayEditHint" xml:space="preserve"><value>Return to the game and drag the panel within 20 seconds.</value></data>
 </root>

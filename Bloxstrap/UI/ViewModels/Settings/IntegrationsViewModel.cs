@@ -62,6 +62,18 @@ namespace Bloxstrap.UI.ViewModels.Settings
             OnPropertyChanged(nameof(SelectedCustomIntegration));
         }
 
+        public bool ShowSessionOverlay
+        {
+            get => App.Settings.Prop.ShowSessionOverlay;
+            set => App.Settings.Prop.ShowSessionOverlay = value;
+        }
+
+        public int SessionOverlayCorner
+        {
+            get => Math.Clamp(App.Settings.Prop.SessionOverlayCorner, 0, 5);
+            set => App.Settings.Prop.SessionOverlayCorner = Math.Clamp(value, 0, 5);
+        }
+
         public bool ActivityTrackingEnabled
         {
             get => App.Settings.Prop.EnableActivityTracking;
