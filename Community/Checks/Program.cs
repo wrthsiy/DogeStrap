@@ -37,6 +37,25 @@ internal static class Program
         Paths.Initialize(temp.FullName);
         string Sample(string name) => Path.Combine(AppContext.BaseDirectory, name);
 
+        Check(!PlayerIdentity.Enabled, "Avatar is opt-in");
+        PlayerIdentity.Join(101);
+        Check(PlayerIdentity.Read() == null, "No identity without consent");
+        PlayerIdentity.SetEnabled(true);
+        PlayerIdentity.Join(101);
+        Check(PlayerIdentity.Read() is { UserId: 101, IsLive: true }, "Current player");
+        PlayerIdentity.Leave();
+        Check(PlayerIdentity.Read() is { UserId: 101, IsLive: false }, "Last player after leaving");
+        PlayerIdentity.Join(202);
+        Check(PlayerIdentity.Read()?.UserId == 202, "Latest player replaces previous ID");
+        PlayerIdentity.SetEnabled(false);
+        PlayerIdentity.Join(303);
+        Check(!PlayerIdentity.Enabled && PlayerIdentity.Read() == null, "Opt-out survives running watcher");
+        var mainWeb = PlayerIdentity.BrowserCommand("msedge.exe", false);
+        var altWeb = PlayerIdentity.BrowserCommand("msedge.exe", true);
+        Check(mainWeb.ArgumentList[0] != altWeb.ArgumentList[0] &&
+            mainWeb.ArgumentList[1] == "https://www.roblox.com/home" &&
+            altWeb.ArgumentList[1] == mainWeb.ArgumentList[1], "Two Edge profiles open official Roblox home");
+
         GithubRelease[] releases = [Release("v1.6.2"), Release("v1.9.0", true), Release("v1.7.0")];
         Check(App.SelectRelease(releases)?.TagName == "v1.7.0", "Updates across minor versions");
         Check(App.SelectRelease([.. releases, Release("v2.0.0")])?.TagName == "v2.0.0", "Updates across major versions");

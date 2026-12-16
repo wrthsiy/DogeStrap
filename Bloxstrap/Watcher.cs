@@ -60,6 +60,8 @@ namespace Bloxstrap
             {
                 ActivityWatcher = new(_watcherData.LogFile);
                 _playtime = new();
+                ActivityWatcher.OnGameJoin += (_, _) => PlayerIdentity.Join(ActivityWatcher.Data.UserId);
+                ActivityWatcher.OnGameLeave += (_, _) => PlayerIdentity.Leave();
                 ActivityWatcher.OnGameJoin += (_, _) => _playtime.Join(ActivityWatcher.Data);
                 ActivityWatcher.OnGameLeave += (_, _) => _playtime.Leave();
 
@@ -146,6 +148,7 @@ namespace Bloxstrap
             }
 
             _playtime?.Dispose();
+            if (_playtime != null) PlayerIdentity.Leave();
             if (_watcherData.AutoclosePids is not null)
             {
                 foreach (int pid in _watcherData.AutoclosePids)

@@ -1482,6 +1482,18 @@ DogeStrap был установлен в "{1}".</value>
   <data name="Aurora" xml:space="preserve"><value>Полярная ночь</value></data>
   <data name="Sakura" xml:space="preserve"><value>Сакура</value></data>
   <data name="Peaks" xml:space="preserve"><value>Голубые вершины</value></data>
+  <data name="ProfileTitle" xml:space="preserve"><value>Аккаунты</value></data>
+  <data name="ProfileWeb" xml:space="preserve"><value>Roblox в браузере</value></data>
+  <data name="ProfileMain" xml:space="preserve"><value>Основа</value></data>
+  <data name="ProfileAlt" xml:space="preserve"><value>Альт</value></data>
+  <data name="ProfileInfo" xml:space="preserve"><value>Войдите один раз в каждом профиле Edge. Запускайте игру с сайта. Аккаунт в открытом Player не изменится. Roblox может связать аккаунты.</value></data>
+  <data name="ProfilePlaying" xml:space="preserve"><value>В игре</value></data>
+  <data name="ProfileLast" xml:space="preserve"><value>Последняя игра</value></data>
+  <data name="ProfileRemember" xml:space="preserve"><value>Показывать аватар игрока</value></data>
+  <data name="ProfileHint" xml:space="preserve"><value>При следующем входе в игру DogeStrap сохранит последний публичный ID на ПК для загрузки аватара. Отключите, чтобы удалить его.</value></data>
+  <data name="ProfileTracking" xml:space="preserve"><value>Включите отслеживание активности в «Интеграциях», чтобы видеть аватар.</value></data>
+  <data name="ProfileSaveError" xml:space="preserve"><value>Не удалось изменить настройку аватара.</value></data>
+  <data name="ProfileEdgeError" xml:space="preserve"><value>Edge отсутствует или не может открыть отдельные профили на этом ПК.</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>Главная</value></data>
   <data name="ActivityTitle" xml:space="preserve"><value>Активность</value></data>
   <data name="QuickSettings" xml:space="preserve"><value>Быстрые настройки</value></data>
