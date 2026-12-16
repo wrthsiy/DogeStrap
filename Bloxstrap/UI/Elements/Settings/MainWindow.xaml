@@ -59,23 +59,23 @@
             <Border Grid.Row="1" CornerRadius="14" Margin="0,0,14,0" Background="{DynamicResource LandscapeRail}"/>
             <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="8,8,22,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
                 <ui:NavigationFluent.Items>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.HomeTitle}" PageType="{x:Type pages:HomePage}" Icon="Home24" Tag="home" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.ActivityTitle}" PageType="{x:Type pages:ActivityPage}" Icon="DataBarVertical24" Tag="activity" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="Add28" Tag="integrations" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.GameSettings}" PageType="{x:Type pages:BehaviourPage}" Icon="PlaySettings20" Tag="bootstrapper" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.DeploymentTitle}" PageType="{x:Type pages:DeploymentPage}" Icon="CloudArrowDown20" Tag="deployment" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="WrenchScrewdriver20" Tag="mods" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlags_Title}" PageType="{x:Type pages:FastFlagsPage}" Icon="Flag24" Tag="fastflags" />
-                    <ui:NavigationItem Content="Doge Profiles" PageType="{x:Type pages:DogeProfilesPage}" Icon="AnimalDog24" Tag="dogeprofiles" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.GlobalPageTitle}" PageType="{x:Type pages:GlobalSettingsPage}" Icon="DocumentSettings20" Tag="globalsettings" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Appearance_Title}" PageType="{x:Type pages:AppearancePage}" Icon="PaintBrush24" Tag="appearance" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Common_Shortcuts}" PageType="{x:Type pages:ShortcutsPage}" Icon="Apps28" Tag="shortcuts" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.HomeTitle}" PageType="{x:Type pages:HomePage}" Image="{DynamicResource Glass.house}" Tag="home" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.ActivityTitle}" PageType="{x:Type pages:ActivityPage}" Image="{DynamicResource Glass.chart-column}" Tag="activity" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Image="{DynamicResource Glass.plug}" Tag="integrations" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.GameSettings}" PageType="{x:Type pages:BehaviourPage}" Image="{DynamicResource Glass.monitor-play}" Tag="bootstrapper" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.DeploymentTitle}" PageType="{x:Type pages:DeploymentPage}" Image="{DynamicResource Glass.download}" Tag="deployment" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Image="{DynamicResource Glass.wrench}" Tag="mods" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlags_Title}" PageType="{x:Type pages:FastFlagsPage}" Image="{DynamicResource Glass.flag}" Tag="fastflags" />
+                    <ui:NavigationItem Content="Doge Profiles" PageType="{x:Type pages:DogeProfilesPage}" Image="{DynamicResource Glass.users-round}" Tag="dogeprofiles" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.GlobalPageTitle}" PageType="{x:Type pages:GlobalSettingsPage}" Image="{DynamicResource Glass.sliders-horizontal}" Tag="globalsettings" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Appearance_Title}" PageType="{x:Type pages:AppearancePage}" Image="{DynamicResource Glass.palette}" Tag="appearance" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Common_Shortcuts}" PageType="{x:Type pages:ShortcutsPage}" Image="{DynamicResource Glass.layout-grid}" Tag="shortcuts" />
 
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" PageType="{x:Type pages:FastFlagEditorPage}" Tag="fastflageditor" Visibility="Collapsed" />
                 </ui:NavigationFluent.Items>
                 <ui:NavigationFluent.Footer>
-                    <ui:NavigationItem Content="DogeStrap" PageType="{x:Type pages:BloxstrapPage}" Icon="Settings24" Tag="dogestrap" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" Icon="QuestionCircle48" Margin="0,0,0,12" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
+                    <ui:NavigationItem Content="DogeStrap" PageType="{x:Type pages:BloxstrapPage}" Image="{DynamicResource Glass.settings}" Tag="dogestrap" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" Image="{DynamicResource Glass.circle-question-mark}" Margin="0,0,0,12" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
                 </ui:NavigationFluent.Footer>
             </ui:NavigationFluent>
 
@@ -86,7 +86,12 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
                 <DockPanel Margin="0,0,16,12">
-                    <Button DockPanel.Dock="Right" Content="{x:Static resources:Strings.QuickMenu}" Click="OpenLaunchMenu"/>
+                    <Button DockPanel.Dock="Right" Click="OpenLaunchMenu">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="18" Height="18" Margin="0,0,7,0" Source="{DynamicResource Glass.monitor-play}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resources:Strings.QuickMenu}"/>
+                        </StackPanel>
+                    </Button>
                     <ui:Breadcrumb Navigation="{Binding ElementName=RootNavigation}" />
                 </DockPanel>
                 <Frame x:Name="RootFrame" Grid.Row="1" />

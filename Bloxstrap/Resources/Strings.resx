@@ -1534,7 +1534,14 @@ Defaulting to {1}.</value>
   <data name="QuickGamePlay" xml:space="preserve"><value>Play</value></data>
   <data name="StudioSave" xml:space="preserve"><value>Save offline creator</value></data>
   <data name="SeasonEffects" xml:space="preserve"><value>Seasonal effects</value></data>
-  <data name="SeasonEffectsHint" xml:space="preserve"><value>Snow, petals, fireflies or bats on seasonal backgrounds. Also works with manually selected themes.</value></data>
+  <data name="SeasonEffectsHint" xml:space="preserve"><value>Choose an effect for any background, including your own photo.</value></data>
+  <data name="EffectAuto" xml:space="preserve"><value>Match background</value></data>
+  <data name="EffectSnow" xml:space="preserve"><value>Snow</value></data>
+  <data name="EffectPetals" xml:space="preserve"><value>Petals</value></data>
+  <data name="EffectFlies" xml:space="preserve"><value>Fireflies</value></data>
+  <data name="EffectBats" xml:space="preserve"><value>Bats</value></data>
+  <data name="EffectIntensity" xml:space="preserve"><value>Intensity</value></data>
+  <data name="EffectStyle" xml:space="preserve"><value>Effect</value></data>
   <data name="SessionOverlay" xml:space="preserve"><value>Game overlay</value></data>
   <data name="SessionOverlayHint" xml:space="preserve"><value>See session time, RAM, local time and CPU usage. Enable activity tracking. Use the tray menu to move the panel during play.</value></data>
   <data name="OverlayCorner" xml:space="preserve"><value>Overlay position</value></data>

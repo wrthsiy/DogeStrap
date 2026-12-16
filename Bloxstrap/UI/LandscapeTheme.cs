@@ -53,14 +53,23 @@ internal static class LandscapeTheme
         _customImage = null;
     }
 
+    internal static string ResolveEffect(bool enabled, string? style, string? landscape)
+    {
+        if (!enabled)
+            return "";
+
+        static bool IsSeason(string? id) => id is "NewYear" or "Spring" or "Summer" or "Halloween";
+        return IsSeason(style) ? style! : IsSeason(landscape) ? landscape! : "";
+    }
+
     public static void Apply()
     {
         var resources = Application.Current.Resources;
         var option = Current;
         bool dark = App.Settings.Prop.Theme.GetFinal() == Theme.Dark;
         var photo = ActivePhoto;
-        resources["SeasonEffect"] = App.Settings.Prop.SeasonalEffects && photo == null
-            && option.Id is "NewYear" or "Halloween" or "Spring" or "Summer" ? option.Id : "";
+        resources["SeasonEffect"] = ResolveEffect(App.Settings.Prop.SeasonalEffects,
+            App.Settings.Prop.EffectStyle, photo == null ? option.Id : null);
         resources["LandscapeImage"] = photo ?? option.Image;
         resources["LandscapeScaling"] = photo == null && option.Custom == null ? BitmapScalingMode.NearestNeighbor : BitmapScalingMode.HighQuality;
         resources["LandscapePanel"] = Brush(dark ? "#E61B1722" : "#EFFFFAF5");

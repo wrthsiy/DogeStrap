@@ -62,15 +62,39 @@
             </DockPanel>
         </ui:Card>
         <ui:Card Margin="4,0,4,8">
-            <DockPanel>
+            <StackPanel>
+              <DockPanel>
                 <ui:ToggleSwitch x:Name="Effects" DockPanel.Dock="Right" VerticalAlignment="Center"
                                  Click="ToggleEffects" Margin="16,0,0,0" />
+                <Image Width="32" Height="32" Margin="0,0,14,0" Source="{DynamicResource Glass.snowflake}" RenderOptions.BitmapScalingMode="HighQuality"/>
                 <StackPanel>
-                    <TextBlock Text="{x:Static resources:Strings.SeasonEffects}" />
+                    <TextBlock Text="{x:Static resources:Strings.SeasonEffects}" FontWeight="SemiBold" />
                     <TextBlock Text="{x:Static resources:Strings.SeasonEffectsHint}" FontSize="12" TextWrapping="Wrap"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
-            </DockPanel>
+              </DockPanel>
+              <Grid Margin="46,12,0,0" Visibility="{Binding IsChecked, ElementName=Effects, Converter={StaticResource ShowWhenTrue}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="EffectChoice" SelectedValuePath="Tag" MaxWidth="220" HorizontalAlignment="Left" Width="190"
+                          AutomationProperties.Name="{x:Static resources:Strings.EffectStyle}">
+                    <ComboBoxItem Tag="Auto" Content="{x:Static resources:Strings.EffectAuto}" />
+                    <ComboBoxItem Tag="NewYear" Content="{x:Static resources:Strings.EffectSnow}" />
+                    <ComboBoxItem Tag="Spring" Content="{x:Static resources:Strings.EffectPetals}" />
+                    <ComboBoxItem Tag="Summer" Content="{x:Static resources:Strings.EffectFlies}" />
+                    <ComboBoxItem Tag="Halloween" Content="{x:Static resources:Strings.EffectBats}" />
+                </ComboBox>
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Margin="20,0,12,0" Text="{x:Static resources:Strings.EffectIntensity}"/>
+                <Slider Grid.Column="2" Width="142" Minimum="50" Maximum="150" TickFrequency="10" IsSnapToTickEnabled="True"
+                        x:Name="Intensity" VerticalAlignment="Center" AutomationProperties.Name="{x:Static resources:Strings.EffectIntensity}"/>
+                <TextBlock Grid.Column="3" Text="{Binding Value, ElementName=Intensity, StringFormat={}{0:0}%}" Width="44"
+                           TextAlignment="Right" VerticalAlignment="Center"/>
+              </Grid>
+            </StackPanel>
         </ui:Card>
         <ListBox x:Name="Landscapes" BorderThickness="0" Background="Transparent" Padding="0"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="SelectLandscape">
@@ -128,8 +152,18 @@
                 <TextBlock Text="{x:Static resources:Strings.PacksHint}" FontSize="12" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,3,0,10" />
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{x:Static resources:Strings.Common_Export}" Click="ExportPack" />
-                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{x:Static resources:Strings.Common_Import}" Click="ImportPack" />
+                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="ExportPack">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="18" Height="18" Margin="0,0,6,0" Source="{DynamicResource Glass.upload}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resources:Strings.Common_Export}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="ImportPack">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="18" Height="18" Margin="0,0,6,0" Source="{DynamicResource Glass.download}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resources:Strings.Common_Import}"/>
+                        </StackPanel>
+                    </Button>
                     <Grid>
                         <ComboBox x:Name="Packs" DisplayMemberPath="Label" SelectionChanged="SelectPack"
                                   ToolTip="{x:Static resources:Strings.PackPick}" />

@@ -12,6 +12,8 @@ namespace Bloxstrap.Models.Persistable
         public GameCollection? QuickGames { get; set; }
         public bool SeasonalThemes { get; set; }
         public bool SeasonalEffects { get; set; } = true;
+        public string EffectStyle { get; set; } = "Auto";
+        public int EffectDensity { get; set; } = 100;
         public bool UseCustomAppBackground { get; set; }
         public string Landscape { get; set; } = "Sunset";
 

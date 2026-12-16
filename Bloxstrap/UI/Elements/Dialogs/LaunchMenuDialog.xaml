@@ -103,14 +103,14 @@
                 </Button>
                 <Button Command="{Binding LaunchRobloxStudioCommand}">
                     <DockPanel>
-                        <ui:SymbolIcon Symbol="Wrench24" Margin="0,0,12,0"/>
+                        <Image Width="24" Height="24" Margin="0,0,10,0" Source="{DynamicResource Glass.toolbox}" RenderOptions.BitmapScalingMode="HighQuality"/>
                         <ui:SymbolIcon Symbol="ChevronRight20" DockPanel.Dock="Right"/>
                         <TextBlock Text="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}" VerticalAlignment="Center" TextWrapping="Wrap"/>
                     </DockPanel>
                 </Button>
                 <Button Command="{Binding LaunchSettingsCommand}">
                     <DockPanel>
-                        <ui:SymbolIcon Symbol="Settings28" Margin="0,0,12,0"/>
+                        <Image Width="24" Height="24" Margin="0,0,10,0" Source="{DynamicResource Glass.settings}" RenderOptions.BitmapScalingMode="HighQuality"/>
                         <ui:SymbolIcon Symbol="ChevronRight20" DockPanel.Dock="Right"/>
                         <TextBlock Text="{x:Static resources:Strings.LaunchMenu_ConfigureSettings}" VerticalAlignment="Center" TextWrapping="Wrap"/>
                     </DockPanel>

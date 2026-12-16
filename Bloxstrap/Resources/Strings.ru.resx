@@ -1546,7 +1546,14 @@ DogeStrap был установлен в "{1}".</value>
   <data name="QuickGamePlay" xml:space="preserve"><value>Играть</value></data>
   <data name="StudioSave" xml:space="preserve"><value>Сохранить конструктор</value></data>
   <data name="SeasonEffects" xml:space="preserve"><value>Сезонные эффекты</value></data>
-  <data name="SeasonEffectsHint" xml:space="preserve"><value>Снег, лепестки, светлячки или летучие мыши на сезонных фонах. Эффекты работают и при ручном выборе темы.</value></data>
+  <data name="SeasonEffectsHint" xml:space="preserve"><value>Выбери эффект для любого фона, в том числе для своего фото.</value></data>
+  <data name="EffectAuto" xml:space="preserve"><value>По фону</value></data>
+  <data name="EffectSnow" xml:space="preserve"><value>Снег</value></data>
+  <data name="EffectPetals" xml:space="preserve"><value>Лепестки</value></data>
+  <data name="EffectFlies" xml:space="preserve"><value>Светлячки</value></data>
+  <data name="EffectBats" xml:space="preserve"><value>Летучие мыши</value></data>
+  <data name="EffectIntensity" xml:space="preserve"><value>Интенсивность</value></data>
+  <data name="EffectStyle" xml:space="preserve"><value>Эффект</value></data>
   <data name="SessionOverlay" xml:space="preserve"><value>Игровой оверлей</value></data>
   <data name="SessionOverlayHint" xml:space="preserve"><value>Время в игре, RAM, часы и нагрузка на CPU. Включите отслеживание активности. Во время игры панель можно перемещать через меню в трее.</value></data>
   <data name="OverlayCorner" xml:space="preserve"><value>Положение оверлея</value></data>

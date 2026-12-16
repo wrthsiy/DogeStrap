@@ -3681,6 +3681,13 @@ namespace Bloxstrap.Resources {
         public static string GamesError => ResourceManager.GetString("GamesError", resourceCulture);
         public static string QuickGamePlay => ResourceManager.GetString("QuickGamePlay", resourceCulture);
         public static string StudioSave => ResourceManager.GetString("StudioSave", resourceCulture);
+        public static string EffectAuto => ResourceManager.GetString("EffectAuto", resourceCulture);
+        public static string EffectSnow => ResourceManager.GetString("EffectSnow", resourceCulture);
+        public static string EffectPetals => ResourceManager.GetString("EffectPetals", resourceCulture);
+        public static string EffectFlies => ResourceManager.GetString("EffectFlies", resourceCulture);
+        public static string EffectBats => ResourceManager.GetString("EffectBats", resourceCulture);
+        public static string EffectIntensity => ResourceManager.GetString("EffectIntensity", resourceCulture);
+        public static string EffectStyle => ResourceManager.GetString("EffectStyle", resourceCulture);
         public static string OverlayMove => ResourceManager.GetString("OverlayMove", resourceCulture);
         public static string OverlayTop => ResourceManager.GetString("OverlayTop", resourceCulture);
         public static string OverlayBottom => ResourceManager.GetString("OverlayBottom", resourceCulture);

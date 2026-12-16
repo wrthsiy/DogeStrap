@@ -2,4 +2,20 @@
     <SolidColorBrush x:Key="NewTextEditorBackground" Color="White" />
     <SolidColorBrush x:Key="NewTextEditorForeground" Color="Black" />
     <SolidColorBrush x:Key="NewTextEditorLink" Color="Blue" />
+    <BitmapImage x:Key="Glass.house" UriSource="/DogeStrap;component/Resources/TheSVG/house-Light.png" />
+    <BitmapImage x:Key="Glass.chart-column" UriSource="/DogeStrap;component/Resources/TheSVG/chart-column-Light.png" />
+    <BitmapImage x:Key="Glass.plug" UriSource="/DogeStrap;component/Resources/TheSVG/plug-Light.png" />
+    <BitmapImage x:Key="Glass.monitor-play" UriSource="/DogeStrap;component/Resources/TheSVG/monitor-play-Light.png" />
+    <BitmapImage x:Key="Glass.download" UriSource="/DogeStrap;component/Resources/TheSVG/download-Light.png" />
+    <BitmapImage x:Key="Glass.wrench" UriSource="/DogeStrap;component/Resources/TheSVG/wrench-Light.png" />
+    <BitmapImage x:Key="Glass.flag" UriSource="/DogeStrap;component/Resources/TheSVG/flag-Light.png" />
+    <BitmapImage x:Key="Glass.users-round" UriSource="/DogeStrap;component/Resources/TheSVG/users-round-Light.png" />
+    <BitmapImage x:Key="Glass.sliders-horizontal" UriSource="/DogeStrap;component/Resources/TheSVG/sliders-horizontal-Light.png" />
+    <BitmapImage x:Key="Glass.palette" UriSource="/DogeStrap;component/Resources/TheSVG/palette-Light.png" />
+    <BitmapImage x:Key="Glass.layout-grid" UriSource="/DogeStrap;component/Resources/TheSVG/layout-grid-Light.png" />
+    <BitmapImage x:Key="Glass.settings" UriSource="/DogeStrap;component/Resources/TheSVG/settings-Light.png" />
+    <BitmapImage x:Key="Glass.circle-question-mark" UriSource="/DogeStrap;component/Resources/TheSVG/circle-question-mark-Light.png" />
+    <BitmapImage x:Key="Glass.snowflake" UriSource="/DogeStrap;component/Resources/TheSVG/snowflake-Light.png" />
+    <BitmapImage x:Key="Glass.toolbox" UriSource="/DogeStrap;component/Resources/TheSVG/toolbox-Light.png" />
+    <BitmapImage x:Key="Glass.upload" UriSource="/DogeStrap;component/Resources/TheSVG/upload-Light.png" />
 </ResourceDictionary>

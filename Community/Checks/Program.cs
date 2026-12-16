@@ -47,6 +47,10 @@ internal static class Program
         })
             Check(LandscapeTheme.Season(new DateTime(2027, month, day)) == expected, $"Calendar {month}/{day}");
 
+        Check(LandscapeTheme.ResolveEffect(true, "NewYear", null) == "NewYear", "Snow on custom photos");
+        Check(LandscapeTheme.ResolveEffect(true, "Auto", "Summer") == "Summer", "Automatic effect");
+        Check(LandscapeTheme.ResolveEffect(true, "unknown", "Peaks") == "", "Invalid effect fallback");
+        Check(LandscapeTheme.ResolveEffect(false, "Spring", "Summer") == "", "Effects disabled");
         Check(SessionOverlay.Position(0, 800, 600, 236, 42, 16) == (16, 16), "Overlay top left");
         Check(SessionOverlay.Position(1, 800, 600, 236, 42, 16) == (548, 16), "Overlay top right");
         Check(SessionOverlay.Position(2, 800, 600, 236, 42, 16) == (16, 542), "Overlay bottom left");

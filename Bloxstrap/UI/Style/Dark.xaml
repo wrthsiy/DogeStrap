@@ -2,4 +2,20 @@
     <SolidColorBrush x:Key="NewTextEditorBackground" Color="#2D2D2D" />
     <SolidColorBrush x:Key="NewTextEditorForeground" Color="White" />
     <SolidColorBrush x:Key="NewTextEditorLink" Color="#3A9CEA" />
+    <BitmapImage x:Key="Glass.house" UriSource="/DogeStrap;component/Resources/TheSVG/house-Dark.png" />
+    <BitmapImage x:Key="Glass.chart-column" UriSource="/DogeStrap;component/Resources/TheSVG/chart-column-Dark.png" />
+    <BitmapImage x:Key="Glass.plug" UriSource="/DogeStrap;component/Resources/TheSVG/plug-Dark.png" />
+    <BitmapImage x:Key="Glass.monitor-play" UriSource="/DogeStrap;component/Resources/TheSVG/monitor-play-Dark.png" />
+    <BitmapImage x:Key="Glass.download" UriSource="/DogeStrap;component/Resources/TheSVG/download-Dark.png" />
+    <BitmapImage x:Key="Glass.wrench" UriSource="/DogeStrap;component/Resources/TheSVG/wrench-Dark.png" />
+    <BitmapImage x:Key="Glass.flag" UriSource="/DogeStrap;component/Resources/TheSVG/flag-Dark.png" />
+    <BitmapImage x:Key="Glass.users-round" UriSource="/DogeStrap;component/Resources/TheSVG/users-round-Dark.png" />
+    <BitmapImage x:Key="Glass.sliders-horizontal" UriSource="/DogeStrap;component/Resources/TheSVG/sliders-horizontal-Dark.png" />
+    <BitmapImage x:Key="Glass.palette" UriSource="/DogeStrap;component/Resources/TheSVG/palette-Dark.png" />
+    <BitmapImage x:Key="Glass.layout-grid" UriSource="/DogeStrap;component/Resources/TheSVG/layout-grid-Dark.png" />
+    <BitmapImage x:Key="Glass.settings" UriSource="/DogeStrap;component/Resources/TheSVG/settings-Dark.png" />
+    <BitmapImage x:Key="Glass.circle-question-mark" UriSource="/DogeStrap;component/Resources/TheSVG/circle-question-mark-Dark.png" />
+    <BitmapImage x:Key="Glass.snowflake" UriSource="/DogeStrap;component/Resources/TheSVG/snowflake-Dark.png" />
+    <BitmapImage x:Key="Glass.toolbox" UriSource="/DogeStrap;component/Resources/TheSVG/toolbox-Dark.png" />
+    <BitmapImage x:Key="Glass.upload" UriSource="/DogeStrap;component/Resources/TheSVG/upload-Dark.png" />
 </ResourceDictionary>

@@ -15,6 +15,16 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             DataContext = new AppearanceViewModel(this);
             InitializeComponent();
             Effects.IsChecked = App.Settings.Prop.SeasonalEffects;
+            EffectChoice.SelectedValue = App.Settings.Prop.EffectStyle;
+            if (EffectChoice.SelectedIndex < 0)
+                EffectChoice.SelectedIndex = 0;
+            EffectChoice.SelectionChanged += (_, _) =>
+            {
+                App.Settings.Prop.EffectStyle = EffectChoice.SelectedValue as string ?? "Auto";
+                LandscapeTheme.Apply();
+            };
+            Intensity.Value = Math.Clamp(App.Settings.Prop.EffectDensity, 50, 150);
+            Intensity.ValueChanged += (_, e) => App.Settings.Prop.EffectDensity = (int)e.NewValue;
             Landscapes.ItemsSource = LandscapeTheme.Options;
             Packs.ItemsSource = ThemePack.Installed();
             Packs.IsEnabled = Packs.HasItems;

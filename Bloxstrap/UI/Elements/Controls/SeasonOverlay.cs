@@ -89,6 +89,7 @@ public sealed class SeasonOverlay : FrameworkElement
         double w = ActualWidth + 48, h = ActualHeight + 32;
         string season = Season;
         int density = Math.Clamp((int)(w * h / 4000), 30, 140);
+        density = density * Math.Clamp(App.Settings.Prop.EffectDensity, 50, 150) / 100;
         int count = season switch
         {
             "Halloween" => density / 6,
