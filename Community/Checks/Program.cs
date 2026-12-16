@@ -51,11 +51,17 @@ internal static class Program
         PlayerIdentity.SetEnabled(false);
         PlayerIdentity.Join(303);
         Check(!PlayerIdentity.Enabled && PlayerIdentity.Read() == null, "Opt-out survives running watcher");
-        var mainWeb = PlayerIdentity.BrowserCommand("msedge.exe", false);
-        var altWeb = PlayerIdentity.BrowserCommand("msedge.exe", true);
-        Check(mainWeb.ArgumentList[0] != altWeb.ArgumentList[0] &&
-            mainWeb.ArgumentList[1] == "https://www.roblox.com/home" &&
-            altWeb.ArgumentList[1] == mainWeb.ArgumentList[1], "Two Edge profiles open official Roblox home");
+        Check(RobloxWeb.Profile(false) != RobloxWeb.Profile(true), "Separate embedded profiles");
+        Check(RobloxWeb.Game(0) == RobloxWeb.Home && RobloxWeb.ParseGame(" 192800 ") == 192800 &&
+            RobloxWeb.ParseGame("https://www.roblox.com/ru/games/192800/Test") == 192800, "Game ID or link");
+        Check(RobloxWeb.ParseGame("https://roblox.com.invalid/games/1") == 0 &&
+            !RobloxWeb.IsSite("http://roblox.com") && !RobloxWeb.IsSite("https://roblox.com:4000/") &&
+            !RobloxWeb.IsPlayerLink("file:abc"), "Restrict navigation");
+        Check(RobloxWeb.ParseProfile("https://www.roblox.com/users/123/profile") == 123 &&
+            RobloxWeb.ParseProfile("123") == 0, "Avatar from public profile only");
+        Check(RobloxWeb.SetAvatar(false, 101) && RobloxWeb.SetAvatar(true, 202) &&
+            RobloxWeb.Avatar(false) == 101 && RobloxWeb.SetAvatar(false, 0) &&
+            RobloxWeb.Avatar(false) == 0 && RobloxWeb.Avatar(true) == 202, "Independent avatar labels");
 
         GithubRelease[] releases = [Release("v1.6.2"), Release("v1.9.0", true), Release("v1.7.0")];
         Check(App.SelectRelease(releases)?.TagName == "v1.7.0", "Updates across minor versions");

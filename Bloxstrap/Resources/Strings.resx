@@ -1464,17 +1464,33 @@ Defaulting to {1}.</value>
   <data name="Sakura" xml:space="preserve"><value>Cherry blossom</value></data>
   <data name="Peaks" xml:space="preserve"><value>Blue peaks</value></data>
   <data name="ProfileTitle" xml:space="preserve"><value>Accounts</value></data>
-  <data name="ProfileWeb" xml:space="preserve"><value>Roblox on the web</value></data>
+  <data name="ProfileWeb" xml:space="preserve"><value>Roblox in DogeStrap</value></data>
   <data name="ProfileMain" xml:space="preserve"><value>Main</value></data>
   <data name="ProfileAlt" xml:space="preserve"><value>Alt</value></data>
-  <data name="ProfileInfo" xml:space="preserve"><value>Sign in once per Edge profile. Choose Play on the website. This does not switch a running Player. Roblox may associate your accounts.</value></data>
+  <data name="ProfileInfo" xml:space="preserve"><value>Choose a profile, sign in on Roblox and press Play on a game page. A running Player stays on its current account.</value></data>
   <data name="ProfilePlaying" xml:space="preserve"><value>In game</value></data>
   <data name="ProfileLast" xml:space="preserve"><value>Last played</value></data>
   <data name="ProfileRemember" xml:space="preserve"><value>Show player avatar</value></data>
   <data name="ProfileHint" xml:space="preserve"><value>After your next game starts, DogeStrap saves the last public player ID locally to load the avatar. Turn off to forget it.</value></data>
   <data name="ProfileTracking" xml:space="preserve"><value>Enable activity tracking in Integrations to see your avatar.</value></data>
   <data name="ProfileSaveError" xml:space="preserve"><value>Could not update the avatar preference.</value></data>
-  <data name="ProfileEdgeError" xml:space="preserve"><value>Edge is missing or cannot open separate profiles on this PC.</value></data>
+  <data name="WebError" xml:space="preserve"><value>Could not open Roblox. Check your connection and WebView2 Runtime, then retry.</value></data>
+  <data name="WebHome" xml:space="preserve"><value>Home</value></data>
+  <data name="WebBack" xml:space="preserve"><value>Go back</value></data>
+  <data name="WebReload" xml:space="preserve"><value>Reload</value></data>
+  <data name="WebAddress" xml:space="preserve"><value>Place ID or game URL</value></data>
+  <data name="WebOpen" xml:space="preserve"><value>Open game</value></data>
+  <data name="WebBadAddress" xml:space="preserve"><value>Enter a positive Place ID or a roblox.com/games link.</value></data>
+  <data name="WebAvatar" xml:space="preserve"><value>Use this avatar</value></data>
+  <data name="WebForget" xml:space="preserve"><value>Forget avatar</value></data>
+  <data name="WebHint" xml:space="preserve"><value>Sign in on Roblox. Open your own profile to set its avatar, then choose a game and press Play.</value></data>
+  <data name="WebAvatarHint" xml:space="preserve"><value>Open your Roblox profile first. The avatar labels the button and does not verify who is signed in.</value></data>
+  <data name="WebBound" xml:space="preserve"><value>Avatar set. Check the signed-in user on Roblox before playing.</value></data>
+  <data name="WebLoading" xml:space="preserve"><value>Opening Roblox…</value></data>
+  <data name="WebBlocked" xml:space="preserve"><value>This window only opens Roblox pages.</value></data>
+  <data name="WebReady" xml:space="preserve"><value>Use Play on the game page to launch Roblox Player.</value></data>
+  <data name="WebClient" xml:space="preserve"><value>Confirm opening Roblox Player if prompted.</value></data>
+  <data name="WebLogin" xml:space="preserve"><value>Sign in</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>Home</value></data>
   <data name="ActivityTitle" xml:space="preserve"><value>Activity</value></data>
   <data name="QuickSettings" xml:space="preserve"><value>Quick settings</value></data>

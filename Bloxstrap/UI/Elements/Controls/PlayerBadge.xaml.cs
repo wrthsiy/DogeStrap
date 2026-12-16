@@ -1,6 +1,4 @@
 using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace Bloxstrap.UI.Elements.Controls;
 
@@ -39,22 +37,9 @@ public partial class PlayerBadge
             var details = await UserDetails.Fetch(identity.UserId);
             if (!ReferenceEquals(identity, _shown) || details.Data.Id != identity.UserId) return;
             NameLabel.Text = "@" + details.Data.Name;
-            if (details.Thumbnail.TargetId != identity.UserId ||
-                !Uri.TryCreate(details.Thumbnail.ImageUrl, UriKind.Absolute, out var url) ||
-                url.Scheme != Uri.UriSchemeHttps || !url.Host.EndsWith(".rbxcdn.com", StringComparison.OrdinalIgnoreCase))
-                return;
-            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(8));
-            var buffer = await App.HttpClient.GetByteArrayAsync(url, timeout.Token);
-            if (!ReferenceEquals(identity, _shown)) return;
-            using var stream = new MemoryStream(buffer);
-            var image = new BitmapImage();
-            image.BeginInit();
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.DecodePixelWidth = 96;
-            image.StreamSource = stream;
-            image.EndInit();
-            image.Freeze();
-            Face.Fill = new ImageBrush(image) { Stretch = Stretch.UniformToFill };
+            var face = await AccountCard.LoadFace(details, identity.UserId);
+            if (!ReferenceEquals(identity, _shown) || face == null) return;
+            Face.Fill = face;
             Placeholder.Visibility = Visibility.Collapsed;
         }
         catch (Exception ex)
@@ -73,23 +58,19 @@ public partial class PlayerBadge
             Hint.Text = Strings.ProfileSaveError;
     }
 
+    public GameShortcut? SelectedGame
+    {
+        get => (GameShortcut?)GetValue(SelectedGameProperty);
+        set => SetValue(SelectedGameProperty, value);
+    }
+
+    public static readonly DependencyProperty SelectedGameProperty =
+        DependencyProperty.Register(nameof(SelectedGame), typeof(GameShortcut), typeof(PlayerBadge));
+
     private void OpenRoblox(object sender, RoutedEventArgs e)
     {
-        try
-        {
-            var launch = PlayerIdentity.Browser(sender == Alt);
-            if (launch is null)
-            {
-                Hint.Text = Strings.ProfileEdgeError;
-                return;
-            }
-            Process.Start(launch)?.Dispose();
-            Menu.IsOpen = false;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(nameof(PlayerBadge), ex.GetType().Name);
-            Hint.Text = Strings.ProfileEdgeError;
-        }
+        Menu.IsOpen = false;
+        Dialogs.RobloxBrowser.Open(Window.GetWindow(this), sender == Alt, SelectedGame?.PlaceId ?? 0);
+        Refresh();
     }
 }

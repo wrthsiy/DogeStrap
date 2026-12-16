@@ -1483,17 +1483,33 @@ DogeStrap был установлен в "{1}".</value>
   <data name="Sakura" xml:space="preserve"><value>Сакура</value></data>
   <data name="Peaks" xml:space="preserve"><value>Голубые вершины</value></data>
   <data name="ProfileTitle" xml:space="preserve"><value>Аккаунты</value></data>
-  <data name="ProfileWeb" xml:space="preserve"><value>Roblox в браузере</value></data>
+  <data name="ProfileWeb" xml:space="preserve"><value>Roblox в DogeStrap</value></data>
   <data name="ProfileMain" xml:space="preserve"><value>Основа</value></data>
   <data name="ProfileAlt" xml:space="preserve"><value>Альт</value></data>
-  <data name="ProfileInfo" xml:space="preserve"><value>Войдите один раз в каждом профиле Edge. Запускайте игру с сайта. Аккаунт в открытом Player не изменится. Roblox может связать аккаунты.</value></data>
+  <data name="ProfileInfo" xml:space="preserve"><value>Выберите профиль, войдите на сайте Roblox и нажмите Play на странице игры. В открытом Player аккаунт останется прежним.</value></data>
   <data name="ProfilePlaying" xml:space="preserve"><value>В игре</value></data>
   <data name="ProfileLast" xml:space="preserve"><value>Последняя игра</value></data>
   <data name="ProfileRemember" xml:space="preserve"><value>Показывать аватар игрока</value></data>
   <data name="ProfileHint" xml:space="preserve"><value>При следующем входе в игру DogeStrap сохранит последний публичный ID на ПК для загрузки аватара. Отключите, чтобы удалить его.</value></data>
   <data name="ProfileTracking" xml:space="preserve"><value>Включите отслеживание активности в «Интеграциях», чтобы видеть аватар.</value></data>
   <data name="ProfileSaveError" xml:space="preserve"><value>Не удалось изменить настройку аватара.</value></data>
-  <data name="ProfileEdgeError" xml:space="preserve"><value>Edge отсутствует или не может открыть отдельные профили на этом ПК.</value></data>
+  <data name="WebError" xml:space="preserve"><value>Не удалось открыть Roblox. Проверьте подключение и WebView2 Runtime, затем повторите попытку.</value></data>
+  <data name="WebHome" xml:space="preserve"><value>Главная</value></data>
+  <data name="WebBack" xml:space="preserve"><value>Назад</value></data>
+  <data name="WebReload" xml:space="preserve"><value>Обновить</value></data>
+  <data name="WebAddress" xml:space="preserve"><value>Place ID или ссылка на игру</value></data>
+  <data name="WebOpen" xml:space="preserve"><value>Открыть игру</value></data>
+  <data name="WebBadAddress" xml:space="preserve"><value>Введите положительный Place ID или ссылку roblox.com/games.</value></data>
+  <data name="WebAvatar" xml:space="preserve"><value>Выбрать аватар</value></data>
+  <data name="WebForget" xml:space="preserve"><value>Убрать аватар</value></data>
+  <data name="WebHint" xml:space="preserve"><value>Войдите на сайте Roblox. Откройте свой профиль для выбора аватара, затем выберите игру и нажмите Play.</value></data>
+  <data name="WebAvatarHint" xml:space="preserve"><value>Сначала откройте свой профиль Roblox. Аватар обозначает кнопку и не подтверждает, кто вошёл в аккаунт.</value></data>
+  <data name="WebBound" xml:space="preserve"><value>Аватар выбран. Перед игрой проверьте аккаунт на сайте Roblox.</value></data>
+  <data name="WebLoading" xml:space="preserve"><value>Открываем Roblox…</value></data>
+  <data name="WebBlocked" xml:space="preserve"><value>В этом окне можно открыть только страницы Roblox.</value></data>
+  <data name="WebReady" xml:space="preserve"><value>Нажмите Play на странице игры, чтобы запустить Roblox Player.</value></data>
+  <data name="WebClient" xml:space="preserve"><value>Если появится запрос, подтвердите открытие Roblox Player.</value></data>
+  <data name="WebLogin" xml:space="preserve"><value>Войти</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>Главная</value></data>
   <data name="ActivityTitle" xml:space="preserve"><value>Активность</value></data>
   <data name="QuickSettings" xml:space="preserve"><value>Быстрые настройки</value></data>

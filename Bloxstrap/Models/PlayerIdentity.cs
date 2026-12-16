@@ -6,32 +6,6 @@ internal sealed record PlayerIdentity(long UserId, int WatcherId)
     private static string FileName => Path.Combine(Paths.Base, "PlayerBadge.json");
     internal static bool Enabled => File.Exists(FileName);
 
-    internal static ProcessStartInfo? Browser(bool alt)
-    {
-        // Edge can ignore the selected directory on managed devices. Do not silently use the default profile.
-        const string policy = @"SOFTWARE\Policies\Microsoft\Edge";
-        using var machine = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(policy);
-        using var user = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(policy);
-        if (machine?.GetValue("UserDataDir") != null || user?.GetValue("UserDataDir") != null)
-            return null;
-
-        var roots = new[] { Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
-            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), Paths.LocalAppData };
-        var exe = roots.Where(Path.IsPathFullyQualified)
-            .Select(root => Path.Combine(root, "Microsoft", "Edge", "Application", "msedge.exe"))
-            .FirstOrDefault(File.Exists);
-        return exe == null ? null : BrowserCommand(exe, alt);
-    }
-
-    internal static ProcessStartInfo BrowserCommand(string exe, bool alt)
-    {
-        var folder = Path.Combine(Paths.LocalAppData, "DogeStrapWeb", alt ? "Alt" : "Main");
-        var launch = new ProcessStartInfo(exe) { UseShellExecute = false };
-        launch.ArgumentList.Add($"--user-data-dir={folder}");
-        launch.ArgumentList.Add("https://www.roblox.com/home");
-        return launch;
-    }
-
     internal bool IsLive
     {
         get
