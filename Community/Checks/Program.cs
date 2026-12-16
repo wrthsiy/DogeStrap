@@ -3,6 +3,7 @@ using System.Windows;
 using Bloxstrap;
 using Bloxstrap.Models;
 using Bloxstrap.Integrations;
+using System.Text.Json;
 using Bloxstrap.Models.APIs.GitHub;
 using Bloxstrap.UI;
 using Bloxstrap.UI.Elements.ContextMenu;
@@ -92,10 +93,22 @@ internal static class Program
         Check(sample.Format("{if:cpu>80|High|OK}") == "OK", "Conditional text");
         Check(sample.Format("{fps} {if:fps<45|Low|OK}") == "— —", "Retired tokens show unavailable");
         Check(!OverlayWidget.Kinds.Contains("FPS") && new OverlayLayout().Widgets.Select(w => w.Kind)
-            .SequenceEqual(["Session", "RAM", "Clock", "CPU"]), "Default overlay omits FPS");
+            .SequenceEqual(["Session", "RAM", "Clock", "CPU"]), "Default overlay and editor omit FPS");
+        var legacy = JsonSerializer.Deserialize<Bloxstrap.Models.Persistable.Settings>(
+            """{"EstimateWindowFps":true,"Overlay":{"Anchor":5,"Widgets":[{"Kind":"FPS"}]}}""")!;
+        Check(legacy.Overlay is { Anchor: 5, Widgets: [{ Kind: "Session" }] }, "Migrate FPS-only settings");
         Check(ActivityWatcher.IsPlayerLog("version_Player_123_last.log"), "Select Player session log");
         Check(!ActivityWatcher.IsPlayerLog("version_Player_123_CrashHandler_last.log"), "Ignore crash handler");
         Check(!ActivityWatcher.IsPlayerLog("Studio.log"), "Ignore Studio log");
+        var copiedIcon = Path.Combine(Paths.Base, "icon.png");
+        using (var stream = Application.GetResourceStream(new Uri("pack://application:,,,/DogeStrap;component/Resources/TheSVG/clock.png")).Stream)
+        using (var icon = File.Create(copiedIcon)) stream.CopyTo(icon);
+        overlay.Widgets.Add(OverlayWidget.FromImage(copiedIcon));
+        File.Delete(copiedIcon);
+        var restored = JsonSerializer.Deserialize<OverlayLayout>(JsonSerializer.Serialize(overlay))!;
+        restored.Validate();
+        Check(restored.Widgets.Last().Decode().PixelWidth > 0, "Saved layout preserves image");
+
         Check(LandscapeTheme.Options.All(x => x.Image.PixelWidth > 0), "Embedded landscapes");
         using var studio = Resource.GetStream("DogeStrap.Community.Studio.html");
         using var copy = new MemoryStream();

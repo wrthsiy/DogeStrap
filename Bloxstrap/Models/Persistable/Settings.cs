@@ -45,6 +45,7 @@ namespace Bloxstrap.Models.Persistable
 
         // integration configuration
         public bool ShowSessionOverlay { get; set; }
+        public OverlayLayout? Overlay { get; set; }
         public int SessionOverlayCorner { get; set; } = 1;
         public bool EnableActivityTracking { get; set; } = true;
         public bool UseDiscordRichPresence { get; set; } = true;

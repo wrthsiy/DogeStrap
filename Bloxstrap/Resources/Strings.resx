@@ -1555,15 +1555,37 @@ Defaulting to {1}.</value>
   <data name="EffectIntensity" xml:space="preserve"><value>Intensity</value></data>
   <data name="EffectStyle" xml:space="preserve"><value>Effect</value></data>
   <data name="SessionOverlay" xml:space="preserve"><value>Game overlay</value></data>
-  <data name="SessionOverlayHint" xml:space="preserve"><value>See session time, RAM, local time and CPU usage. Enable activity tracking. Use the tray menu to move the panel during play.</value></data>
+  <data name="SessionOverlayHint" xml:space="preserve"><value>Enable activity tracking, then launch a game. Customize widgets below. The preview uses sample values.</value></data>
   <data name="OverlayCorner" xml:space="preserve"><value>Overlay position</value></data>
   <data name="UpperLeft" xml:space="preserve"><value>Top left</value></data>
   <data name="UpperRight" xml:space="preserve"><value>Top right</value></data>
   <data name="LowerLeft" xml:space="preserve"><value>Bottom left</value></data>
   <data name="LowerRight" xml:space="preserve"><value>Bottom right</value></data>
   <data name="OverlayPreview" xml:space="preserve"><value>Example</value></data>
+  <data name="OverlayEditor" xml:space="preserve"><value>Overlay studio</value></data>
+  <data name="OverlayDrag" xml:space="preserve"><value>Drag the preview to position your overlay. Values shown are examples.</value></data>
   <data name="OverlayMove" xml:space="preserve"><value>Move overlay this session</value></data>
+  <data name="OverlayFree" xml:space="preserve"><value>Custom position</value></data>
   <data name="OverlayTop" xml:space="preserve"><value>Top center</value></data>
   <data name="OverlayBottom" xml:space="preserve"><value>Bottom center</value></data>
+  <data name="OverlayWidgets" xml:space="preserve"><value>Widgets</value></data>
+  <data name="OverlaySize" xml:space="preserve"><value>Scale</value></data>
+  <data name="OverlayAlpha" xml:space="preserve"><value>Background opacity</value></data>
+  <data name="OverlayColor" xml:space="preserve"><value>Text color</value></data>
+  <data name="OverlayColumns" xml:space="preserve"><value>Columns</value></data>
+  <data name="OverlayCustom" xml:space="preserve"><value>Custom text</value></data>
+  <data name="OverlayImage" xml:space="preserve"><value>Image</value></data>
+  <data name="OverlaySession" xml:space="preserve"><value>Session time</value></data>
+  <data name="OverlayClock" xml:space="preserve"><value>Local time</value></data>
+  <data name="OverlayDate" xml:space="preserve"><value>Date</value></data>
+  <data name="OverlayConfigError" xml:space="preserve"><value>Check the layout, image or file.</value></data>
+  <data name="OverlayPreset" xml:space="preserve"><value>Layout</value></data>
+  <data name="OverlayRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="OverlayTemplate" xml:space="preserve"><value>Text or formula</value></data>
+  <data name="OverlayApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="OverlayLimit" xml:space="preserve"><value>Up to 12 widgets. Keep at least one.</value></data>
+  <data name="OverlayHelp" xml:space="preserve"><value>Use {clock}, {cpu}, {ram}, {time}, {date}, {place} or {if:cpu&gt;80|High|OK}.</value></data>
   <data name="OverlayEditHint" xml:space="preserve"><value>Return to the game and drag the panel within 20 seconds.</value></data>
+  <data name="OverlayAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="OverlayColors" xml:space="preserve"><value>Text and background</value></data>
 </root>

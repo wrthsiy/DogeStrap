@@ -13,6 +13,14 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             DataContext = new IntegrationsViewModel();
             InitializeComponent();
+            OverlayPreview.Configure(OverlayLayout.Current());
+        }
+
+        private void EditOverlay(object sender, System.Windows.RoutedEventArgs e)
+        {
+            var editor = new Dialogs.OverlayEditor { Owner = System.Windows.Window.GetWindow(this) };
+            if (editor.ShowDialog() == true)
+                OverlayPreview.Configure(OverlayLayout.Current());
         }
 
         public void CustomIntegrationSelection(object sender, SelectionChangedEventArgs e)

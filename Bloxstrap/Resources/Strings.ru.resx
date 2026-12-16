@@ -1567,15 +1567,37 @@ DogeStrap был установлен в "{1}".</value>
   <data name="EffectIntensity" xml:space="preserve"><value>Интенсивность</value></data>
   <data name="EffectStyle" xml:space="preserve"><value>Эффект</value></data>
   <data name="SessionOverlay" xml:space="preserve"><value>Игровой оверлей</value></data>
-  <data name="SessionOverlayHint" xml:space="preserve"><value>Время в игре, RAM, часы и нагрузка на CPU. Включите отслеживание активности. Во время игры панель можно перемещать через меню в трее.</value></data>
+  <data name="SessionOverlayHint" xml:space="preserve"><value>Включите отслеживание активности и запустите игру. Виджеты можно настроить ниже. Значения в примере условные.</value></data>
   <data name="OverlayCorner" xml:space="preserve"><value>Положение оверлея</value></data>
   <data name="UpperLeft" xml:space="preserve"><value>Сверху слева</value></data>
   <data name="UpperRight" xml:space="preserve"><value>Сверху справа</value></data>
   <data name="LowerLeft" xml:space="preserve"><value>Снизу слева</value></data>
   <data name="LowerRight" xml:space="preserve"><value>Снизу справа</value></data>
   <data name="OverlayPreview" xml:space="preserve"><value>Пример</value></data>
+  <data name="OverlayEditor" xml:space="preserve"><value>Конструктор оверлея</value></data>
+  <data name="OverlayDrag" xml:space="preserve"><value>Перетащите панель в нужное место. Значения в примере условные.</value></data>
   <data name="OverlayMove" xml:space="preserve"><value>Переместить оверлей до выхода</value></data>
+  <data name="OverlayFree" xml:space="preserve"><value>Свободно</value></data>
   <data name="OverlayTop" xml:space="preserve"><value>По центру сверху</value></data>
   <data name="OverlayBottom" xml:space="preserve"><value>По центру снизу</value></data>
+  <data name="OverlayWidgets" xml:space="preserve"><value>Виджеты</value></data>
+  <data name="OverlaySize" xml:space="preserve"><value>Масштаб</value></data>
+  <data name="OverlayAlpha" xml:space="preserve"><value>Непрозрачность фона</value></data>
+  <data name="OverlayColor" xml:space="preserve"><value>Цвет текста</value></data>
+  <data name="OverlayColumns" xml:space="preserve"><value>Столбцы</value></data>
+  <data name="OverlayCustom" xml:space="preserve"><value>Свой текст</value></data>
+  <data name="OverlayImage" xml:space="preserve"><value>Картинка</value></data>
+  <data name="OverlaySession" xml:space="preserve"><value>Время игры</value></data>
+  <data name="OverlayClock" xml:space="preserve"><value>Время на ПК</value></data>
+  <data name="OverlayDate" xml:space="preserve"><value>Дата</value></data>
+  <data name="OverlayConfigError" xml:space="preserve"><value>Проверьте макет, картинку или файл.</value></data>
+  <data name="OverlayPreset" xml:space="preserve"><value>Макет</value></data>
+  <data name="OverlayRemove" xml:space="preserve"><value>Убрать</value></data>
+  <data name="OverlayTemplate" xml:space="preserve"><value>Текст или формула</value></data>
+  <data name="OverlayApply" xml:space="preserve"><value>Применить</value></data>
+  <data name="OverlayLimit" xml:space="preserve"><value>От 1 до 12 виджетов.</value></data>
+  <data name="OverlayHelp" xml:space="preserve"><value>Подстановки — {clock}, {cpu}, {ram}, {time}, {date}, {place} или {if:cpu&gt;80|Высокая нагрузка|ОК}.</value></data>
   <data name="OverlayEditHint" xml:space="preserve"><value>Вернитесь в игру и за 20 секунд перетащите панель мышью.</value></data>
+  <data name="OverlayAdd" xml:space="preserve"><value>Добавить</value></data>
+  <data name="OverlayColors" xml:space="preserve"><value>Текст и фон</value></data>
 </root>
