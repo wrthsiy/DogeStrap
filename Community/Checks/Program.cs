@@ -70,6 +70,8 @@ internal static class Program
             !RobloxWeb.IsPlayerLink("file:abc"), "Restrict navigation");
         Check(RobloxWeb.ParseProfile("https://www.roblox.com/users/123/profile") == 123 &&
             RobloxWeb.ParseProfile("123") == 0, "Avatar from public profile only");
+        Check(RobloxWeb.ParseAuthenticatedUser("{\"userId\":42}") == 42 &&
+            RobloxWeb.ParseAuthenticatedUser("not-json") == 0, "Authenticated Roblox account response");
         Check(RobloxWeb.SetAvatar(false, 101) && RobloxWeb.SetAvatar(true, 202) &&
             RobloxWeb.Avatar(false) == 101 && RobloxWeb.SetAvatar(false, 0) &&
             RobloxWeb.Avatar(false) == 0 && RobloxWeb.Avatar(true) == 202, "Independent avatar labels");

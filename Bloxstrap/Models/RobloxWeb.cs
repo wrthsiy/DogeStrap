@@ -69,4 +69,16 @@ internal static class RobloxWeb
 
     internal static bool IsValidProfile(string profileName) =>
         profileName is "DogeMain" or "DogeAlt" || Regex.IsMatch(profileName, "^DogeAccount[0-9a-f]{32}$");
+
+    internal static long ParseAuthenticatedUser(string message)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(message);
+            var root = document.RootElement;
+            return root.TryGetProperty("userId", out var id) && id.TryGetInt64(out long userId) && userId > 0
+                ? userId : 0;
+        }
+        catch (JsonException) { return 0; }
+    }
 }

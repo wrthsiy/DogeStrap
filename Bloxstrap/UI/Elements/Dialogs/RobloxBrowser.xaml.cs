@@ -13,6 +13,8 @@ public partial class RobloxBrowser
     private CoreWebView2? Core => _view?.CoreWebView2;
     private string _profileName;
     private long _place;
+    private bool _identityCheckRunning;
+    private string? _identityRequest;
 
     internal static void Open(Window owner, string profileName, long placeId) =>
         new RobloxBrowser(profileName, placeId) { Owner = owner }.ShowDialog();
@@ -66,12 +68,13 @@ public partial class RobloxBrowser
                 throw new InvalidOperationException();
             var settings = core.Settings;
             settings.AreHostObjectsAllowed = false;
-            settings.IsWebMessageEnabled = false;
+            settings.IsWebMessageEnabled = true;
             settings.IsPasswordAutosaveEnabled = false;
             settings.IsGeneralAutofillEnabled = false;
             settings.AreDevToolsEnabled = false;
             settings.AreDefaultContextMenusEnabled = false;
             core.DownloadStarting += (_, e) => e.Cancel = true;
+            core.WebMessageReceived += (_, e) => ReceiveIdentity(core, profileName, e);
             core.PermissionRequested += (_, e) => e.State = CoreWebView2PermissionState.Deny;
             core.NewWindowRequested += (_, e) =>
             {
@@ -96,10 +99,18 @@ public partial class RobloxBrowser
                 Status.Text = e.Cancel ? Strings.WebBlocked : Strings.WebClient;
             };
             core.HistoryChanged += (_, _) => Previous.IsEnabled = core.CanGoBack;
-            core.SourceChanged += (_, _) => UpdatePage(core.Source);
+            core.SourceChanged += (_, _) =>
+            {
+                UpdatePage(core.Source);
+                _ = RefreshSignedInAccount(core, profileName);
+            };
             core.NavigationCompleted += (_, e) =>
             {
-                if (e.IsSuccess) UpdatePage(core.Source);
+                if (e.IsSuccess)
+                {
+                    UpdatePage(core.Source);
+                    _ = RefreshSignedInAccount(core, profileName);
+                }
                 else if (e.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled && Status.Text == Strings.WebLoading)
                     Status.Text = Strings.WebError;
             };
@@ -116,6 +127,45 @@ public partial class RobloxBrowser
         finally
         {
             if (IsLoaded) Go.IsEnabled = true;
+        }
+    }
+
+    private async Task RefreshSignedInAccount(CoreWebView2 core, string profileName)
+    {
+        if (_identityCheckRunning || profileName != _profileName || !RobloxWeb.IsSite(core.Source)) return;
+        _identityCheckRunning = true;
+        try
+        {
+            string requestId = _identityRequest = Guid.NewGuid().ToString("N");
+            await core.ExecuteScriptAsync($"(async()=>{{try{{const r=await fetch('https://users.roblox.com/v1/users/authenticated',{{credentials:'include',cache:'no-store'}});const u=r.ok?await r.json():null;window.chrome.webview.postMessage(JSON.stringify({{request:'{requestId}',userId:u?.id??0}}));}}catch{{window.chrome.webview.postMessage(JSON.stringify({{request:'{requestId}',userId:0}}));}}}})()");
+        }
+        catch (Exception ex)
+        {
+            _identityRequest = null;
+            _identityCheckRunning = false;
+            App.Logger.WriteLine(nameof(RobloxBrowser), $"Roblox account lookup unavailable ({ex.GetType().Name})");
+        }
+    }
+
+    private void ReceiveIdentity(CoreWebView2 core, string profileName, CoreWebView2WebMessageReceivedEventArgs e)
+    {
+        try
+        {
+            if (_view?.CoreWebView2 != core || profileName != _profileName || !RobloxWeb.IsSite(e.Source)) return;
+            string message = e.TryGetWebMessageAsString();
+            using var document = JsonDocument.Parse(message);
+            if (!document.RootElement.TryGetProperty("request", out var request) || request.GetString() != _identityRequest) return;
+            long userId = RobloxWeb.ParseAuthenticatedUser(message);
+            _identityRequest = null;
+            _identityCheckRunning = false;
+            if (userId <= 0 || !RobloxAccount.SetAvatar(profileName, userId)) return;
+            RefreshAccounts();
+            Forget.IsEnabled = true;
+            Status.Text = Strings.WebBound;
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)
+        {
+            App.Logger.WriteLine(nameof(RobloxBrowser), $"Roblox account response ignored ({ex.GetType().Name})");
         }
     }
 
