@@ -3639,6 +3639,10 @@ namespace Bloxstrap.Resources {
         public static string ProfileHint => ResourceManager.GetString("ProfileHint", resourceCulture);
         public static string ProfileTracking => ResourceManager.GetString("ProfileTracking", resourceCulture);
         public static string ProfileSaveError => ResourceManager.GetString("ProfileSaveError", resourceCulture);
+        public static string AccountAvatar => ResourceManager.GetString("AccountAvatar", resourceCulture);
+        public static string AccountNickname => ResourceManager.GetString("AccountNickname", resourceCulture);
+        public static string AccountAdd => ResourceManager.GetString("AccountAdd", resourceCulture);
+        public static string AccountRemove => ResourceManager.GetString("AccountRemove", resourceCulture);
         public static string WebError => ResourceManager.GetString("WebError", resourceCulture);
         public static string WebHome => ResourceManager.GetString("WebHome", resourceCulture);
         public static string WebBack => ResourceManager.GetString("WebBack", resourceCulture);

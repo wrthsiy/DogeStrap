@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 
 namespace Bloxstrap.UI.Elements.Controls;
 
@@ -16,6 +17,9 @@ public partial class PlayerBadge
 
     private async void Refresh()
     {
+        var accounts = RobloxAccount.Read();
+        Accounts.ItemsSource = accounts.ToList();
+        Add.IsEnabled = accounts.Count < RobloxAccount.Maximum;
         bool tracking = App.Settings.Prop.EnableActivityTracking;
         Remember.IsChecked = PlayerIdentity.Enabled;
         Hint.Text = tracking ? Strings.ProfileHint : Strings.ProfileTracking;
@@ -69,8 +73,27 @@ public partial class PlayerBadge
 
     private void OpenRoblox(object sender, RoutedEventArgs e)
     {
+        if (sender is not Button { Tag: string profileName }) return;
         Menu.IsOpen = false;
-        Dialogs.RobloxBrowser.Open(Window.GetWindow(this), sender == Alt, SelectedGame?.PlaceId ?? 0);
+        Dialogs.RobloxBrowser.Open(Window.GetWindow(this), profileName, SelectedGame?.PlaceId ?? 0);
         Refresh();
+    }
+
+    private void AddAccount(object sender, RoutedEventArgs e)
+    {
+        var account = RobloxAccount.Add();
+        Refresh();
+        if (account is not null)
+        {
+            Menu.IsOpen = false;
+            Dialogs.RobloxBrowser.Open(Window.GetWindow(this), account.ProfileName, SelectedGame?.PlaceId ?? 0);
+            Refresh();
+        }
+    }
+
+    private void RemoveAccount(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string profileName }) return;
+        if (RobloxAccount.Remove(profileName)) Refresh();
     }
 }

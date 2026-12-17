@@ -6,7 +6,15 @@ namespace Bloxstrap.UI.Elements.Controls;
 
 public partial class AccountCard
 {
-    public bool Alt { get; set; }
+    public static readonly System.Windows.DependencyProperty ProfileNameProperty =
+        System.Windows.DependencyProperty.Register(nameof(ProfileName), typeof(string), typeof(AccountCard),
+            new System.Windows.PropertyMetadata("DogeMain", (d, _) => ((AccountCard)d).Refresh()));
+
+    public string ProfileName
+    {
+        get => (string)GetValue(ProfileNameProperty);
+        set => SetValue(ProfileNameProperty, value);
+    }
     private int _revision;
 
     public AccountCard()
@@ -18,10 +26,10 @@ public partial class AccountCard
     internal async void Refresh()
     {
         var revision = ++_revision;
-        Title.Text = Alt ? Strings.ProfileAlt : Strings.ProfileMain;
-        var id = RobloxWeb.Avatar(Alt);
+        Title.Text = Strings.AccountAvatar;
+        var id = RobloxAccount.Read().FirstOrDefault(x => x.ProfileName == ProfileName)?.AvatarUserId ?? 0;
         Handle.ToolTip = null;
-        Handle.Text = id == 0 ? "Roblox" : $"#{id}";
+        Handle.Text = id == 0 ? Strings.AccountNickname : $"#{id}";
         Face.Fill = null;
         Placeholder.Visibility = Visibility.Visible;
         if (id == 0) return;

@@ -38,6 +38,17 @@ internal static class Program
         Paths.Initialize(temp.FullName);
         string Sample(string name) => Path.Combine(AppContext.BaseDirectory, name);
 
+        var accounts = RobloxAccount.Read();
+        Check(accounts.Count == 2 && accounts[0].ProfileName == "DogeMain" && accounts[1].ProfileName == "DogeAlt",
+            "Migrate two existing browser profiles");
+        while (RobloxAccount.Read().Count < RobloxAccount.Maximum)
+            Check(RobloxAccount.Add() is not null, "Add account up to five");
+        Check(RobloxAccount.Add() is null && RobloxAccount.Read().Count == 5, "Enforce five account limit");
+        var removable = RobloxAccount.Read()[2];
+        Check(RobloxAccount.SetAvatar(removable.ProfileName, 202) && RobloxAccount.Remove(removable.ProfileName) &&
+            RobloxAccount.Read().Count == 4 && RobloxAccount.Read().All(x => x.ProfileName != removable.ProfileName),
+            "Remove account from quick access");
+
         Check(!PlayerIdentity.Enabled, "Avatar is opt-in");
         PlayerIdentity.Join(101);
         Check(PlayerIdentity.Read() == null, "No identity without consent");

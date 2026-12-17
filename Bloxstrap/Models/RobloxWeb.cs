@@ -5,7 +5,6 @@ internal static class RobloxWeb
     internal const string Home = "https://www.roblox.com/home";
     internal static string Game(long id) => id > 0 ? $"https://www.roblox.com/games/{id}" : Home;
 
-    // These are WebView2 profile names, independent of the installed desktop browser.
     internal static string Profile(bool alt) => alt ? "DogeAlt" : "DogeMain";
 
     internal static bool IsSite(string? address) =>
@@ -35,11 +34,16 @@ internal static class RobloxWeb
     // Only public avatar labels. Authentication and browser storage stay inside WebView2.
     private static string LabelPath(bool alt) => Path.Combine(Paths.Base, Profile(alt) + ".avatar");
 
+    internal static long LegacyAvatar(bool alt) => ReadAvatar(LabelPath(alt));
+
     internal static long Avatar(bool alt)
+        => LegacyAvatar(alt);
+
+    private static long ReadAvatar(string path)
     {
         try
         {
-            var file = new FileInfo(LabelPath(alt));
+            var file = new FileInfo(path);
             if (file.Exists && file.Length <= 20 &&
                 long.TryParse(File.ReadAllText(file.FullName), NumberStyles.None, CultureInfo.InvariantCulture, out var id) && id > 0)
                 return id;
@@ -62,4 +66,7 @@ internal static class RobloxWeb
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
     }
+
+    internal static bool IsValidProfile(string profileName) =>
+        profileName is "DogeMain" or "DogeAlt" || Regex.IsMatch(profileName, "^DogeAccount[0-9a-f]{32}$");
 }

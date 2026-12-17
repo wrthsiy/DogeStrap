@@ -11,19 +11,21 @@ public partial class RobloxBrowser
     private readonly string _folder;
     private WebView2? _view;
     private CoreWebView2? Core => _view?.CoreWebView2;
-    private bool _alt;
+    private string _profileName;
     private long _place;
 
-    internal static void Open(Window owner, bool alt, long placeId) =>
-        new RobloxBrowser(alt, placeId) { Owner = owner }.ShowDialog();
+    internal static void Open(Window owner, string profileName, long placeId) =>
+        new RobloxBrowser(profileName, placeId) { Owner = owner }.ShowDialog();
 
-    internal RobloxBrowser(bool alt, long placeId, string? userDataFolder = null)
+    internal RobloxBrowser(string profileName, long placeId, string? userDataFolder = null)
     {
         InitializeComponent();
+        if (!RobloxWeb.IsValidProfile(profileName)) throw new ArgumentException(nameof(profileName));
         _folder = userDataFolder ?? Path.Combine(Paths.LocalAppData, "DogeStrapChromium");
         _place = placeId;
+        _profileName = profileName;
         if (_place > 0) Address.Text = _place.ToString(CultureInfo.InvariantCulture);
-        Loaded += (_, _) => Start(alt);
+        Loaded += (_, _) => { RefreshAccounts(); Start(profileName); };
         Closed += (_, _) => ReleaseView();
     }
 
@@ -35,14 +37,18 @@ public partial class RobloxBrowser
         old?.Dispose();
     }
 
-    private async void Start(bool alt)
+    private void RefreshAccounts()
+    {
+        AccountChoices.ItemsSource = RobloxAccount.Read();
+        AddAccountButton.IsEnabled = RobloxAccount.Read().Count < RobloxAccount.Maximum;
+    }
+
+    private async void Start(string profileName)
     {
         ReleaseView();
-        _alt = alt;
-        Main.IsEnabled = Alt.IsEnabled = Go.IsEnabled = Assign.IsEnabled = Previous.IsEnabled = false;
-        Forget.IsEnabled = RobloxWeb.Avatar(alt) > 0;
-        (alt ? Main : Alt).ClearValue(Control.BackgroundProperty);
-        (alt ? Alt : Main).SetResourceReference(Control.BackgroundProperty, "LandscapeButton");
+        _profileName = profileName;
+        Go.IsEnabled = Assign.IsEnabled = Previous.IsEnabled = false;
+        Forget.IsEnabled = RobloxAccount.Read().Any(x => x.ProfileName == profileName && x.AvatarUserId > 0);
         Status.Text = Message.Text = Strings.WebLoading;
         var view = new WebView2();
         _view = view;
@@ -51,7 +57,7 @@ public partial class RobloxBrowser
             var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: _folder);
             if (_view != view) return;
             var options = environment.CreateCoreWebView2ControllerOptions();
-            options.ProfileName = RobloxWeb.Profile(alt);
+            options.ProfileName = profileName;
             Host.Content = view;
             await view.EnsureCoreWebView2Async(environment, options);
             if (_view != view) return;
@@ -109,7 +115,7 @@ public partial class RobloxBrowser
         }
         finally
         {
-            if (IsLoaded) Main.IsEnabled = Alt.IsEnabled = true;
+            if (IsLoaded) Go.IsEnabled = true;
         }
     }
 
@@ -129,7 +135,14 @@ public partial class RobloxBrowser
 
     private void Switch(object sender, RoutedEventArgs e)
     {
-        if (_alt != (sender == Alt) || _view == null) Start(sender == Alt);
+        if (sender is Button { Tag: string profileName } && profileName != _profileName) Start(profileName);
+    }
+
+    private void AddAccount(object sender, RoutedEventArgs e)
+    {
+        var account = RobloxAccount.Add();
+        RefreshAccounts();
+        if (account is not null) Start(account.ProfileName);
     }
 
     private void OpenGame(object sender, RoutedEventArgs e)
@@ -162,8 +175,8 @@ public partial class RobloxBrowser
 
     private void SaveLabel(long id)
     {
-        if (!RobloxWeb.SetAvatar(_alt, id)) { Status.Text = Strings.ProfileSaveError; return; }
-        (_alt ? AltCard : MainCard).Refresh();
+        if (!RobloxAccount.SetAvatar(_profileName, id)) { Status.Text = Strings.ProfileSaveError; return; }
+        RefreshAccounts();
         Forget.IsEnabled = id > 0;
         Status.Text = id > 0 ? Strings.WebBound : Strings.WebHint;
     }

@@ -12,8 +12,8 @@
     <AssemblyName>DogeStrap</AssemblyName>
     <Authors>wrthsiy</Authors>
     <RootNamespace>Bloxstrap</RootNamespace>
-    <Version>1.6.3</Version>
-    <FileVersion>1.6.3</FileVersion>
+    <Version>1.6.4</Version>
+    <FileVersion>1.6.4</FileVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

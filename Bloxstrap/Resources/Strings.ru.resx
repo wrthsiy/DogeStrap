@@ -1484,9 +1484,13 @@ DogeStrap был установлен в "{1}".</value>
   <data name="Peaks" xml:space="preserve"><value>Голубые вершины</value></data>
   <data name="ProfileTitle" xml:space="preserve"><value>Аккаунты</value></data>
   <data name="ProfileWeb" xml:space="preserve"><value>Roblox в DogeStrap</value></data>
-  <data name="ProfileMain" xml:space="preserve"><value>Основа</value></data>
-  <data name="ProfileAlt" xml:space="preserve"><value>Альт</value></data>
-  <data name="ProfileInfo" xml:space="preserve"><value>Выберите профиль, войдите на сайте Roblox и нажмите Play на странице игры. В открытом Player аккаунт останется прежним.</value></data>
+  <data name="ProfileMain" xml:space="preserve"><value>Аватар</value></data>
+  <data name="ProfileAlt" xml:space="preserve"><value>Аватар</value></data>
+  <data name="ProfileInfo" xml:space="preserve"><value>Выберите аккаунт, войдите на сайте Roblox и нажмите Play. Добавляйте и убирайте аккаунты из быстрого доступа.</value></data>
+  <data name="AccountAvatar" xml:space="preserve"><value>Аватар</value></data>
+  <data name="AccountNickname" xml:space="preserve"><value>Ник не выбран</value></data>
+  <data name="AccountAdd" xml:space="preserve"><value>Добавить аккаунт</value></data>
+  <data name="AccountRemove" xml:space="preserve"><value>Убрать</value></data>
   <data name="ProfilePlaying" xml:space="preserve"><value>В игре</value></data>
   <data name="ProfileLast" xml:space="preserve"><value>Последняя игра</value></data>
   <data name="ProfileRemember" xml:space="preserve"><value>Показывать аватар игрока</value></data>

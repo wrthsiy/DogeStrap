@@ -21,12 +21,18 @@
         <Border Grid.Row="1" Background="{DynamicResource LandscapeRail}" CornerRadius="12" Margin="12,4,12,8" Padding="12,9">
             <StackPanel>
                 <DockPanel>
-                    <Button Name="Main" Click="Switch" DockPanel.Dock="Left" Width="158" Padding="9,7" HorizontalContentAlignment="Stretch">
-                        <controls:AccountCard x:Name="MainCard"/>
-                    </Button>
-                    <Button Name="Alt" Click="Switch" DockPanel.Dock="Left" Width="158" Padding="9,7" HorizontalContentAlignment="Stretch" Margin="6,0,14,0">
-                        <controls:AccountCard x:Name="AltCard" Alt="True"/>
-                    </Button>
+                    <ItemsControl x:Name="AccountChoices" DockPanel.Dock="Left" Margin="0,0,8,0">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Tag="{Binding ProfileName}" Click="Switch" Width="158" Padding="9,7" Margin="0,0,6,0"
+                                        HorizontalContentAlignment="Stretch">
+                                    <controls:AccountCard ProfileName="{Binding ProfileName}"/>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button x:Name="AddAccountButton" Click="AddAccount" DockPanel.Dock="Right" Content="{x:Static r:Strings.AccountAdd}" Margin="6,0"/>
                     <Button x:Name="Go" Click="OpenGame" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0"
                             Background="{DynamicResource LandscapeButton}" Foreground="White" Content="{x:Static r:Strings.WebOpen}"/>
                     <ui:TextBox x:Name="Address" MaxLength="1024" VerticalAlignment="Center" KeyDown="GameKey"

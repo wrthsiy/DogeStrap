@@ -8,8 +8,8 @@
         <ui:SymbolIcon x:Name="Placeholder" Symbol="Person24" FontSize="19"/>
         <Ellipse x:Name="Face" Width="34" Height="34"/>
         <StackPanel Margin="7,0,0,0" Grid.Column="1" VerticalAlignment="Center">
-            <TextBlock x:Name="Title" FontWeight="SemiBold"/>
-            <TextBlock x:Name="Handle" FontSize="11" Opacity=".8" TextTrimming="CharacterEllipsis" MaxWidth="100" HorizontalAlignment="Left"/>
+            <TextBlock x:Name="Title" Text="Аватар" FontWeight="SemiBold"/>
+            <TextBlock x:Name="Handle" FontSize="11" Opacity=".8" Text="Ник не выбран" TextTrimming="CharacterEllipsis" MaxWidth="100" HorizontalAlignment="Left"/>
         </StackPanel>
     </Grid>
 </UserControl>

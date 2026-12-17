@@ -1465,9 +1465,13 @@ Defaulting to {1}.</value>
   <data name="Peaks" xml:space="preserve"><value>Blue peaks</value></data>
   <data name="ProfileTitle" xml:space="preserve"><value>Accounts</value></data>
   <data name="ProfileWeb" xml:space="preserve"><value>Roblox in DogeStrap</value></data>
-  <data name="ProfileMain" xml:space="preserve"><value>Main</value></data>
-  <data name="ProfileAlt" xml:space="preserve"><value>Alt</value></data>
-  <data name="ProfileInfo" xml:space="preserve"><value>Choose a profile, sign in on Roblox and press Play on a game page. A running Player stays on its current account.</value></data>
+  <data name="ProfileMain" xml:space="preserve"><value>Avatar</value></data>
+  <data name="ProfileAlt" xml:space="preserve"><value>Avatar</value></data>
+  <data name="ProfileInfo" xml:space="preserve"><value>Choose an account, sign in on Roblox, then press Play. Add or remove accounts from quick access here.</value></data>
+  <data name="AccountAvatar" xml:space="preserve"><value>Avatar</value></data>
+  <data name="AccountNickname" xml:space="preserve"><value>No nickname selected</value></data>
+  <data name="AccountAdd" xml:space="preserve"><value>Add account</value></data>
+  <data name="AccountRemove" xml:space="preserve"><value>Remove</value></data>
   <data name="ProfilePlaying" xml:space="preserve"><value>In game</value></data>
   <data name="ProfileLast" xml:space="preserve"><value>Last played</value></data>
   <data name="ProfileRemember" xml:space="preserve"><value>Show player avatar</value></data>
